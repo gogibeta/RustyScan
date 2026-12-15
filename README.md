@@ -38,6 +38,8 @@ The detection data is a fixed snapshot with 3,077 distinct file indicators inclu
 
 ## Native cleanup
 
+[How cleanup works](repoinspire/CLEANUP.md) · [Browse all 289 options](repoinspire/CATALOG.md) · [All 11 project references](repoinspire/README.md)
+
 Choose Cleanup → Preview files. Examine the profile names, paths, item counts and sizes. Review and recycle asks for confirmation for the entire checked selection, including filtered-out rows. Check the Recycle Bin before emptying it. Windows recycling may depend on volume settings. Recovery and immediate free space are not guaranteed.
 
 Only selected regenerable graphics and code caches from applications with known process checks are suggested automatically. Applications can rebuild those caches more slowly on next launch. Active applications are excluded where recognized. Each target is checked again for changes, running processes and links. No cleaner runs in the background. Close the relevant apps before cleanup. Review categories carefully, especially optional crash reports and old temporary files.
