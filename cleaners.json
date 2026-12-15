@@ -1,0 +1,3932 @@
+{
+ "adobe_reader.cache": {
+  "description": "Delete the cache",
+  "exe": [
+   "acroread"
+  ],
+  "name": "Adobe Reader",
+  "paths": [],
+  "title": "Cache"
+ },
+ "adobe_reader.mru": {
+  "description": "Delete the list of recently used documents",
+  "exe": [
+   "acroread"
+  ],
+  "name": "Adobe Reader",
+  "paths": [],
+  "title": "Most recently used"
+ },
+ "adobe_reader.tmp": {
+  "description": "Delete the temporary files",
+  "exe": [
+   "acroread"
+  ],
+  "name": "Adobe Reader",
+  "paths": [],
+  "title": "Temporary files"
+ },
+ "amule.backup": {
+  "description": "Delete the backup files",
+  "exe": [],
+  "name": "aMule",
+  "paths": [
+   "%AppData%/aMule/clients.met.bak",
+   "%AppData%/aMule/logfile.bak"
+  ],
+  "title": "Backup files"
+ },
+ "amule.known_clients": {
+  "description": "Delete the usage history",
+  "exe": [],
+  "name": "aMule",
+  "paths": [
+   "%AppData%/aMule/clients.met",
+   "%AppData%/aMule/emfriends.met"
+  ],
+  "title": "Known clients and friends"
+ },
+ "amule.known_files": {
+  "description": "Delete the usage history",
+  "exe": [],
+  "name": "aMule",
+  "paths": [
+   "%AppData%/aMule/canceled.met",
+   "%AppData%/aMule/known.met",
+   "%AppData%/aMule/known2_64.met"
+  ],
+  "title": "Known files history"
+ },
+ "amule.logs": {
+  "description": "Delete the logs",
+  "exe": [],
+  "name": "aMule",
+  "paths": [
+   "%AppData%/aMule/logfile"
+  ],
+  "title": "Logs"
+ },
+ "amule.temp": {
+  "description": "Delete the temporary files",
+  "exe": [],
+  "name": "aMule",
+  "paths": [
+   "%AppData%/aMule/Temp"
+  ],
+  "title": "Temporary files"
+ },
+ "android_studio.gradle_cache": {
+  "description": "Delete downloaded dependencies and build artifacts",
+  "exe": [
+   "studio.exe",
+   "studio64.exe"
+  ],
+  "name": "Android Studio",
+  "paths": [],
+  "title": "Gradle cache"
+ },
+ "android_studio.ide_cache": {
+  "description": "Delete the cache",
+  "exe": [
+   "studio.exe",
+   "studio64.exe"
+  ],
+  "name": "Android Studio",
+  "paths": [
+   "%LocalAppData%/Google/AndroidStudio*/caches"
+  ],
+  "title": "IDE cache"
+ },
+ "android_studio.logs": {
+  "description": "Delete the logs",
+  "exe": [
+   "studio.exe",
+   "studio64.exe"
+  ],
+  "name": "Android Studio",
+  "paths": [
+   "%LocalAppData%/Google/AndroidStudio*/log/*.log*",
+   "%LocalAppData%/Google/AndroidStudio*/log/threadDumps*"
+  ],
+  "title": "Logs"
+ },
+ "brave.cache": {
+  "description": "Delete the web cache, which reduces time to display revisited pages",
+  "exe": [
+   "brave.exe"
+  ],
+  "name": "Brave",
+  "paths": [
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/B*.tmp",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Cache",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Code Cache",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/DawnGraphiteCache",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/DawnWebGPUCache",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Default/Application Cache",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/GPUCache",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Media Cache",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Network/Network Persistent State",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Pepper Data/Shockwave Flash/CacheWritableAdobeRoot",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Storage/ext/*/*/DawnGraphiteCache",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Storage/ext/*/*/DawnWebGPUCache",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Storage/ext/*/*/GPUCache",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/GPUPersistentCache",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/GrShaderCache",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/GraphiteDawnCache",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Cache",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Code Cache",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */DawnGraphiteCache",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */DawnWebGPUCache",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Default/Application Cache",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */GPUCache",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Media Cache",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Network/Network Persistent State",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Pepper Data/Shockwave Flash/CacheWritableAdobeRoot",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Storage/ext/*/*/DawnGraphiteCache",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Storage/ext/*/*/DawnWebGPUCache",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Storage/ext/*/*/GPUCache",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Safe Browsing Channel IDs-journal",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/ShaderCache",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/component_crx_cache",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/extensions_crx_cache"
+  ],
+  "title": "Cache"
+ },
+ "brave.cookies": {
+  "description": "Delete cookies, which store login information, website preferences, and tracking identifiers",
+  "exe": [
+   "brave.exe"
+  ],
+  "name": "Brave",
+  "paths": [
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Cookies-journal",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Extension Cookies-journal",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Network/Cookies-journal",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Network/TransportSecurity",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Cookies-journal",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Extension Cookies-journal",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Network/Cookies-journal",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Network/TransportSecurity"
+  ],
+  "title": "Cookies"
+ },
+ "brave.crash_reports": {
+  "description": "Delete the files",
+  "exe": [
+   "brave.exe"
+  ],
+  "name": "Brave",
+  "paths": [
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Crash Reports",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Crashpad"
+  ],
+  "title": "Crash reports"
+ },
+ "brave.form_history": {
+  "description": "A history of forms entered in websites",
+  "exe": [
+   "brave.exe"
+  ],
+  "name": "Brave",
+  "paths": [],
+  "title": "Form history"
+ },
+ "brave.history": {
+  "description": "Delete the history which includes visited sites, downloads, and thumbnails",
+  "exe": [
+   "brave.exe"
+  ],
+  "name": "Brave",
+  "paths": [
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Archived History",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Archived History-journal",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/DIPS",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/DownloadMetadata",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/History Index ????-??",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/History Index ????-??-journal",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/History Provider Cache",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/History-journal",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/JumpListIcons",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/JumpListIconsMostVisited",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/JumpListIconsOld",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/JumpListIconsRecentClosed",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/MediaDeviceSalts",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/MediaDeviceSalts-journal",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Network Action Predictor",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Network Action Predictor-journal",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Origin Bound Certs-journal",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Reporting and NEL",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Reporting and NEL-journal",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Shortcuts",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Shortcuts-journal",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Thumbnails",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Thumbnails-journal",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Top Sites",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Top Sites-journal",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Visited Links",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Archived History",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Archived History-journal",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */DIPS",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */DownloadMetadata",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */History Index ????-??",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */History Index ????-??-journal",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */History Provider Cache",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */History-journal",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */JumpListIcons",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */JumpListIconsMostVisited",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */JumpListIconsOld",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */JumpListIconsRecentClosed",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */MediaDeviceSalts",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */MediaDeviceSalts-journal",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Network Action Predictor",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Network Action Predictor-journal",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Origin Bound Certs-journal",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Reporting and NEL",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Reporting and NEL-journal",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Shortcuts",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Shortcuts-journal",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Thumbnails",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Thumbnails-journal",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Top Sites",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Top Sites-journal",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Visited Links",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Safe Browsing Cookies-journal",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/chrome_shutdown_ms.txt"
+  ],
+  "title": "History"
+ },
+ "brave.passwords": {
+  "description": "A database of usernames and passwords as well as a list of sites that should not store passwords",
+  "exe": [
+   "brave.exe"
+  ],
+  "name": "Brave",
+  "paths": [
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Login Data",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Login Data-journal",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Login Data",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Login Data-journal"
+  ],
+  "title": "Passwords"
+ },
+ "brave.search_engines": {
+  "description": "Reset the search engine usage history and delete non-factory search engines, some of which are added automatically",
+  "exe": [
+   "brave.exe"
+  ],
+  "name": "Brave",
+  "paths": [],
+  "title": "Search engines"
+ },
+ "brave.session": {
+  "description": "Previously open tabs and windows",
+  "exe": [
+   "brave.exe"
+  ],
+  "name": "Brave",
+  "paths": [
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Current Session",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Current Tabs",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Last Session",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Last Tabs",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Sessions",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Current Session",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Current Tabs",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Last Session",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Last Tabs",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Sessions"
+  ],
+  "title": "Session"
+ },
+ "brave.site_data": {
+  "description": "Delete LocalStorage, IndexedDB, and other data stored by websites",
+  "exe": [
+   "brave.exe"
+  ],
+  "name": "Brave",
+  "paths": [
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Extension State",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/File System",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/IndexedDB",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Local Storage",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Pepper Data/Shockwave Flash/WritableRoot",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/QuotaManager",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/QuotaManager-journal",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Service Worker",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Session Storage",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/WebStorage",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/databases/http*",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Extension State",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */File System",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */IndexedDB",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Local Storage",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Pepper Data/Shockwave Flash/WritableRoot",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */QuotaManager",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */QuotaManager-journal",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Service Worker",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Session Storage",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */WebStorage",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */databases/http*"
+  ],
+  "title": "Site data"
+ },
+ "brave.site_preferences": {
+  "description": "Settings for individual sites",
+  "exe": [
+   "brave.exe"
+  ],
+  "name": "Brave",
+  "paths": [],
+  "title": "Site preferences"
+ },
+ "brave.sync": {
+  "description": "Delete the sync data (including web apps) and sign out of the browser",
+  "exe": [
+   "brave.exe"
+  ],
+  "name": "Brave",
+  "paths": [
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Sync Data",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Default/Sync Data Backup",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Sync Data",
+   "%LocalAppData%/BraveSoftware/Brave-Browser/User Data/Profile */Sync Data Backup"
+  ],
+  "title": "Sync"
+ },
+ "brave.vacuum": {
+  "description": "Clean database fragmentation to reduce space and improve speed without removing any data",
+  "exe": [
+   "brave.exe"
+  ],
+  "name": "Brave",
+  "paths": [],
+  "title": "Vacuum"
+ },
+ "chromium.cache": {
+  "description": "Delete the web cache, which reduces time to display revisited pages",
+  "exe": [
+   "chrome.exe"
+  ],
+  "name": "Chromium",
+  "paths": [
+   "%LocalAppData%/Chromium/User Data/B*.tmp",
+   "%LocalAppData%/Chromium/User Data/Default/Cache",
+   "%LocalAppData%/Chromium/User Data/Default/Code Cache",
+   "%LocalAppData%/Chromium/User Data/Default/DawnCache",
+   "%LocalAppData%/Chromium/User Data/Default/DawnGraphiteCache",
+   "%LocalAppData%/Chromium/User Data/Default/DawnWebGPUCache",
+   "%LocalAppData%/Chromium/User Data/Default/Default/Application Cache",
+   "%LocalAppData%/Chromium/User Data/Default/GPUCache",
+   "%LocalAppData%/Chromium/User Data/Default/Media Cache",
+   "%LocalAppData%/Chromium/User Data/Default/Network/Network Persistent State",
+   "%LocalAppData%/Chromium/User Data/Default/Storage/ext/*/*/DawnGraphiteCache",
+   "%LocalAppData%/Chromium/User Data/Default/Storage/ext/*/*/DawnWebGPUCache",
+   "%LocalAppData%/Chromium/User Data/Default/Storage/ext/*/*/GPUCache",
+   "%LocalAppData%/Chromium/User Data/GPUPersistentCache",
+   "%LocalAppData%/Chromium/User Data/GrShaderCache",
+   "%LocalAppData%/Chromium/User Data/GraphiteDawnCache",
+   "%LocalAppData%/Chromium/User Data/Profile */Cache",
+   "%LocalAppData%/Chromium/User Data/Profile */Code Cache",
+   "%LocalAppData%/Chromium/User Data/Profile */DawnCache",
+   "%LocalAppData%/Chromium/User Data/Profile */DawnGraphiteCache",
+   "%LocalAppData%/Chromium/User Data/Profile */DawnWebGPUCache",
+   "%LocalAppData%/Chromium/User Data/Profile */Default/Application Cache",
+   "%LocalAppData%/Chromium/User Data/Profile */GPUCache",
+   "%LocalAppData%/Chromium/User Data/Profile */Media Cache",
+   "%LocalAppData%/Chromium/User Data/Profile */Network/Network Persistent State",
+   "%LocalAppData%/Chromium/User Data/Profile */Storage/ext/*/*/DawnGraphiteCache",
+   "%LocalAppData%/Chromium/User Data/Profile */Storage/ext/*/*/DawnWebGPUCache",
+   "%LocalAppData%/Chromium/User Data/Profile */Storage/ext/*/*/GPUCache",
+   "%LocalAppData%/Chromium/User Data/Safe Browsing Channel IDs-journal",
+   "%LocalAppData%/Chromium/User Data/ShaderCache",
+   "%LocalAppData%/Chromium/User Data/component_crx_cache",
+   "%LocalAppData%/Chromium/User Data/extensions_crx_cache"
+  ],
+  "title": "Cache"
+ },
+ "chromium.cookies": {
+  "description": "Delete cookies, which store login information, website preferences, and tracking identifiers",
+  "exe": [
+   "chrome.exe"
+  ],
+  "name": "Chromium",
+  "paths": [
+   "%LocalAppData%/Chromium/User Data/Default/Cookies-journal",
+   "%LocalAppData%/Chromium/User Data/Default/Extension Cookies-journal",
+   "%LocalAppData%/Chromium/User Data/Default/Network/Cookies-journal",
+   "%LocalAppData%/Chromium/User Data/Default/Network/TransportSecurity",
+   "%LocalAppData%/Chromium/User Data/Profile */Cookies-journal",
+   "%LocalAppData%/Chromium/User Data/Profile */Extension Cookies-journal",
+   "%LocalAppData%/Chromium/User Data/Profile */Network/Cookies-journal",
+   "%LocalAppData%/Chromium/User Data/Profile */Network/TransportSecurity"
+  ],
+  "title": "Cookies"
+ },
+ "chromium.crash_reports": {
+  "description": "Delete the files",
+  "exe": [
+   "chrome.exe"
+  ],
+  "name": "Chromium",
+  "paths": [
+   "%LocalAppData%/Chromium/User Data/Crash Reports",
+   "%LocalAppData%/Chromium/User Data/Crashpad"
+  ],
+  "title": "Crash reports"
+ },
+ "chromium.form_history": {
+  "description": "A history of forms entered in websites",
+  "exe": [
+   "chrome.exe"
+  ],
+  "name": "Chromium",
+  "paths": [
+   "%LocalAppData%/Chromium/User Data/Default/Web Data-journal",
+   "%LocalAppData%/Chromium/User Data/Profile */Web Data-journal"
+  ],
+  "title": "Form history"
+ },
+ "chromium.history": {
+  "description": "Delete the history which includes visited sites, downloads, and thumbnails",
+  "exe": [
+   "chrome.exe"
+  ],
+  "name": "Chromium",
+  "paths": [
+   "%LocalAppData%/Chromium/User Data/Default/Archived History",
+   "%LocalAppData%/Chromium/User Data/Default/Archived History-journal",
+   "%LocalAppData%/Chromium/User Data/Default/DIPS",
+   "%LocalAppData%/Chromium/User Data/Default/DownloadMetadata",
+   "%LocalAppData%/Chromium/User Data/Default/History Index ????-??",
+   "%LocalAppData%/Chromium/User Data/Default/History Index ????-??-journal",
+   "%LocalAppData%/Chromium/User Data/Default/History Provider Cache",
+   "%LocalAppData%/Chromium/User Data/Default/History-journal",
+   "%LocalAppData%/Chromium/User Data/Default/JumpListIcons",
+   "%LocalAppData%/Chromium/User Data/Default/JumpListIconsMostVisited",
+   "%LocalAppData%/Chromium/User Data/Default/JumpListIconsOld",
+   "%LocalAppData%/Chromium/User Data/Default/JumpListIconsRecentClosed",
+   "%LocalAppData%/Chromium/User Data/Default/MediaDeviceSalts",
+   "%LocalAppData%/Chromium/User Data/Default/MediaDeviceSalts-journal",
+   "%LocalAppData%/Chromium/User Data/Default/Network Action Predictor",
+   "%LocalAppData%/Chromium/User Data/Default/Network Action Predictor-journal",
+   "%LocalAppData%/Chromium/User Data/Default/Origin Bound Certs-journal",
+   "%LocalAppData%/Chromium/User Data/Default/Reporting and NEL",
+   "%LocalAppData%/Chromium/User Data/Default/Reporting and NEL-journal",
+   "%LocalAppData%/Chromium/User Data/Default/Shortcuts",
+   "%LocalAppData%/Chromium/User Data/Default/Shortcuts-journal",
+   "%LocalAppData%/Chromium/User Data/Default/Thumbnails",
+   "%LocalAppData%/Chromium/User Data/Default/Thumbnails-journal",
+   "%LocalAppData%/Chromium/User Data/Default/Top Sites",
+   "%LocalAppData%/Chromium/User Data/Default/Top Sites-journal",
+   "%LocalAppData%/Chromium/User Data/Default/Visited Links",
+   "%LocalAppData%/Chromium/User Data/Default/WebStorage/QuotaManager",
+   "%LocalAppData%/Chromium/User Data/Default/WebStorage/QuotaManager-journal",
+   "%LocalAppData%/Chromium/User Data/Profile */Archived History",
+   "%LocalAppData%/Chromium/User Data/Profile */Archived History-journal",
+   "%LocalAppData%/Chromium/User Data/Profile */DIPS",
+   "%LocalAppData%/Chromium/User Data/Profile */DownloadMetadata",
+   "%LocalAppData%/Chromium/User Data/Profile */History Index ????-??",
+   "%LocalAppData%/Chromium/User Data/Profile */History Index ????-??-journal",
+   "%LocalAppData%/Chromium/User Data/Profile */History Provider Cache",
+   "%LocalAppData%/Chromium/User Data/Profile */History-journal",
+   "%LocalAppData%/Chromium/User Data/Profile */JumpListIcons",
+   "%LocalAppData%/Chromium/User Data/Profile */JumpListIconsMostVisited",
+   "%LocalAppData%/Chromium/User Data/Profile */JumpListIconsOld",
+   "%LocalAppData%/Chromium/User Data/Profile */JumpListIconsRecentClosed",
+   "%LocalAppData%/Chromium/User Data/Profile */MediaDeviceSalts",
+   "%LocalAppData%/Chromium/User Data/Profile */MediaDeviceSalts-journal",
+   "%LocalAppData%/Chromium/User Data/Profile */Network Action Predictor",
+   "%LocalAppData%/Chromium/User Data/Profile */Network Action Predictor-journal",
+   "%LocalAppData%/Chromium/User Data/Profile */Origin Bound Certs-journal",
+   "%LocalAppData%/Chromium/User Data/Profile */Reporting and NEL",
+   "%LocalAppData%/Chromium/User Data/Profile */Reporting and NEL-journal",
+   "%LocalAppData%/Chromium/User Data/Profile */Shortcuts",
+   "%LocalAppData%/Chromium/User Data/Profile */Shortcuts-journal",
+   "%LocalAppData%/Chromium/User Data/Profile */Thumbnails",
+   "%LocalAppData%/Chromium/User Data/Profile */Thumbnails-journal",
+   "%LocalAppData%/Chromium/User Data/Profile */Top Sites",
+   "%LocalAppData%/Chromium/User Data/Profile */Top Sites-journal",
+   "%LocalAppData%/Chromium/User Data/Profile */Visited Links",
+   "%LocalAppData%/Chromium/User Data/Profile */WebStorage/QuotaManager",
+   "%LocalAppData%/Chromium/User Data/Profile */WebStorage/QuotaManager-journal",
+   "%LocalAppData%/Chromium/User Data/Safe Browsing Cookies-journal",
+   "%LocalAppData%/Chromium/User Data/chrome_shutdown_ms.txt"
+  ],
+  "title": "History"
+ },
+ "chromium.passwords": {
+  "description": "A database of usernames and passwords as well as a list of sites that should not store passwords",
+  "exe": [
+   "chrome.exe"
+  ],
+  "name": "Chromium",
+  "paths": [
+   "%LocalAppData%/Chromium/User Data/Default/Login Data",
+   "%LocalAppData%/Chromium/User Data/Default/Login Data For Account",
+   "%LocalAppData%/Chromium/User Data/Default/Login Data For Account-journal",
+   "%LocalAppData%/Chromium/User Data/Default/Login Data-journal",
+   "%LocalAppData%/Chromium/User Data/Profile */Login Data",
+   "%LocalAppData%/Chromium/User Data/Profile */Login Data For Account",
+   "%LocalAppData%/Chromium/User Data/Profile */Login Data For Account-journal",
+   "%LocalAppData%/Chromium/User Data/Profile */Login Data-journal"
+  ],
+  "title": "Passwords"
+ },
+ "chromium.search_engines": {
+  "description": "Reset the search engine usage history and delete non-factory search engines, some of which are added automatically",
+  "exe": [
+   "chrome.exe"
+  ],
+  "name": "Chromium",
+  "paths": [],
+  "title": "Search engines"
+ },
+ "chromium.session": {
+  "description": "Previously open tabs and windows",
+  "exe": [
+   "chrome.exe"
+  ],
+  "name": "Chromium",
+  "paths": [
+   "%LocalAppData%/Chromium/User Data/Default/Current Session",
+   "%LocalAppData%/Chromium/User Data/Default/Current Tabs",
+   "%LocalAppData%/Chromium/User Data/Default/Last Session",
+   "%LocalAppData%/Chromium/User Data/Default/Last Tabs",
+   "%LocalAppData%/Chromium/User Data/Default/Sessions",
+   "%LocalAppData%/Chromium/User Data/Profile */Current Session",
+   "%LocalAppData%/Chromium/User Data/Profile */Current Tabs",
+   "%LocalAppData%/Chromium/User Data/Profile */Last Session",
+   "%LocalAppData%/Chromium/User Data/Profile */Last Tabs",
+   "%LocalAppData%/Chromium/User Data/Profile */Sessions"
+  ],
+  "title": "Session"
+ },
+ "chromium.site_data": {
+  "description": "Delete LocalStorage, IndexedDB, and other data stored by websites",
+  "exe": [
+   "chrome.exe"
+  ],
+  "name": "Chromium",
+  "paths": [
+   "%LocalAppData%/Chromium/User Data/Default/Extension State",
+   "%LocalAppData%/Chromium/User Data/Default/File System",
+   "%LocalAppData%/Chromium/User Data/Default/IndexedDB",
+   "%LocalAppData%/Chromium/User Data/Default/Local Storage",
+   "%LocalAppData%/Chromium/User Data/Default/QuotaManager",
+   "%LocalAppData%/Chromium/User Data/Default/QuotaManager-journal",
+   "%LocalAppData%/Chromium/User Data/Default/Service Worker",
+   "%LocalAppData%/Chromium/User Data/Default/Session Storage",
+   "%LocalAppData%/Chromium/User Data/Default/WebStorage",
+   "%LocalAppData%/Chromium/User Data/Default/databases/http*",
+   "%LocalAppData%/Chromium/User Data/Profile */Extension State",
+   "%LocalAppData%/Chromium/User Data/Profile */File System",
+   "%LocalAppData%/Chromium/User Data/Profile */IndexedDB",
+   "%LocalAppData%/Chromium/User Data/Profile */Local Storage",
+   "%LocalAppData%/Chromium/User Data/Profile */QuotaManager",
+   "%LocalAppData%/Chromium/User Data/Profile */QuotaManager-journal",
+   "%LocalAppData%/Chromium/User Data/Profile */Service Worker",
+   "%LocalAppData%/Chromium/User Data/Profile */Session Storage",
+   "%LocalAppData%/Chromium/User Data/Profile */WebStorage",
+   "%LocalAppData%/Chromium/User Data/Profile */databases/http*"
+  ],
+  "title": "Site data"
+ },
+ "chromium.site_preferences": {
+  "description": "Settings for individual sites",
+  "exe": [
+   "chrome.exe"
+  ],
+  "name": "Chromium",
+  "paths": [],
+  "title": "Site preferences"
+ },
+ "chromium.sync": {
+  "description": "Delete the sync data (including web apps) and sign out of the browser",
+  "exe": [
+   "chrome.exe"
+  ],
+  "name": "Chromium",
+  "paths": [
+   "%LocalAppData%/Chromium/User Data/Default/Sync Data",
+   "%LocalAppData%/Chromium/User Data/Profile */Sync Data"
+  ],
+  "title": "Sync"
+ },
+ "chromium.vacuum": {
+  "description": "Clean database fragmentation to reduce space and improve speed without removing any data",
+  "exe": [
+   "chrome.exe"
+  ],
+  "name": "Chromium",
+  "paths": [],
+  "title": "Vacuum"
+ },
+ "claude.backup": {
+  "description": "Delete the backup files",
+  "exe": [
+   "Claude.exe"
+  ],
+  "name": "Claude",
+  "paths": [],
+  "title": "Backup files"
+ },
+ "claude.cache": {
+  "description": "Delete the cache",
+  "exe": [
+   "Claude.exe"
+  ],
+  "name": "Claude",
+  "paths": [],
+  "title": "Cache"
+ },
+ "claude.file_history": {
+  "description": "Delete the file history used for /restore",
+  "exe": [
+   "Claude.exe"
+  ],
+  "name": "Claude",
+  "paths": [],
+  "title": "File history"
+ },
+ "claude.logs": {
+  "description": "Delete the logs",
+  "exe": [
+   "Claude.exe"
+  ],
+  "name": "Claude",
+  "paths": [],
+  "title": "Logs"
+ },
+ "claude.session": {
+  "description": "Delete the conversation history",
+  "exe": [
+   "Claude.exe"
+  ],
+  "name": "Claude",
+  "paths": [],
+  "title": "Session"
+ },
+ "claude.shell_snapshots": {
+  "description": "Delete the files",
+  "exe": [
+   "Claude.exe"
+  ],
+  "name": "Claude",
+  "paths": [],
+  "title": "Shell snapshots"
+ },
+ "claude.tmp": {
+  "description": "Delete the temporary files",
+  "exe": [
+   "Claude.exe"
+  ],
+  "name": "Claude",
+  "paths": [],
+  "title": "Temporary files"
+ },
+ "deepscan.angular": {
+  "description": "Delete the files",
+  "exe": [],
+  "name": "Deep scan",
+  "paths": [],
+  "title": ".angular"
+ },
+ "deepscan.backup": {
+  "description": "Delete the backup files",
+  "exe": [],
+  "name": "Deep scan",
+  "paths": [],
+  "title": "Backup files"
+ },
+ "deepscan.ds_store": {
+  "description": "Delete the files",
+  "exe": [],
+  "name": "Deep scan",
+  "paths": [],
+  "title": ".DS_Store"
+ },
+ "deepscan.node_modules": {
+  "description": "Delete the files",
+  "exe": [],
+  "name": "Deep scan",
+  "paths": [],
+  "title": "node_modules"
+ },
+ "deepscan.pycache": {
+  "description": "Delete the files",
+  "exe": [],
+  "name": "Deep scan",
+  "paths": [],
+  "title": "__pycache__"
+ },
+ "deepscan.thumbs_db": {
+  "description": "Delete the files",
+  "exe": [],
+  "name": "Deep scan",
+  "paths": [],
+  "title": "Thumbs.db"
+ },
+ "deepscan.tmp": {
+  "description": "Delete the temporary files",
+  "exe": [],
+  "name": "Deep scan",
+  "paths": [],
+  "title": "Temporary files"
+ },
+ "deepscan.venv": {
+  "description": "Delete the files",
+  "exe": [],
+  "name": "Deep scan",
+  "paths": [],
+  "title": "venv"
+ },
+ "deepscan.vim_swap_root": {
+  "description": "Delete the backup files",
+  "exe": [],
+  "name": "Deep scan",
+  "paths": [],
+  "title": "VIM swap files across system"
+ },
+ "deepscan.vim_swap_user": {
+  "description": "Delete the backup files",
+  "exe": [],
+  "name": "Deep scan",
+  "paths": [],
+  "title": "VIM swap files under user profile"
+ },
+ "discord.cache": {
+  "description": "Delete the web cache, which reduces time to display revisited pages. This also clears favorited GIFs.",
+  "exe": [
+   "Discord.exe",
+   "DiscordPTB.exe",
+   "DiscordCanary.exe",
+   "DiscordDevelopment.exe"
+  ],
+  "name": "Discord",
+  "paths": [],
+  "title": "Cache"
+ },
+ "discord.cookies": {
+  "description": "Delete cookies, which store login information, website preferences, and tracking identifiers",
+  "exe": [
+   "Discord.exe",
+   "DiscordPTB.exe",
+   "DiscordCanary.exe",
+   "DiscordDevelopment.exe"
+  ],
+  "name": "Discord",
+  "paths": [],
+  "title": "Cookies"
+ },
+ "discord.history": {
+  "description": "Delete the history which includes visited sites, downloads, and thumbnails",
+  "exe": [
+   "Discord.exe",
+   "DiscordPTB.exe",
+   "DiscordCanary.exe",
+   "DiscordDevelopment.exe"
+  ],
+  "name": "Discord",
+  "paths": [],
+  "title": "History"
+ },
+ "discord.vacuum": {
+  "description": "Clean database fragmentation to reduce space and improve speed without removing any data",
+  "exe": [
+   "Discord.exe",
+   "DiscordPTB.exe",
+   "DiscordCanary.exe",
+   "DiscordDevelopment.exe"
+  ],
+  "name": "Discord",
+  "paths": [],
+  "title": "Vacuum"
+ },
+ "docker.cache": {
+  "description": "Delete the cache",
+  "exe": [
+   "com.docker.backend.exe",
+   "Docker Desktop.exe"
+  ],
+  "name": "Docker Desktop",
+  "paths": [
+   "%AppData%/Docker Desktop/Cache",
+   "%AppData%/Docker Desktop/Code Cache",
+   "%AppData%/Docker Desktop/DawnGraphiteCache",
+   "%AppData%/Docker Desktop/DawnWebGPUCache",
+   "%AppData%/Docker Desktop/GPUCache",
+   "%AppData%/Docker Desktop/Network/Network Persistent State",
+   "%AppData%/Docker Desktop/Session Storage",
+   "%AppData%/Docker Desktop/Shared Dictionary",
+   "%AppData%/Docker Desktop/blob_storage",
+   "%AppData%/Docker Desktop/bugsnag",
+   "%LocalAppData%/Docker Desktop/bugsnag"
+  ],
+  "title": "Cache"
+ },
+ "docker.logs": {
+  "description": "Delete the logs",
+  "exe": [
+   "com.docker.backend.exe",
+   "Docker Desktop.exe"
+  ],
+  "name": "Docker Desktop",
+  "paths": [
+   "%LocalAppData%/Docker/log"
+  ],
+  "title": "Logs"
+ },
+ "docker.session": {
+  "description": "Delete the conversation history",
+  "exe": [
+   "com.docker.backend.exe",
+   "Docker Desktop.exe"
+  ],
+  "name": "Docker Desktop",
+  "paths": [],
+  "title": "AI assistant"
+ },
+ "filezilla.mru": {
+  "description": "Delete the usage history",
+  "exe": [
+   "filezilla.exe"
+  ],
+  "name": "FileZilla",
+  "paths": [
+   "%AppData%/FileZilla/recentservers.xml"
+  ],
+  "title": "Most recently used"
+ },
+ "firefox.backup": {
+  "description": "Delete the backup files",
+  "exe": [
+   "firefox.exe"
+  ],
+  "name": "Firefox",
+  "paths": [
+   "%AppData%/Mozilla/Firefox/Profiles/*/bookmarkbackups/*.json",
+   "%AppData%/Mozilla/Firefox/Profiles/*/bookmarkbackups/*.jsonlz4"
+  ],
+  "title": "Backup files"
+ },
+ "firefox.cache": {
+  "description": "Delete the cache",
+  "exe": [
+   "firefox.exe"
+  ],
+  "name": "Firefox",
+  "paths": [
+   "%AppData%/Mozilla/Firefox/Profiles/*/netpredictions.sqlite",
+   "%LocalAppData%/Mozilla/Firefox/Profiles/*/OfflineCache",
+   "%LocalAppData%/Mozilla/Firefox/Profiles/*/cache2",
+   "%LocalAppData%/Mozilla/Firefox/Profiles/*/jumpListCache"
+  ],
+  "title": "Cache"
+ },
+ "firefox.cookies": {
+  "description": "Delete cookies, which store login information, website preferences, and tracking identifiers",
+  "exe": [
+   "firefox.exe"
+  ],
+  "name": "Firefox",
+  "paths": [
+   "%AppData%/Mozilla/Firefox/Profiles/*/cookies.txt"
+  ],
+  "title": "Cookies"
+ },
+ "firefox.crash_reports": {
+  "description": "Delete the files",
+  "exe": [
+   "firefox.exe"
+  ],
+  "name": "Firefox",
+  "paths": [
+   "%AppData%/Mozilla/Firefox/Crash Reports",
+   "%AppData%/Mozilla/Firefox/Profiles/*/minidumps/*.dmp"
+  ],
+  "title": "Crash reports"
+ },
+ "firefox.forms": {
+  "description": "Saved form entries and search bar history",
+  "exe": [
+   "firefox.exe"
+  ],
+  "name": "Firefox",
+  "paths": [
+   "%AppData%/Mozilla/Firefox/Profiles/*/formhistory.dat",
+   "%AppData%/Mozilla/Firefox/Profiles/*/formhistory.sqlite"
+  ],
+  "title": "Form history"
+ },
+ "firefox.passwords": {
+  "description": "A database of usernames and passwords as well as a list of sites that should not store passwords",
+  "exe": [
+   "firefox.exe"
+  ],
+  "name": "Firefox",
+  "paths": [
+   "%AppData%/Mozilla/Firefox/Profiles/*/logins.json",
+   "%AppData%/Mozilla/Firefox/Profiles/*/signons.sqlite",
+   "%AppData%/Mozilla/Firefox/Profiles/*/signons.txt",
+   "%AppData%/Mozilla/Firefox/Profiles/*/signons2.txt",
+   "%AppData%/Mozilla/Firefox/Profiles/*/signons3.txt"
+  ],
+  "title": "Passwords"
+ },
+ "firefox.session": {
+  "description": "Previously open tabs and windows",
+  "exe": [
+   "firefox.exe"
+  ],
+  "name": "Firefox",
+  "paths": [
+   "%AppData%/Mozilla/Firefox/Profiles/*/sessionCheckpoints.json",
+   "%AppData%/Mozilla/Firefox/Profiles/*/sessionstore*.js*",
+   "%AppData%/Mozilla/Firefox/Profiles/*/sessionstore-backups/previous.bak",
+   "%AppData%/Mozilla/Firefox/Profiles/*/sessionstore-backups/previous.js*",
+   "%AppData%/Mozilla/Firefox/Profiles/*/sessionstore-backups/recovery.bak*",
+   "%AppData%/Mozilla/Firefox/Profiles/*/sessionstore-backups/recovery.js*",
+   "%AppData%/Mozilla/Firefox/Profiles/*/sessionstore-backups/upgrade.js*-20*",
+   "%AppData%/Mozilla/Firefox/Profiles/*/sessionstore.bak*"
+  ],
+  "title": "Session"
+ },
+ "firefox.site_data": {
+  "description": "Delete LocalStorage, IndexedDB, and other data stored by websites",
+  "exe": [
+   "firefox.exe"
+  ],
+  "name": "Firefox",
+  "paths": [
+   "%AppData%/Mozilla/Firefox/Profiles/*/storage.sqlite",
+   "%AppData%/Mozilla/Firefox/Profiles/*/storage/default/http*",
+   "%AppData%/Mozilla/Firefox/Profiles/*/webappsstore.sqlite"
+  ],
+  "title": "Site data"
+ },
+ "firefox.site_preferences": {
+  "description": "Settings for individual sites",
+  "exe": [
+   "firefox.exe"
+  ],
+  "name": "Firefox",
+  "paths": [
+   "%AppData%/Mozilla/Firefox/Profiles/*/content-prefs.sqlite",
+   "%AppData%/Mozilla/Firefox/Profiles/*/permissions.sqlite"
+  ],
+  "title": "Site preferences"
+ },
+ "firefox.url_history": {
+  "description": "List of visited web pages",
+  "exe": [
+   "firefox.exe"
+  ],
+  "name": "Firefox",
+  "paths": [
+   "%AppData%/Mozilla/Firefox/Profiles/*/AlternateServices.bin",
+   "%AppData%/Mozilla/Firefox/Profiles/*/AlternateServices.txt",
+   "%AppData%/Mozilla/Firefox/Profiles/*/SiteSecurityServiceState.bin",
+   "%AppData%/Mozilla/Firefox/Profiles/*/SiteSecurityServiceState.txt",
+   "%AppData%/Mozilla/Firefox/Profiles/*/bounce-tracking-protection.sqlite",
+   "%AppData%/Mozilla/Firefox/Profiles/*/downloads.rdf",
+   "%AppData%/Mozilla/Firefox/Profiles/*/downloads.sqlite",
+   "%AppData%/Mozilla/Firefox/Profiles/*/history.dat",
+   "%LocalAppData%/Mozilla/Firefox/Profiles/*/thumbnails"
+  ],
+  "title": "URL history"
+ },
+ "firefox.vacuum": {
+  "description": "Clean database fragmentation to reduce space and improve speed without removing any data",
+  "exe": [
+   "firefox.exe"
+  ],
+  "name": "Firefox",
+  "paths": [],
+  "title": "Vacuum"
+ },
+ "flash.cache": {
+  "description": "Delete the cache",
+  "exe": [],
+  "name": "Flash Player",
+  "paths": [
+   "%AppData%/Adobe/Flash Player/AFCache",
+   "%AppData%/Adobe/Flash Player/APSPrivateData2",
+   "%AppData%/Adobe/Flash Player/AssetCache",
+   "%AppData%/Adobe/Flash Player/Icon Cache",
+   "%AppData%/Adobe/Flash Player/NativeCache"
+  ],
+  "title": "Cache"
+ },
+ "flash.cookies": {
+  "description": "Delete cookies, which store login information, website preferences, and tracking identifiers",
+  "exe": [],
+  "name": "Flash Player",
+  "paths": [
+   "%AppData%/Macromedia/Flash Player/#SharedObjects",
+   "%AppData%/Macromedia/Flash Player/macromedia.com/support/flashplayer/sys"
+  ],
+  "title": "Cookies"
+ },
+ "gimp.cache": {
+  "description": "Delete the cache",
+  "exe": [
+   "gimp-2.4.exe",
+   "gimp-2.6.exe",
+   "gimp-2.8.exe",
+   "gimp-2.10.exe"
+  ],
+  "name": "GIMP",
+  "paths": [],
+  "title": "Cache"
+ },
+ "gimp.tmp": {
+  "description": "Delete the temporary files",
+  "exe": [
+   "gimp-2.4.exe",
+   "gimp-2.6.exe",
+   "gimp-2.8.exe",
+   "gimp-2.10.exe"
+  ],
+  "name": "GIMP",
+  "paths": [
+   "%AppData%/GIMP/2.10/tmp"
+  ],
+  "title": "Temporary files"
+ },
+ "google_chrome.ai": {
+  "description": "Delete the AI models",
+  "exe": [
+   "chrome.exe"
+  ],
+  "name": "Google Chrome",
+  "paths": [
+   "%LocalAppData%/Google/Chrome/User Data/Default/OptGuideOnDeviceClassifierModel",
+   "%LocalAppData%/Google/Chrome/User Data/Default/OptGuideOnDeviceModel",
+   "%LocalAppData%/Google/Chrome/User Data/OnDeviceHeadSuggestModel",
+   "%LocalAppData%/Google/Chrome/User Data/OptGuideOnDeviceClassifierModel",
+   "%LocalAppData%/Google/Chrome/User Data/OptGuideOnDeviceModel",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */OptGuideOnDeviceClassifierModel",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */OptGuideOnDeviceModel"
+  ],
+  "title": "AI"
+ },
+ "google_chrome.cache": {
+  "description": "Delete the web cache, which reduces time to display revisited pages",
+  "exe": [
+   "chrome.exe"
+  ],
+  "name": "Google Chrome",
+  "paths": [
+   "%LocalAppData%/Google/Chrome/User Data/B*.tmp",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Cache",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Code Cache",
+   "%LocalAppData%/Google/Chrome/User Data/Default/DawnGraphiteCache",
+   "%LocalAppData%/Google/Chrome/User Data/Default/DawnWebGPUCache",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Default/Application Cache",
+   "%LocalAppData%/Google/Chrome/User Data/Default/GPUCache",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Media Cache",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Network/Network Persistent State",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Pepper Data/Shockwave Flash/CacheWritableAdobeRoot",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Storage/ext/*/*/DawnGraphiteCache",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Storage/ext/*/*/DawnWebGPUCache",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Storage/ext/*/*/GPUCache",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Storage/ext/*/*/Network/Network Persistent State",
+   "%LocalAppData%/Google/Chrome/User Data/GPUPersistentCache",
+   "%LocalAppData%/Google/Chrome/User Data/GrShaderCache",
+   "%LocalAppData%/Google/Chrome/User Data/GraphiteDawnCache",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Cache",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Code Cache",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */DawnGraphiteCache",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */DawnWebGPUCache",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Default/Application Cache",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */GPUCache",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Media Cache",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Network/Network Persistent State",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Pepper Data/Shockwave Flash/CacheWritableAdobeRoot",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Storage/ext/*/*/DawnGraphiteCache",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Storage/ext/*/*/DawnWebGPUCache",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Storage/ext/*/*/GPUCache",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Storage/ext/*/*/Network/Network Persistent State",
+   "%LocalAppData%/Google/Chrome/User Data/Safe Browsing Channel IDs-journal",
+   "%LocalAppData%/Google/Chrome/User Data/ShaderCache",
+   "%LocalAppData%/Google/Chrome/User Data/component_crx_cache",
+   "%LocalAppData%/Google/Chrome/User Data/extensions_crx_cache"
+  ],
+  "title": "Cache"
+ },
+ "google_chrome.cookies": {
+  "description": "Delete cookies, which store login information, website preferences, and tracking identifiers",
+  "exe": [
+   "chrome.exe"
+  ],
+  "name": "Google Chrome",
+  "paths": [
+   "%LocalAppData%/Google/Chrome/User Data/Default/Cookies-journal",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Extension Cookies-journal",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Network/Cookies-journal",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Network/TransportSecurity",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Storage/ext/*/*/TransportSecurity",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Cookies-journal",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Extension Cookies-journal",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Network/Cookies-journal",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Network/TransportSecurity",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Storage/ext/*/*/TransportSecurity"
+  ],
+  "title": "Cookies"
+ },
+ "google_chrome.crash_reports": {
+  "description": "Delete the files",
+  "exe": [
+   "chrome.exe"
+  ],
+  "name": "Google Chrome",
+  "paths": [
+   "%LocalAppData%/Google/Chrome/User Data/Crash Reports",
+   "%LocalAppData%/Google/Chrome/User Data/Crashpad"
+  ],
+  "title": "Crash reports"
+ },
+ "google_chrome.form_history": {
+  "description": "A history of forms entered in websites",
+  "exe": [
+   "chrome.exe"
+  ],
+  "name": "Google Chrome",
+  "paths": [],
+  "title": "Form history"
+ },
+ "google_chrome.history": {
+  "description": "Delete the history which includes visited sites, downloads, and thumbnails",
+  "exe": [
+   "chrome.exe"
+  ],
+  "name": "Google Chrome",
+  "paths": [
+   "%LocalAppData%/Google/Chrome/User Data/Default/Archived History",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Archived History-journal",
+   "%LocalAppData%/Google/Chrome/User Data/Default/DIPS",
+   "%LocalAppData%/Google/Chrome/User Data/Default/DownloadMetadata",
+   "%LocalAppData%/Google/Chrome/User Data/Default/History Index ????-??",
+   "%LocalAppData%/Google/Chrome/User Data/Default/History Index ????-??-journal",
+   "%LocalAppData%/Google/Chrome/User Data/Default/History Provider Cache",
+   "%LocalAppData%/Google/Chrome/User Data/Default/History-journal",
+   "%LocalAppData%/Google/Chrome/User Data/Default/JumpListIcons",
+   "%LocalAppData%/Google/Chrome/User Data/Default/JumpListIconsMostVisited",
+   "%LocalAppData%/Google/Chrome/User Data/Default/JumpListIconsOld",
+   "%LocalAppData%/Google/Chrome/User Data/Default/JumpListIconsRecentClosed",
+   "%LocalAppData%/Google/Chrome/User Data/Default/MediaDeviceSalts",
+   "%LocalAppData%/Google/Chrome/User Data/Default/MediaDeviceSalts-journal",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Network Action Predictor",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Network Action Predictor-journal",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Origin Bound Certs-journal",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Reporting and NEL",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Reporting and NEL-journal",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Shortcuts",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Shortcuts-journal",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Thumbnails",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Thumbnails-journal",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Top Sites",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Top Sites-journal",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Visited Links",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Archived History",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Archived History-journal",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */DIPS",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */DownloadMetadata",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */History Index ????-??",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */History Index ????-??-journal",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */History Provider Cache",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */History-journal",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */JumpListIcons",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */JumpListIconsMostVisited",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */JumpListIconsOld",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */JumpListIconsRecentClosed",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */MediaDeviceSalts",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */MediaDeviceSalts-journal",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Network Action Predictor",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Network Action Predictor-journal",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Origin Bound Certs-journal",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Reporting and NEL",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Reporting and NEL-journal",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Shortcuts",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Shortcuts-journal",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Thumbnails",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Thumbnails-journal",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Top Sites",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Top Sites-journal",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Visited Links",
+   "%LocalAppData%/Google/Chrome/User Data/Safe Browsing Cookies-journal",
+   "%LocalAppData%/Google/Chrome/User Data/chrome_shutdown_ms.txt"
+  ],
+  "title": "History"
+ },
+ "google_chrome.passwords": {
+  "description": "A database of usernames and passwords as well as a list of sites that should not store passwords",
+  "exe": [
+   "chrome.exe"
+  ],
+  "name": "Google Chrome",
+  "paths": [
+   "%LocalAppData%/Google/Chrome/User Data/Default/Login Data",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Login Data-journal",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Login Data",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Login Data-journal"
+  ],
+  "title": "Passwords"
+ },
+ "google_chrome.search_engines": {
+  "description": "Reset the search engine usage history and delete non-factory search engines, some of which are added automatically",
+  "exe": [
+   "chrome.exe"
+  ],
+  "name": "Google Chrome",
+  "paths": [],
+  "title": "Search engines"
+ },
+ "google_chrome.session": {
+  "description": "Previously open tabs and windows",
+  "exe": [
+   "chrome.exe"
+  ],
+  "name": "Google Chrome",
+  "paths": [
+   "%LocalAppData%/Google/Chrome/User Data/Default/Current Session",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Current Tabs",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Last Session",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Last Tabs",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Sessions",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Current Session",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Current Tabs",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Last Session",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Last Tabs",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Sessions"
+  ],
+  "title": "Session"
+ },
+ "google_chrome.site_data": {
+  "description": "Delete LocalStorage, IndexedDB, and other data stored by websites",
+  "exe": [
+   "chrome.exe"
+  ],
+  "name": "Google Chrome",
+  "paths": [
+   "%LocalAppData%/Google/Chrome/User Data/Default/File System",
+   "%LocalAppData%/Google/Chrome/User Data/Default/IndexedDB",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Local Storage",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Pepper Data/Shockwave Flash/WritableRoot",
+   "%LocalAppData%/Google/Chrome/User Data/Default/QuotaManager",
+   "%LocalAppData%/Google/Chrome/User Data/Default/QuotaManager-journal",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Service Worker",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Session Storage",
+   "%LocalAppData%/Google/Chrome/User Data/Default/WebStorage",
+   "%LocalAppData%/Google/Chrome/User Data/Default/databases/http*",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */File System",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */IndexedDB",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Local Storage",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Pepper Data/Shockwave Flash/WritableRoot",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */QuotaManager",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */QuotaManager-journal",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Service Worker",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Session Storage",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */WebStorage",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */databases/http*"
+  ],
+  "title": "Site data"
+ },
+ "google_chrome.site_preferences": {
+  "description": "Settings for individual sites",
+  "exe": [
+   "chrome.exe"
+  ],
+  "name": "Google Chrome",
+  "paths": [],
+  "title": "Site preferences"
+ },
+ "google_chrome.sync": {
+  "description": "Delete the sync data (including web apps) and sign out of the browser",
+  "exe": [
+   "chrome.exe"
+  ],
+  "name": "Google Chrome",
+  "paths": [
+   "%LocalAppData%/Google/Chrome/User Data/Default/Sync Data",
+   "%LocalAppData%/Google/Chrome/User Data/Default/Sync Data Backup",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Sync Data",
+   "%LocalAppData%/Google/Chrome/User Data/Profile */Sync Data Backup"
+  ],
+  "title": "Sync"
+ },
+ "google_chrome.vacuum": {
+  "description": "Clean database fragmentation to reduce space and improve speed without removing any data",
+  "exe": [
+   "chrome.exe"
+  ],
+  "name": "Google Chrome",
+  "paths": [],
+  "title": "Vacuum"
+ },
+ "google_earth.temporary_files": {
+  "description": "Delete the temporary files",
+  "exe": [],
+  "name": "Google Earth",
+  "paths": [],
+  "title": "Temporary files"
+ },
+ "google_toolbar.search_history": {
+  "description": "Delete the search history",
+  "exe": [],
+  "name": "Google Toolbar",
+  "paths": [],
+  "title": "Search history"
+ },
+ "gpodder.cache": {
+  "description": "Delete the cache",
+  "exe": [],
+  "name": "gPodder",
+  "paths": [],
+  "title": "Cache"
+ },
+ "gpodder.downloaded_podcasts": {
+  "description": "Delete downloaded podcasts",
+  "exe": [],
+  "name": "gPodder",
+  "paths": [],
+  "title": "Downloaded podcasts"
+ },
+ "gpodder.logs": {
+  "description": "Delete the logs",
+  "exe": [],
+  "name": "gPodder",
+  "paths": [],
+  "title": "Logs"
+ },
+ "gpodder.vacuum": {
+  "description": "Clean database fragmentation to reduce space and improve speed without removing any data",
+  "exe": [],
+  "name": "gPodder",
+  "paths": [],
+  "title": "Vacuum"
+ },
+ "helium.cache": {
+  "description": "Delete the web cache, which reduces time to display revisited pages",
+  "exe": [
+   "chrome.exe",
+   "helium.exe"
+  ],
+  "name": "Helium",
+  "paths": [
+   "%LocalAppData%/imput/Helium/User Data/B*.tmp",
+   "%LocalAppData%/imput/Helium/User Data/Default/Cache",
+   "%LocalAppData%/imput/Helium/User Data/Default/Code Cache",
+   "%LocalAppData%/imput/Helium/User Data/Default/DawnCache",
+   "%LocalAppData%/imput/Helium/User Data/Default/DawnGraphiteCache",
+   "%LocalAppData%/imput/Helium/User Data/Default/DawnWebGPUCache",
+   "%LocalAppData%/imput/Helium/User Data/Default/GPUCache",
+   "%LocalAppData%/imput/Helium/User Data/Default/Media Cache",
+   "%LocalAppData%/imput/Helium/User Data/Default/Network/Network Persistent State",
+   "%LocalAppData%/imput/Helium/User Data/Default/Storage/ext/*/*/DawnGraphiteCache",
+   "%LocalAppData%/imput/Helium/User Data/Default/Storage/ext/*/*/DawnWebGPUCache",
+   "%LocalAppData%/imput/Helium/User Data/Default/Storage/ext/*/*/GPUCache",
+   "%LocalAppData%/imput/Helium/User Data/GPUPersistentCache",
+   "%LocalAppData%/imput/Helium/User Data/GrShaderCache",
+   "%LocalAppData%/imput/Helium/User Data/GraphiteDawnCache",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Cache",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Code Cache",
+   "%LocalAppData%/imput/Helium/User Data/Profile */DawnCache",
+   "%LocalAppData%/imput/Helium/User Data/Profile */DawnGraphiteCache",
+   "%LocalAppData%/imput/Helium/User Data/Profile */DawnWebGPUCache",
+   "%LocalAppData%/imput/Helium/User Data/Profile */GPUCache",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Media Cache",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Network/Network Persistent State",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Storage/ext/*/*/DawnGraphiteCache",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Storage/ext/*/*/DawnWebGPUCache",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Storage/ext/*/*/GPUCache",
+   "%LocalAppData%/imput/Helium/User Data/Safe Browsing Channel IDs-journal",
+   "%LocalAppData%/imput/Helium/User Data/ShaderCache",
+   "%LocalAppData%/imput/Helium/User Data/component_crx_cache",
+   "%LocalAppData%/imput/Helium/User Data/extensions_crx_cache"
+  ],
+  "title": "Cache"
+ },
+ "helium.cookies": {
+  "description": "Delete cookies, which store login information, website preferences, and tracking identifiers",
+  "exe": [
+   "chrome.exe",
+   "helium.exe"
+  ],
+  "name": "Helium",
+  "paths": [
+   "%LocalAppData%/imput/Helium/User Data/Default/Cookies-journal",
+   "%LocalAppData%/imput/Helium/User Data/Default/Extension Cookies-journal",
+   "%LocalAppData%/imput/Helium/User Data/Default/Network/Cookies-journal",
+   "%LocalAppData%/imput/Helium/User Data/Default/Network/TransportSecurity",
+   "%LocalAppData%/imput/Helium/User Data/Default/Storage/ext/*/*/TransportSecurity",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Cookies-journal",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Extension Cookies-journal",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Network/Cookies-journal",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Network/TransportSecurity",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Storage/ext/*/*/TransportSecurity"
+  ],
+  "title": "Cookies"
+ },
+ "helium.crash_reports": {
+  "description": "Delete the files",
+  "exe": [
+   "chrome.exe",
+   "helium.exe"
+  ],
+  "name": "Helium",
+  "paths": [
+   "%LocalAppData%/imput/Helium/User Data/Crash Reports",
+   "%LocalAppData%/imput/Helium/User Data/Crashpad"
+  ],
+  "title": "Crash reports"
+ },
+ "helium.form_history": {
+  "description": "A history of forms entered in websites",
+  "exe": [
+   "chrome.exe",
+   "helium.exe"
+  ],
+  "name": "Helium",
+  "paths": [
+   "%LocalAppData%/imput/Helium/User Data/Default/Web Data-journal",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Web Data-journal"
+  ],
+  "title": "Form history"
+ },
+ "helium.history": {
+  "description": "Delete the history which includes visited sites, downloads, and thumbnails",
+  "exe": [
+   "chrome.exe",
+   "helium.exe"
+  ],
+  "name": "Helium",
+  "paths": [
+   "%LocalAppData%/imput/Helium/User Data/Default/Archived History",
+   "%LocalAppData%/imput/Helium/User Data/Default/Archived History-journal",
+   "%LocalAppData%/imput/Helium/User Data/Default/DIPS",
+   "%LocalAppData%/imput/Helium/User Data/Default/DownloadMetadata",
+   "%LocalAppData%/imput/Helium/User Data/Default/History Index ????-??",
+   "%LocalAppData%/imput/Helium/User Data/Default/History Index ????-??-journal",
+   "%LocalAppData%/imput/Helium/User Data/Default/History Provider Cache",
+   "%LocalAppData%/imput/Helium/User Data/Default/History-journal",
+   "%LocalAppData%/imput/Helium/User Data/Default/JumpListIcons",
+   "%LocalAppData%/imput/Helium/User Data/Default/JumpListIconsMostVisited",
+   "%LocalAppData%/imput/Helium/User Data/Default/JumpListIconsOld",
+   "%LocalAppData%/imput/Helium/User Data/Default/JumpListIconsRecentClosed",
+   "%LocalAppData%/imput/Helium/User Data/Default/MediaDeviceSalts",
+   "%LocalAppData%/imput/Helium/User Data/Default/MediaDeviceSalts-journal",
+   "%LocalAppData%/imput/Helium/User Data/Default/Network Action Predictor",
+   "%LocalAppData%/imput/Helium/User Data/Default/Network Action Predictor-journal",
+   "%LocalAppData%/imput/Helium/User Data/Default/Origin Bound Certs-journal",
+   "%LocalAppData%/imput/Helium/User Data/Default/Reporting and NEL",
+   "%LocalAppData%/imput/Helium/User Data/Default/Reporting and NEL-journal",
+   "%LocalAppData%/imput/Helium/User Data/Default/Shortcuts",
+   "%LocalAppData%/imput/Helium/User Data/Default/Shortcuts-journal",
+   "%LocalAppData%/imput/Helium/User Data/Default/Thumbnails",
+   "%LocalAppData%/imput/Helium/User Data/Default/Thumbnails-journal",
+   "%LocalAppData%/imput/Helium/User Data/Default/Top Sites",
+   "%LocalAppData%/imput/Helium/User Data/Default/Top Sites-journal",
+   "%LocalAppData%/imput/Helium/User Data/Default/Visited Links",
+   "%LocalAppData%/imput/Helium/User Data/Default/WebStorage/QuotaManager",
+   "%LocalAppData%/imput/Helium/User Data/Default/WebStorage/QuotaManager-journal",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Archived History",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Archived History-journal",
+   "%LocalAppData%/imput/Helium/User Data/Profile */DIPS",
+   "%LocalAppData%/imput/Helium/User Data/Profile */DownloadMetadata",
+   "%LocalAppData%/imput/Helium/User Data/Profile */History Index ????-??",
+   "%LocalAppData%/imput/Helium/User Data/Profile */History Index ????-??-journal",
+   "%LocalAppData%/imput/Helium/User Data/Profile */History Provider Cache",
+   "%LocalAppData%/imput/Helium/User Data/Profile */History-journal",
+   "%LocalAppData%/imput/Helium/User Data/Profile */JumpListIcons",
+   "%LocalAppData%/imput/Helium/User Data/Profile */JumpListIconsMostVisited",
+   "%LocalAppData%/imput/Helium/User Data/Profile */JumpListIconsOld",
+   "%LocalAppData%/imput/Helium/User Data/Profile */JumpListIconsRecentClosed",
+   "%LocalAppData%/imput/Helium/User Data/Profile */MediaDeviceSalts",
+   "%LocalAppData%/imput/Helium/User Data/Profile */MediaDeviceSalts-journal",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Network Action Predictor",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Network Action Predictor-journal",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Origin Bound Certs-journal",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Reporting and NEL",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Reporting and NEL-journal",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Shortcuts",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Shortcuts-journal",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Thumbnails",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Thumbnails-journal",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Top Sites",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Top Sites-journal",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Visited Links",
+   "%LocalAppData%/imput/Helium/User Data/Profile */WebStorage/QuotaManager",
+   "%LocalAppData%/imput/Helium/User Data/Profile */WebStorage/QuotaManager-journal",
+   "%LocalAppData%/imput/Helium/User Data/Safe Browsing Cookies-journal",
+   "%LocalAppData%/imput/Helium/User Data/chrome_shutdown_ms.txt"
+  ],
+  "title": "History"
+ },
+ "helium.passwords": {
+  "description": "A database of usernames and passwords as well as a list of sites that should not store passwords",
+  "exe": [
+   "chrome.exe",
+   "helium.exe"
+  ],
+  "name": "Helium",
+  "paths": [
+   "%LocalAppData%/imput/Helium/User Data/Default/Login Data",
+   "%LocalAppData%/imput/Helium/User Data/Default/Login Data For Account",
+   "%LocalAppData%/imput/Helium/User Data/Default/Login Data For Account-journal",
+   "%LocalAppData%/imput/Helium/User Data/Default/Login Data-journal",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Login Data",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Login Data For Account",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Login Data For Account-journal",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Login Data-journal"
+  ],
+  "title": "Passwords"
+ },
+ "helium.search_engines": {
+  "description": "Reset the search engine usage history and delete non-factory search engines, some of which are added automatically",
+  "exe": [
+   "chrome.exe",
+   "helium.exe"
+  ],
+  "name": "Helium",
+  "paths": [],
+  "title": "Search engines"
+ },
+ "helium.session": {
+  "description": "Previously open tabs and windows",
+  "exe": [
+   "chrome.exe",
+   "helium.exe"
+  ],
+  "name": "Helium",
+  "paths": [
+   "%LocalAppData%/imput/Helium/User Data/Default/Current Session",
+   "%LocalAppData%/imput/Helium/User Data/Default/Current Tabs",
+   "%LocalAppData%/imput/Helium/User Data/Default/Last Session",
+   "%LocalAppData%/imput/Helium/User Data/Default/Last Tabs",
+   "%LocalAppData%/imput/Helium/User Data/Default/Sessions",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Current Session",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Current Tabs",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Last Session",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Last Tabs",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Sessions"
+  ],
+  "title": "Session"
+ },
+ "helium.site_data": {
+  "description": "Delete LocalStorage, IndexedDB, and other data stored by websites",
+  "exe": [
+   "chrome.exe",
+   "helium.exe"
+  ],
+  "name": "Helium",
+  "paths": [
+   "%LocalAppData%/imput/Helium/User Data/Default/Extension State",
+   "%LocalAppData%/imput/Helium/User Data/Default/File System",
+   "%LocalAppData%/imput/Helium/User Data/Default/IndexedDB",
+   "%LocalAppData%/imput/Helium/User Data/Default/Local Storage",
+   "%LocalAppData%/imput/Helium/User Data/Default/QuotaManager",
+   "%LocalAppData%/imput/Helium/User Data/Default/QuotaManager-journal",
+   "%LocalAppData%/imput/Helium/User Data/Default/Service Worker",
+   "%LocalAppData%/imput/Helium/User Data/Default/Session Storage",
+   "%LocalAppData%/imput/Helium/User Data/Default/WebStorage",
+   "%LocalAppData%/imput/Helium/User Data/Default/databases/http*",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Extension State",
+   "%LocalAppData%/imput/Helium/User Data/Profile */File System",
+   "%LocalAppData%/imput/Helium/User Data/Profile */IndexedDB",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Local Storage",
+   "%LocalAppData%/imput/Helium/User Data/Profile */QuotaManager",
+   "%LocalAppData%/imput/Helium/User Data/Profile */QuotaManager-journal",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Service Worker",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Session Storage",
+   "%LocalAppData%/imput/Helium/User Data/Profile */WebStorage",
+   "%LocalAppData%/imput/Helium/User Data/Profile */databases/http*"
+  ],
+  "title": "Site data"
+ },
+ "helium.site_preferences": {
+  "description": "Settings for individual sites",
+  "exe": [
+   "chrome.exe",
+   "helium.exe"
+  ],
+  "name": "Helium",
+  "paths": [],
+  "title": "Site preferences"
+ },
+ "helium.sync": {
+  "description": "Delete the sync data (including web apps) and sign out of the browser",
+  "exe": [
+   "chrome.exe",
+   "helium.exe"
+  ],
+  "name": "Helium",
+  "paths": [
+   "%LocalAppData%/imput/Helium/User Data/Default/Sync Data",
+   "%LocalAppData%/imput/Helium/User Data/Default/Sync Data Backup",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Sync Data",
+   "%LocalAppData%/imput/Helium/User Data/Profile */Sync Data Backup"
+  ],
+  "title": "Sync"
+ },
+ "helium.vacuum": {
+  "description": "Clean database fragmentation to reduce space and improve speed without removing any data",
+  "exe": [
+   "chrome.exe",
+   "helium.exe"
+  ],
+  "name": "Helium",
+  "paths": [],
+  "title": "Vacuum"
+ },
+ "hexchat.logs": {
+  "description": "Delete the chat logs",
+  "exe": [],
+  "name": "HexChat",
+  "paths": [],
+  "title": "Chat logs"
+ },
+ "hippo_opensim_viewer.cache": {
+  "description": "Delete the cache",
+  "exe": [],
+  "name": "Hippo OpenSim Viewer",
+  "paths": [],
+  "title": "Cache"
+ },
+ "hippo_opensim_viewer.logs": {
+  "description": "Delete the logs",
+  "exe": [],
+  "name": "Hippo OpenSim Viewer",
+  "paths": [],
+  "title": "Logs"
+ },
+ "internet_explorer.cache": {
+  "description": "Delete the cache",
+  "exe": [],
+  "name": "Internet Explorer",
+  "paths": [
+   "%AppData%/Microsoft/Internet Explorer/UserData",
+   "%AppData%/Microsoft/Windows/IECompat*Cache",
+   "%AppData%/Microsoft/Windows/IECompatCache",
+   "%AppData%/Microsoft/Windows/IECompatUACache",
+   "%AppData%/Microsoft/Windows/IETldCache",
+   "%LocalAppData%/Microsoft/Feeds Cache",
+   "%LocalAppData%/Microsoft/Windows/AppCache",
+   "%LocalAppData%/Microsoft/Windows/INetCache",
+   "%LocalAppData%/Microsoft/Windows/Temporary Internet Files",
+   "%LocalAppData%/Microsoft/Windows/WebCache",
+   "%LocalAppData%/Packages/windows_ie_ac_*/AC/AppCache",
+   "%LocalAppData%/Packages/windows_ie_ac_*/AC/IECompat*Cache",
+   "%LocalAppData%/Packages/windows_ie_ac_*/AC/INet*",
+   "%LocalAppData%/Packages/windows_ie_ac_*/AC/Microsoft/Internet Explorer/DOMStore",
+   "%LocalAppData%/Packages/windows_ie_ac_*/AC/Microsoft/Internet Explorer/Emie*List",
+   "%LocalAppData%/Packages/windows_ie_ac_*/AC/PRICache",
+   "%LocalAppData%/Packages/windows_ie_ac_*/AC/Temp",
+   "%LocalAppData%/Packages/windows_ie_ac_*/LocalState/Cache",
+   "%LocalAppData%/Packages/windows_ie_ac_*/TempState"
+  ],
+  "title": "Cache"
+ },
+ "internet_explorer.cookies": {
+  "description": "Delete cookies, which store login information, website preferences, and tracking identifiers",
+  "exe": [],
+  "name": "Internet Explorer",
+  "paths": [
+   "%AppData%/Microsoft/Windows/Cookies",
+   "%LocalAppData%/Microsoft/Internet Explorer/DOMStore",
+   "%LocalAppData%/Microsoft/Windows/INetCookies"
+  ],
+  "title": "Cookies"
+ },
+ "internet_explorer.downloads": {
+  "description": "Delete the usage history",
+  "exe": [],
+  "name": "Internet Explorer",
+  "paths": [
+   "%AppData%/Microsoft/Windows/IEDownloadHistory",
+   "%LocalAppData%/Packages/windows_ie_ac_*/AC/IEDownloadHistory"
+  ],
+  "title": "Download history"
+ },
+ "internet_explorer.forms": {
+  "description": "Saved form entries and search bar history",
+  "exe": [],
+  "name": "Internet Explorer",
+  "paths": [],
+  "title": "Form history"
+ },
+ "internet_explorer.history": {
+  "description": "List of visited web pages",
+  "exe": [],
+  "name": "Internet Explorer",
+  "paths": [
+   "%LocalAppData%/Microsoft/Internet Explorer/Recovery/Active",
+   "%LocalAppData%/Microsoft/Internet Explorer/Recovery/Immersive/Active",
+   "%LocalAppData%/Microsoft/Internet Explorer/Recovery/Last Active",
+   "%LocalAppData%/Microsoft/Windows/History",
+   "%LocalAppData%/Packages/windows_ie_ac_*/AC/Microsoft/CLR_v4.0/UsageLogs",
+   "%LocalAppData%/Packages/windows_ie_ac_*/AC/Microsoft/CryptnetUrlCache",
+   "%LocalAppData%/Packages/windows_ie_ac_*/LocalState/navigationHistory"
+  ],
+  "title": "History"
+ },
+ "internet_explorer.logs": {
+  "description": "Delete the logs",
+  "exe": [],
+  "name": "Internet Explorer",
+  "paths": [
+   "%LocalAppData%/Microsoft/Internet Explorer/brndlog.bak",
+   "%LocalAppData%/Microsoft/Internet Explorer/brndlog.txt"
+  ],
+  "title": "Logs"
+ },
+ "java.cache": {
+  "description": "Delete the cache",
+  "exe": [],
+  "name": "Java",
+  "paths": [],
+  "title": "Cache"
+ },
+ "libreoffice.history": {
+  "description": "Delete the usage history",
+  "exe": [
+   "soffice.exe"
+  ],
+  "name": "LibreOffice",
+  "paths": [],
+  "title": "History"
+ },
+ "librewolf.backup": {
+  "description": "Delete the backup files",
+  "exe": [],
+  "name": "LibreWolf",
+  "paths": [
+   "%AppData%/librewolf/Profiles/*/bookmarkbackups/*.json",
+   "%AppData%/librewolf/Profiles/*/bookmarkbackups/*.jsonlz4"
+  ],
+  "title": "Backup files"
+ },
+ "librewolf.cache": {
+  "description": "Delete the cache",
+  "exe": [],
+  "name": "LibreWolf",
+  "paths": [
+   "%AppData%/librewolf/Profiles/*/netpredictions.sqlite",
+   "%LocalAppData%/librewolf/Profiles/*/OfflineCache",
+   "%LocalAppData%/librewolf/Profiles/*/cache2",
+   "%LocalAppData%/librewolf/Profiles/*/jumpListCache"
+  ],
+  "title": "Cache"
+ },
+ "librewolf.cookies": {
+  "description": "Delete cookies, which store login information, website preferences, and tracking identifiers",
+  "exe": [],
+  "name": "LibreWolf",
+  "paths": [
+   "%AppData%/librewolf/Profiles/*/cookies.txt"
+  ],
+  "title": "Cookies"
+ },
+ "librewolf.crash_reports": {
+  "description": "Delete the files",
+  "exe": [],
+  "name": "LibreWolf",
+  "paths": [
+   "%AppData%/librewolf/Crash Reports",
+   "%AppData%/librewolf/Profiles/*/minidumps/*.dmp"
+  ],
+  "title": "Crash reports"
+ },
+ "librewolf.forms": {
+  "description": "Saved form entries and search bar history",
+  "exe": [],
+  "name": "LibreWolf",
+  "paths": [
+   "%AppData%/librewolf/Profiles/*/formhistory.dat",
+   "%AppData%/librewolf/Profiles/*/formhistory.sqlite"
+  ],
+  "title": "Form history"
+ },
+ "librewolf.passwords": {
+  "description": "A database of usernames and passwords as well as a list of sites that should not store passwords",
+  "exe": [],
+  "name": "LibreWolf",
+  "paths": [
+   "%AppData%/librewolf/Profiles/*/logins.json",
+   "%AppData%/librewolf/Profiles/*/signons.sqlite",
+   "%AppData%/librewolf/Profiles/*/signons.txt",
+   "%AppData%/librewolf/Profiles/*/signons2.txt",
+   "%AppData%/librewolf/Profiles/*/signons3.txt"
+  ],
+  "title": "Passwords"
+ },
+ "librewolf.session": {
+  "description": "Previously open tabs and windows",
+  "exe": [],
+  "name": "LibreWolf",
+  "paths": [
+   "%AppData%/librewolf/Profiles/*/sessionCheckpoints.json",
+   "%AppData%/librewolf/Profiles/*/sessionstore*.js*",
+   "%AppData%/librewolf/Profiles/*/sessionstore-backups/previous.bak",
+   "%AppData%/librewolf/Profiles/*/sessionstore-backups/previous.js*",
+   "%AppData%/librewolf/Profiles/*/sessionstore-backups/recovery.bak*",
+   "%AppData%/librewolf/Profiles/*/sessionstore-backups/recovery.js*",
+   "%AppData%/librewolf/Profiles/*/sessionstore-backups/upgrade.js*-20*",
+   "%AppData%/librewolf/Profiles/*/sessionstore.bak*"
+  ],
+  "title": "Session"
+ },
+ "librewolf.site_data": {
+  "description": "Delete LocalStorage, IndexedDB, and other data stored by websites",
+  "exe": [],
+  "name": "LibreWolf",
+  "paths": [
+   "%AppData%/librewolf/Profiles/*/storage.sqlite",
+   "%AppData%/librewolf/Profiles/*/storage/default/http*",
+   "%AppData%/librewolf/Profiles/*/webappsstore.sqlite"
+  ],
+  "title": "Site data"
+ },
+ "librewolf.site_preferences": {
+  "description": "Settings for individual sites",
+  "exe": [],
+  "name": "LibreWolf",
+  "paths": [
+   "%AppData%/librewolf/Profiles/*/content-prefs.sqlite",
+   "%AppData%/librewolf/Profiles/*/permissions.sqlite"
+  ],
+  "title": "Site preferences"
+ },
+ "librewolf.url_history": {
+  "description": "List of visited web pages",
+  "exe": [],
+  "name": "LibreWolf",
+  "paths": [
+   "%AppData%/librewolf/Profiles/*/AlternateServices.bin",
+   "%AppData%/librewolf/Profiles/*/AlternateServices.txt",
+   "%AppData%/librewolf/Profiles/*/SiteSecurityServiceState.txt",
+   "%AppData%/librewolf/Profiles/*/bounce-tracking-protection.sqlite",
+   "%AppData%/librewolf/Profiles/*/downloads.rdf",
+   "%AppData%/librewolf/Profiles/*/downloads.sqlite",
+   "%AppData%/librewolf/Profiles/*/history.dat",
+   "%LocalAppData%/librewolf/Profiles/*/thumbnails"
+  ],
+  "title": "URL history"
+ },
+ "librewolf.vacuum": {
+  "description": "Clean database fragmentation to reduce space and improve speed without removing any data",
+  "exe": [],
+  "name": "LibreWolf",
+  "paths": [],
+  "title": "Vacuum"
+ },
+ "microsoft_edge.cache": {
+  "description": "Delete the web cache, which reduces time to display revisited pages",
+  "exe": [
+   "msedge.exe"
+  ],
+  "name": "Microsoft Edge",
+  "paths": [
+   "%LocalAppData%/Microsoft/Edge/User Data/B*.tmp",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Cache",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Code Cache",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/DawnGraphiteCache",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/DawnWebGPUCache",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Default/Application Cache",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/GPUCache",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Media Cache",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Network/Network Persistent State",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Storage/ext/*/*/DawnGraphiteCache",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Storage/ext/*/*/DawnWebGPUCache",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Storage/ext/*/*/GPUCache",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Storage/ext/*/*/Network/Network Persistent State",
+   "%LocalAppData%/Microsoft/Edge/User Data/GPUPersistentCache",
+   "%LocalAppData%/Microsoft/Edge/User Data/GrShaderCache",
+   "%LocalAppData%/Microsoft/Edge/User Data/GraphiteDawnCache",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Cache",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Code Cache",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */DawnGraphiteCache",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */DawnWebGPUCache",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Default/Application Cache",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */GPUCache",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Media Cache",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Network/Network Persistent State",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Storage/ext/*/*/DawnGraphiteCache",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Storage/ext/*/*/DawnWebGPUCache",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Storage/ext/*/*/GPUCache",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Storage/ext/*/*/Network/Network Persistent State",
+   "%LocalAppData%/Microsoft/Edge/User Data/ShaderCache",
+   "%LocalAppData%/Microsoft/Edge/User Data/component_crx_cache",
+   "%LocalAppData%/Microsoft/Edge/User Data/extensions_crx_cache"
+  ],
+  "title": "Cache"
+ },
+ "microsoft_edge.cookies": {
+  "description": "Delete cookies, which store login information, website preferences, and tracking identifiers",
+  "exe": [
+   "msedge.exe"
+  ],
+  "name": "Microsoft Edge",
+  "paths": [
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Cookies-journal",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Extension Cookies-journal",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Network/Cookies-journal",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Network/TransportSecurity",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Cookies-journal",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Extension Cookies-journal",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Network/Cookies-journal",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Network/TransportSecurity"
+  ],
+  "title": "Cookies"
+ },
+ "microsoft_edge.crash_reports": {
+  "description": "Delete the files",
+  "exe": [
+   "msedge.exe"
+  ],
+  "name": "Microsoft Edge",
+  "paths": [
+   "%LocalAppData%/Microsoft/Edge/User Data/Crash Reports",
+   "%LocalAppData%/Microsoft/Edge/User Data/Crashpad"
+  ],
+  "title": "Crash reports"
+ },
+ "microsoft_edge.form_history": {
+  "description": "A history of forms entered in websites",
+  "exe": [
+   "msedge.exe"
+  ],
+  "name": "Microsoft Edge",
+  "paths": [],
+  "title": "Form history"
+ },
+ "microsoft_edge.history": {
+  "description": "Delete the history which includes visited sites, downloads, and thumbnails",
+  "exe": [
+   "msedge.exe"
+  ],
+  "name": "Microsoft Edge",
+  "paths": [
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Archived History",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Archived History-journal",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/DIPS",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/DownloadMetadata",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/History Index ????-??",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/History Index ????-??-journal",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/History Provider Cache",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/History-journal",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/JumpListIcons",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/JumpListIconsMostVisited",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/JumpListIconsOld",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/JumpListIconsRecentClosed",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/MediaDeviceSalts",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/MediaDeviceSalts-journal",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Network Action Predictor",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Network Action Predictor-journal",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Origin Bound Certs-journal",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Reporting and NEL",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Reporting and NEL-journal",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Shortcuts",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Shortcuts-journal",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Thumbnails",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Thumbnails-journal",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Top Sites",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Top Sites-journal",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Visited Links",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Archived History",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Archived History-journal",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */DIPS",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */DownloadMetadata",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */History Index ????-??",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */History Index ????-??-journal",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */History Provider Cache",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */History-journal",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */JumpListIcons",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */JumpListIconsMostVisited",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */JumpListIconsOld",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */JumpListIconsRecentClosed",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */MediaDeviceSalts",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */MediaDeviceSalts-journal",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Network Action Predictor",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Network Action Predictor-journal",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Origin Bound Certs-journal",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Reporting and NEL",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Reporting and NEL-journal",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Shortcuts",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Shortcuts-journal",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Thumbnails",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Thumbnails-journal",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Top Sites",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Top Sites-journal",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Visited Links",
+   "%LocalAppData%/Microsoft/Edge/User Data/Safe Browsing Cookies-journal",
+   "%LocalAppData%/Microsoft/Edge/User Data/chrome_shutdown_ms.txt"
+  ],
+  "title": "History"
+ },
+ "microsoft_edge.passwords": {
+  "description": "A database of usernames and passwords as well as a list of sites that should not store passwords",
+  "exe": [
+   "msedge.exe"
+  ],
+  "name": "Microsoft Edge",
+  "paths": [
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Login Data",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Login Data-journal",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Login Data",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Login Data-journal"
+  ],
+  "title": "Passwords"
+ },
+ "microsoft_edge.search_engines": {
+  "description": "Reset the search engine usage history and delete non-factory search engines, some of which are added automatically",
+  "exe": [
+   "msedge.exe"
+  ],
+  "name": "Microsoft Edge",
+  "paths": [],
+  "title": "Search engines"
+ },
+ "microsoft_edge.session": {
+  "description": "Previously open tabs and windows",
+  "exe": [
+   "msedge.exe"
+  ],
+  "name": "Microsoft Edge",
+  "paths": [
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Sessions",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Sessions"
+  ],
+  "title": "Session"
+ },
+ "microsoft_edge.site_data": {
+  "description": "Delete LocalStorage, IndexedDB, and other data stored by websites",
+  "exe": [
+   "msedge.exe"
+  ],
+  "name": "Microsoft Edge",
+  "paths": [
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Extension State",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/File System",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/IndexedDB",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Local Storage",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/QuotaManager",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/QuotaManager-journal",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Service Worker",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Session Storage",
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/WebStorage",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Extension State",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */File System",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */IndexedDB",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Local Storage",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */QuotaManager",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */QuotaManager-journal",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Service Worker",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Session Storage",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */WebStorage"
+  ],
+  "title": "Site data"
+ },
+ "microsoft_edge.site_preferences": {
+  "description": "Settings for individual sites",
+  "exe": [
+   "msedge.exe"
+  ],
+  "name": "Microsoft Edge",
+  "paths": [],
+  "title": "Site preferences"
+ },
+ "microsoft_edge.sync": {
+  "description": "Delete the sync data (including web apps) and sign out of the browser",
+  "exe": [
+   "msedge.exe"
+  ],
+  "name": "Microsoft Edge",
+  "paths": [
+   "%LocalAppData%/Microsoft/Edge/User Data/Default/Sync Data",
+   "%LocalAppData%/Microsoft/Edge/User Data/Profile */Sync Data"
+  ],
+  "title": "Sync"
+ },
+ "microsoft_edge.vacuum": {
+  "description": "Clean database fragmentation to reduce space and improve speed without removing any data",
+  "exe": [
+   "msedge.exe"
+  ],
+  "name": "Microsoft Edge",
+  "paths": [],
+  "title": "Vacuum"
+ },
+ "microsoft_office.debug_logs": {
+  "description": "Delete the debug logs",
+  "exe": [],
+  "name": "Microsoft Office",
+  "paths": [
+   "%LOCALAPPDATA%/Microsoft/Office/OffDiag"
+  ],
+  "title": "Debug logs"
+ },
+ "microsoft_office.mru": {
+  "description": "Delete the most recently used list",
+  "exe": [],
+  "name": "Microsoft Office",
+  "paths": [
+   "%APPDATA%/Microsoft/Office/Recent"
+  ],
+  "title": "Most recently used"
+ },
+ "midnightcommander.history": {
+  "description": "Delete the usage history",
+  "exe": [],
+  "name": "Midnight Commander",
+  "paths": [],
+  "title": "History"
+ },
+ "miro.cache": {
+  "description": "Delete the cache",
+  "exe": [],
+  "name": "Miro",
+  "paths": [
+   "%AppData%/Participatory Culture Foundation/Miro/Support/icon-cache",
+   "%AppData%/Participatory Culture Foundation/Miro/Support/mozilla/Cache"
+  ],
+  "title": "Cache"
+ },
+ "miro.logs": {
+  "description": "Delete the logs",
+  "exe": [],
+  "name": "Miro",
+  "paths": [],
+  "title": "Logs"
+ },
+ "octave.history": {
+  "description": "Delete the command history",
+  "exe": [],
+  "name": "Octave",
+  "paths": [],
+  "title": "History"
+ },
+ "openoffice.cache": {
+  "description": "Delete the cache",
+  "exe": [
+   "soffice.exe",
+   "soffice.bin"
+  ],
+  "name": "Apache OpenOffice",
+  "paths": [],
+  "title": "Cache"
+ },
+ "openoffice.recent_documents": {
+  "description": "Delete the list of recently used documents",
+  "exe": [
+   "soffice.exe",
+   "soffice.bin"
+  ],
+  "name": "Apache OpenOffice",
+  "paths": [],
+  "title": "Most recently used"
+ },
+ "opera.cache": {
+  "description": "Delete the web cache, which reduces time to display revisited pages",
+  "exe": [
+   "opera.exe"
+  ],
+  "name": "Opera",
+  "paths": [
+   "%AppData%/Opera Software/Opera*/Code Cache",
+   "%AppData%/Opera Software/Opera*/DawnGraphiteCache",
+   "%AppData%/Opera Software/Opera*/DawnWebGPUCache",
+   "%AppData%/Opera Software/Opera*/Default/Code Cache",
+   "%AppData%/Opera Software/Opera*/Default/DawnGraphiteCache",
+   "%AppData%/Opera Software/Opera*/Default/DawnWebGPUCache",
+   "%AppData%/Opera Software/Opera*/Default/GPUCache",
+   "%AppData%/Opera Software/Opera*/Default/Network/Network Persistent State",
+   "%AppData%/Opera Software/Opera*/Default/Network/Network Persistent State.backup",
+   "%AppData%/Opera Software/Opera*/Default/Preferences.backup",
+   "%AppData%/Opera Software/Opera*/Default/suggestions_cache.json",
+   "%AppData%/Opera Software/Opera*/GPUCache",
+   "%AppData%/Opera Software/Opera*/GPUPersistentCache",
+   "%AppData%/Opera Software/Opera*/GrShaderCache",
+   "%AppData%/Opera Software/Opera*/GraphiteDawnCache",
+   "%AppData%/Opera Software/Opera*/Network/Network Persistent State",
+   "%AppData%/Opera Software/Opera*/Network/Network Persistent State.backup",
+   "%AppData%/Opera Software/Opera*/Preferences.backup",
+   "%AppData%/Opera Software/Opera*/ShaderCache",
+   "%AppData%/Opera Software/Opera*/component_crx_cache",
+   "%AppData%/Opera Software/Opera*/extensions_crx_cache",
+   "%AppData%/Opera Software/Opera*/suggestions_cache.json",
+   "%LocalAppData%/Opera Software/Opera*/Cache",
+   "%LocalAppData%/Opera Software/Opera*/Media Cache",
+   "%LocalAppData%/Opera/Opera*/cache",
+   "%LocalAppData%/Opera/Opera*/opcache",
+   "%LocalAppData%/Opera/Opera*/profile/cache4",
+   "%LocalAppData%/Opera/Opera*/profile/opcache",
+   "%LocalAppData%/Opera/Opera*/thumbnails"
+  ],
+  "title": "Cache"
+ },
+ "opera.cookies": {
+  "description": "Delete cookies, which store login information, website preferences, and tracking identifiers",
+  "exe": [
+   "opera.exe"
+  ],
+  "name": "Opera",
+  "paths": [
+   "%AppData%/Opera Software/Opera*/Cookies-journal",
+   "%AppData%/Opera Software/Opera*/Default/Cookies-journal",
+   "%AppData%/Opera Software/Opera*/Default/Extension Cookies-journal",
+   "%AppData%/Opera Software/Opera*/Default/Network/Cookies-journal",
+   "%AppData%/Opera Software/Opera*/Default/Network/TransportSecurity",
+   "%AppData%/Opera Software/Opera*/Extension Cookies-journal",
+   "%AppData%/Opera Software/Opera*/Network/Cookies-journal",
+   "%AppData%/Opera Software/Opera*/Network/TransportSecurity",
+   "%AppData%/Opera/Opera*/cookies4.dat",
+   "%AppData%/Opera/Opera*/profile/cookies4.dat"
+  ],
+  "title": "Cookies"
+ },
+ "opera.crash_reports": {
+  "description": "Delete the files",
+  "exe": [
+   "opera.exe"
+  ],
+  "name": "Opera",
+  "paths": [
+   "%AppData%/Opera Software/Opera*/Crash Reports",
+   "%AppData%/Opera Software/Opera*/Crashpad"
+  ],
+  "title": "Crash reports"
+ },
+ "opera.form_history": {
+  "description": "A history of forms entered in websites",
+  "exe": [
+   "opera.exe"
+  ],
+  "name": "Opera",
+  "paths": [],
+  "title": "Form history"
+ },
+ "opera.history": {
+  "description": "Delete the history which includes visited sites, downloads, and thumbnails",
+  "exe": [
+   "opera.exe"
+  ],
+  "name": "Opera",
+  "paths": [
+   "%AppData%/Opera Software/Opera*/DIPS",
+   "%AppData%/Opera Software/Opera*/Default/DIPS",
+   "%AppData%/Opera Software/Opera*/Default/Favicons-journal",
+   "%AppData%/Opera Software/Opera*/Default/History Provider Cache",
+   "%AppData%/Opera Software/Opera*/Default/History-journal",
+   "%AppData%/Opera Software/Opera*/Default/Jump List Icons",
+   "%AppData%/Opera Software/Opera*/Default/Jump List IconsOld",
+   "%AppData%/Opera Software/Opera*/Default/JumpListIcons",
+   "%AppData%/Opera Software/Opera*/Default/JumpListIconsOld",
+   "%AppData%/Opera Software/Opera*/Default/MediaDeviceSalts",
+   "%AppData%/Opera Software/Opera*/Default/MediaDeviceSalts-journal",
+   "%AppData%/Opera Software/Opera*/Default/Network Action Predictor",
+   "%AppData%/Opera Software/Opera*/Default/Network Action Predictor-journal",
+   "%AppData%/Opera Software/Opera*/Default/Origin Bound Certs-journal",
+   "%AppData%/Opera Software/Opera*/Default/Reporting and NEL",
+   "%AppData%/Opera Software/Opera*/Default/Reporting and NEL-journal",
+   "%AppData%/Opera Software/Opera*/Default/Shortcuts",
+   "%AppData%/Opera Software/Opera*/Default/Shortcuts-journal",
+   "%AppData%/Opera Software/Opera*/Default/Visited Links",
+   "%AppData%/Opera Software/Opera*/Favicons-journal",
+   "%AppData%/Opera Software/Opera*/History Provider Cache",
+   "%AppData%/Opera Software/Opera*/History-journal",
+   "%AppData%/Opera Software/Opera*/Jump List Icons",
+   "%AppData%/Opera Software/Opera*/Jump List IconsOld",
+   "%AppData%/Opera Software/Opera*/JumpListIcons",
+   "%AppData%/Opera Software/Opera*/JumpListIconsOld",
+   "%AppData%/Opera Software/Opera*/MediaDeviceSalts",
+   "%AppData%/Opera Software/Opera*/MediaDeviceSalts-journal",
+   "%AppData%/Opera Software/Opera*/Network Action Predictor",
+   "%AppData%/Opera Software/Opera*/Network Action Predictor-journal",
+   "%AppData%/Opera Software/Opera*/Origin Bound Certs-journal",
+   "%AppData%/Opera Software/Opera*/Reporting and NEL",
+   "%AppData%/Opera Software/Opera*/Reporting and NEL-journal",
+   "%AppData%/Opera Software/Opera*/Shortcuts",
+   "%AppData%/Opera Software/Opera*/Shortcuts-journal",
+   "%AppData%/Opera Software/Opera*/Visited Links",
+   "%AppData%/Opera/Opera*/download.dat",
+   "%AppData%/Opera/Opera*/global_history.dat",
+   "%AppData%/Opera/Opera*/search_field_history.dat",
+   "%AppData%/Opera/Opera*/typed_history.xml",
+   "%AppData%/Opera/Opera*/vlink4.dat",
+   "%AppData%/Opera/Opera/profile/download.dat",
+   "%AppData%/Opera/Opera/profile/global.dat",
+   "%AppData%/Opera/Opera/profile/typed_history.xml",
+   "%AppData%/Opera/Opera/profile/vlink4.dat",
+   "%LocalAppData%/Opera/Opera*/icons/*.gif",
+   "%LocalAppData%/Opera/Opera*/icons/*.ico",
+   "%LocalAppData%/Opera/Opera*/icons/*.idx",
+   "%LocalAppData%/Opera/Opera*/vps/????/md.dat",
+   "%LocalAppData%/Opera/Opera/profile/vps/????/md.dat"
+  ],
+  "title": "History"
+ },
+ "opera.passwords": {
+  "description": "A database of usernames and passwords as well as a list of sites that should not store passwords",
+  "exe": [
+   "opera.exe"
+  ],
+  "name": "Opera",
+  "paths": [
+   "%AppData%/Opera Software/Opera*/Default/Login Data",
+   "%AppData%/Opera Software/Opera*/Default/Login Data-journal",
+   "%AppData%/Opera Software/Opera*/Login Data",
+   "%AppData%/Opera Software/Opera*/Login Data-journal"
+  ],
+  "title": "Passwords"
+ },
+ "opera.session": {
+  "description": "Previously open tabs and windows",
+  "exe": [
+   "opera.exe"
+  ],
+  "name": "Opera",
+  "paths": [
+   "%AppData%/Opera Software/Opera*/Current Session",
+   "%AppData%/Opera Software/Opera*/Current Tabs",
+   "%AppData%/Opera Software/Opera*/Default/Current Session",
+   "%AppData%/Opera Software/Opera*/Default/Current Tabs",
+   "%AppData%/Opera Software/Opera*/Default/Last Session",
+   "%AppData%/Opera Software/Opera*/Default/Last Tabs",
+   "%AppData%/Opera Software/Opera*/Default/Sessions",
+   "%AppData%/Opera Software/Opera*/Last Session",
+   "%AppData%/Opera Software/Opera*/Last Tabs",
+   "%AppData%/Opera Software/Opera*/Sessions",
+   "%AppData%/Opera/Opera*/sessions/autosave.win",
+   "%AppData%/Opera/Opera*/sessions/autosave.win.bak"
+  ],
+  "title": "Session"
+ },
+ "opera.site_data": {
+  "description": "Delete LocalStorage, IndexedDB, and other data stored by websites",
+  "exe": [
+   "opera.exe"
+  ],
+  "name": "Opera",
+  "paths": [
+   "%AppData%/Opera Software/Opera*/Default/Extension State",
+   "%AppData%/Opera Software/Opera*/Default/File System",
+   "%AppData%/Opera Software/Opera*/Default/IndexedDB",
+   "%AppData%/Opera Software/Opera*/Default/Local Storage",
+   "%AppData%/Opera Software/Opera*/Default/QuotaManager",
+   "%AppData%/Opera Software/Opera*/Default/QuotaManager-journal",
+   "%AppData%/Opera Software/Opera*/Default/Service Worker",
+   "%AppData%/Opera Software/Opera*/Default/Session Storage",
+   "%AppData%/Opera Software/Opera*/Default/WebStorage",
+   "%AppData%/Opera Software/Opera*/Default/databases/http*",
+   "%AppData%/Opera Software/Opera*/Extension State",
+   "%AppData%/Opera Software/Opera*/File System",
+   "%AppData%/Opera Software/Opera*/IndexedDB",
+   "%AppData%/Opera Software/Opera*/Local Storage",
+   "%AppData%/Opera Software/Opera*/QuotaManager",
+   "%AppData%/Opera Software/Opera*/QuotaManager-journal",
+   "%AppData%/Opera Software/Opera*/Service Worker",
+   "%AppData%/Opera Software/Opera*/Session Storage",
+   "%AppData%/Opera Software/Opera*/WebStorage",
+   "%AppData%/Opera Software/Opera*/databases/http*",
+   "%AppData%/Opera/Opera*/pstorage"
+  ],
+  "title": "Site data"
+ },
+ "opera.site_preferences": {
+  "description": "Settings for individual sites",
+  "exe": [
+   "opera.exe"
+  ],
+  "name": "Opera",
+  "paths": [],
+  "title": "Site preferences"
+ },
+ "opera.vacuum": {
+  "description": "Clean database fragmentation to reduce space and improve speed without removing any data",
+  "exe": [
+   "opera.exe"
+  ],
+  "name": "Opera",
+  "paths": [],
+  "title": "Vacuum"
+ },
+ "paint.mru": {
+  "description": "Delete the most recently used list",
+  "exe": [],
+  "name": "Paint",
+  "paths": [],
+  "title": "Most recently used"
+ },
+ "palemoon.backup": {
+  "description": "Delete the backup files",
+  "exe": [
+   "palemoon.exe"
+  ],
+  "name": "Pale Moon",
+  "paths": [
+   "%AppData%/moonchild productions/pale moon/Profiles/*/bookmarkbackups/*.json",
+   "%AppData%/moonchild productions/pale moon/Profiles/*/bookmarkbackups/*.jsonlz4"
+  ],
+  "title": "Backup files"
+ },
+ "palemoon.cache": {
+  "description": "Delete the cache",
+  "exe": [
+   "palemoon.exe"
+  ],
+  "name": "Pale Moon",
+  "paths": [
+   "%LocalAppData%/moonchild productions/pale moon/Profiles/*/OfflineCache",
+   "%LocalAppData%/moonchild productions/pale moon/Profiles/*/cache2",
+   "%LocalAppData%/moonchild productions/pale moon/Profiles/*/jumpListCache"
+  ],
+  "title": "Cache"
+ },
+ "palemoon.cookies": {
+  "description": "Delete cookies, which store login information, website preferences, and tracking identifiers",
+  "exe": [
+   "palemoon.exe"
+  ],
+  "name": "Pale Moon",
+  "paths": [],
+  "title": "Cookies"
+ },
+ "palemoon.crash_reports": {
+  "description": "Delete the files",
+  "exe": [
+   "palemoon.exe"
+  ],
+  "name": "Pale Moon",
+  "paths": [
+   "%AppData%/moonchild productions/pale moon/Crash Reports",
+   "%AppData%/moonchild productions/pale moon/Profiles/*/minidumps/*.dmp"
+  ],
+  "title": "Crash reports"
+ },
+ "palemoon.forms": {
+  "description": "Saved form entries and search bar history",
+  "exe": [
+   "palemoon.exe"
+  ],
+  "name": "Pale Moon",
+  "paths": [
+   "%AppData%/moonchild productions/pale moon/Profiles/*/formhistory.sqlite"
+  ],
+  "title": "Form history"
+ },
+ "palemoon.passwords": {
+  "description": "A database of usernames and passwords as well as a list of sites that should not store passwords",
+  "exe": [
+   "palemoon.exe"
+  ],
+  "name": "Pale Moon",
+  "paths": [
+   "%AppData%/moonchild productions/pale moon/Profiles/*/logins.json"
+  ],
+  "title": "Passwords"
+ },
+ "palemoon.session": {
+  "description": "Previously open tabs and windows",
+  "exe": [
+   "palemoon.exe"
+  ],
+  "name": "Pale Moon",
+  "paths": [
+   "%AppData%/moonchild productions/pale moon/Profiles/*/sessionCheckpoints.json",
+   "%AppData%/moonchild productions/pale moon/Profiles/*/sessionstore*.js*",
+   "%AppData%/moonchild productions/pale moon/Profiles/*/sessionstore-backups/previous.bak",
+   "%AppData%/moonchild productions/pale moon/Profiles/*/sessionstore-backups/previous.js*",
+   "%AppData%/moonchild productions/pale moon/Profiles/*/sessionstore-backups/recovery.js",
+   "%AppData%/moonchild productions/pale moon/Profiles/*/sessionstore-backups/upgrade.js*-20*",
+   "%AppData%/moonchild productions/pale moon/Profiles/*/sessionstore.bak*"
+  ],
+  "title": "Session"
+ },
+ "palemoon.site_data": {
+  "description": "Delete LocalStorage, IndexedDB, and other data stored by websites",
+  "exe": [
+   "palemoon.exe"
+  ],
+  "name": "Pale Moon",
+  "paths": [
+   "%AppData%/moonchild productions/pale moon/Profiles/*/storage/default/http*",
+   "%AppData%/moonchild productions/pale moon/Profiles/*/storage/temporary/http*",
+   "%AppData%/moonchild productions/pale moon/Profiles/*/webappsstore.sqlite",
+   "%AppData%/moonchild productions/pale moon/Profiles/*/webappsstore.sqlite-shm",
+   "%AppData%/moonchild productions/pale moon/Profiles/*/webappsstore.sqlite-wal"
+  ],
+  "title": "Site data"
+ },
+ "palemoon.site_preferences": {
+  "description": "Settings for individual sites",
+  "exe": [
+   "palemoon.exe"
+  ],
+  "name": "Pale Moon",
+  "paths": [
+   "%AppData%/moonchild productions/pale moon/Profiles/*/content-prefs.sqlite"
+  ],
+  "title": "Site preferences"
+ },
+ "palemoon.url_history": {
+  "description": "List of visited web pages",
+  "exe": [
+   "palemoon.exe"
+  ],
+  "name": "Pale Moon",
+  "paths": [
+   "%AppData%/moonchild productions/pale moon/Profiles/*/SiteSecurityServiceState.txt",
+   "%AppData%/moonchild productions/pale moon/Profiles/*/downloads.sqlite"
+  ],
+  "title": "URL history"
+ },
+ "palemoon.vacuum": {
+  "description": "Clean database fragmentation to reduce space and improve speed without removing any data",
+  "exe": [
+   "palemoon.exe"
+  ],
+  "name": "Pale Moon",
+  "paths": [],
+  "title": "Vacuum"
+ },
+ "pidgin.cache": {
+  "description": "Delete the cache",
+  "exe": [],
+  "name": "Pidgin",
+  "paths": [],
+  "title": "Cache"
+ },
+ "pidgin.logs": {
+  "description": "Delete the chat logs",
+  "exe": [],
+  "name": "Pidgin",
+  "paths": [],
+  "title": "Chat logs"
+ },
+ "python.history": {
+  "description": "Delete the command history",
+  "exe": [],
+  "name": "Python",
+  "paths": [],
+  "title": "History"
+ },
+ "realplayer.cookies": {
+  "description": "Delete cookies, which store login information, website preferences, and tracking identifiers",
+  "exe": [],
+  "name": "RealPlayer",
+  "paths": [],
+  "title": "Cookies"
+ },
+ "realplayer.history": {
+  "description": "Delete the usage history",
+  "exe": [],
+  "name": "RealPlayer",
+  "paths": [],
+  "title": "History"
+ },
+ "realplayer.logs": {
+  "description": "Delete the logs",
+  "exe": [],
+  "name": "RealPlayer",
+  "paths": [],
+  "title": "Logs"
+ },
+ "safari_windows.cache": {
+  "description": "Delete the web cache, which reduces time to display revisited pages",
+  "exe": [],
+  "name": "Safari",
+  "paths": [],
+  "title": "Cache"
+ },
+ "safari_windows.cookies": {
+  "description": "Delete cookies, which store login information, website preferences, and tracking identifiers",
+  "exe": [],
+  "name": "Safari",
+  "paths": [],
+  "title": "Cookies"
+ },
+ "safari_windows.history": {
+  "description": "List of visited web pages",
+  "exe": [],
+  "name": "Safari",
+  "paths": [],
+  "title": "History"
+ },
+ "safari_windows.vacuum": {
+  "description": "Clean database fragmentation to reduce space and improve speed without removing any data",
+  "exe": [],
+  "name": "Safari",
+  "paths": [],
+  "title": "Vacuum"
+ },
+ "screenlets.logs": {
+  "description": "Delete the logs",
+  "exe": [],
+  "name": "Screenlets",
+  "paths": [],
+  "title": "Logs"
+ },
+ "seamonkey.cache": {
+  "description": "Delete the web cache, which reduces time to display revisited pages",
+  "exe": [
+   "seamonkey.exe",
+   "seamonkey"
+  ],
+  "name": "SeaMonkey",
+  "paths": [],
+  "title": "Cache"
+ },
+ "seamonkey.chat_logs": {
+  "description": "Delete the chat logs",
+  "exe": [
+   "seamonkey.exe",
+   "seamonkey"
+  ],
+  "name": "SeaMonkey",
+  "paths": [],
+  "title": "Chat logs"
+ },
+ "seamonkey.cookies": {
+  "description": "Delete cookies, which store login information, website preferences, and tracking identifiers",
+  "exe": [
+   "seamonkey.exe",
+   "seamonkey"
+  ],
+  "name": "SeaMonkey",
+  "paths": [],
+  "title": "Cookies"
+ },
+ "seamonkey.download_history": {
+  "description": "List of files downloaded",
+  "exe": [
+   "seamonkey.exe",
+   "seamonkey"
+  ],
+  "name": "SeaMonkey",
+  "paths": [],
+  "title": "Download history"
+ },
+ "seamonkey.history": {
+  "description": "Delete the list of visited web pages",
+  "exe": [
+   "seamonkey.exe",
+   "seamonkey"
+  ],
+  "name": "SeaMonkey",
+  "paths": [],
+  "title": "History"
+ },
+ "secondlife_viewer.Cache": {
+  "description": "Delete the cache",
+  "exe": [],
+  "name": "Second Life Viewer",
+  "paths": [],
+  "title": "Cache"
+ },
+ "secondlife_viewer.Logs": {
+  "description": "Delete the debug logs",
+  "exe": [],
+  "name": "Second Life Viewer",
+  "paths": [],
+  "title": "Debug logs"
+ },
+ "silverlight.cookies": {
+  "description": "Delete cookies, which store login information, website preferences, and tracking identifiers",
+  "exe": [],
+  "name": "Silverlight",
+  "paths": [
+   "%LocalAppData%/Microsoft/Silverlight/is"
+  ],
+  "title": "Cookies"
+ },
+ "silverlight.temp": {
+  "description": "Delete the temporary files",
+  "exe": [],
+  "name": "Silverlight",
+  "paths": [],
+  "title": "Temporary files"
+ },
+ "skype.chat_logs": {
+  "description": "Delete the chat logs",
+  "exe": [
+   "skype"
+  ],
+  "name": "Skype",
+  "paths": [],
+  "title": "Chat logs"
+ },
+ "skype.installers": {
+  "description": "Delete cached patches and installers",
+  "exe": [
+   "skype"
+  ],
+  "name": "Skype",
+  "paths": [],
+  "title": "Installers"
+ },
+ "slack.cache": {
+  "description": "Delete the web cache, which reduces time to display revisited pages",
+  "exe": [
+   "slack.exe"
+  ],
+  "name": "Slack",
+  "paths": [],
+  "title": "Cache"
+ },
+ "slack.cookies": {
+  "description": "Delete cookies, which store login information, website preferences, and tracking identifiers",
+  "exe": [
+   "slack.exe"
+  ],
+  "name": "Slack",
+  "paths": [],
+  "title": "Cookies"
+ },
+ "slack.history": {
+  "description": "Delete the history which includes visited sites, downloads, and thumbnails",
+  "exe": [
+   "slack.exe"
+  ],
+  "name": "Slack",
+  "paths": [],
+  "title": "History"
+ },
+ "slack.vacuum": {
+  "description": "Clean database fragmentation to reduce space and improve speed without removing any data",
+  "exe": [
+   "slack.exe"
+  ],
+  "name": "Slack",
+  "paths": [],
+  "title": "Vacuum"
+ },
+ "smartftp.cache": {
+  "description": "Delete the cache",
+  "exe": [],
+  "name": "SmartFTP",
+  "paths": [],
+  "title": "Cache"
+ },
+ "smartftp.log": {
+  "description": "Delete the logs",
+  "exe": [],
+  "name": "SmartFTP",
+  "paths": [],
+  "title": "Logs"
+ },
+ "smartftp.mru": {
+  "description": "Delete the most recently used list",
+  "exe": [],
+  "name": "SmartFTP",
+  "paths": [],
+  "title": "Most recently used"
+ },
+ "system.clipboard": {
+  "description": "Windows maintenance option",
+  "exe": [],
+  "name": "System",
+  "paths": [],
+  "title": "Clipboard"
+ },
+ "system.custom": {
+  "description": "Windows maintenance option",
+  "exe": [],
+  "name": "System",
+  "paths": [],
+  "title": "Custom"
+ },
+ "system.dns_cache": {
+  "description": "Windows maintenance option",
+  "exe": [],
+  "name": "System",
+  "paths": [],
+  "title": "Dns Cache"
+ },
+ "system.empty_space": {
+  "description": "Windows maintenance option",
+  "exe": [],
+  "name": "System",
+  "paths": [],
+  "title": "Empty Space"
+ },
+ "system.logs": {
+  "description": "Windows maintenance option",
+  "exe": [],
+  "name": "System",
+  "paths": [],
+  "title": "Logs"
+ },
+ "system.memory_dump": {
+  "description": "Windows maintenance option",
+  "exe": [],
+  "name": "System",
+  "paths": [],
+  "title": "Memory Dump"
+ },
+ "system.muicache": {
+  "description": "Windows maintenance option",
+  "exe": [],
+  "name": "System",
+  "paths": [],
+  "title": "Muicache"
+ },
+ "system.prefetch": {
+  "description": "Windows maintenance option",
+  "exe": [],
+  "name": "System",
+  "paths": [],
+  "title": "Prefetch"
+ },
+ "system.recycle_bin": {
+  "description": "Windows maintenance option",
+  "exe": [],
+  "name": "System",
+  "paths": [],
+  "title": "Recycle Bin"
+ },
+ "system.tmp": {
+  "description": "Windows maintenance option",
+  "exe": [],
+  "name": "System",
+  "paths": [],
+  "title": "Tmp"
+ },
+ "system.updates": {
+  "description": "Windows maintenance option",
+  "exe": [],
+  "name": "System",
+  "paths": [],
+  "title": "Updates"
+ },
+ "teamviewer.logs": {
+  "description": "Delete the logs",
+  "exe": [],
+  "name": "TeamViewer",
+  "paths": [
+   "%AppData%/TeamViewer/TeamViewer*_Logfile.log"
+  ],
+  "title": "Logs"
+ },
+ "teamviewer.mru": {
+  "description": "Delete the most recently used list",
+  "exe": [],
+  "name": "TeamViewer",
+  "paths": [
+   "%AppData%/TeamViewer/Connections.txt",
+   "%AppData%/TeamViewer/MRU"
+  ],
+  "title": "Most recently used"
+ },
+ "thunderbird.cache": {
+  "description": "Delete the web cache, which reduces time to display revisited pages",
+  "exe": [
+   "thunderbird.exe"
+  ],
+  "name": "Thunderbird",
+  "paths": [
+   "%AppData%/Thunderbird/Profiles/*/Cache",
+   "%LocalAppData%/Thunderbird/Profiles/*/cache2",
+   "%LocalAppData%/Thunderbird/Profiles/*/startupCache"
+  ],
+  "title": "Cache"
+ },
+ "thunderbird.cookies": {
+  "description": "Delete cookies, which store login information, website preferences, and tracking identifiers",
+  "exe": [
+   "thunderbird.exe"
+  ],
+  "name": "Thunderbird",
+  "paths": [
+   "%AppData%/Thunderbird/Profiles/*/cookies.sqlite"
+  ],
+  "title": "Cookies"
+ },
+ "thunderbird.crash_reports": {
+  "description": "Delete the files",
+  "exe": [
+   "thunderbird.exe"
+  ],
+  "name": "Thunderbird",
+  "paths": [
+   "%AppData%/Thunderbird/Crash Reports",
+   "%AppData%/Thunderbird/Profiles/*/crashes",
+   "%AppData%/Thunderbird/Profiles/*/minidumps/*.dmp"
+  ],
+  "title": "Crash reports"
+ },
+ "thunderbird.index": {
+  "description": "Delete the files",
+  "exe": [
+   "thunderbird.exe"
+  ],
+  "name": "Thunderbird",
+  "paths": [
+   "%AppData%/Thunderbird/Profiles/*"
+  ],
+  "title": "Index"
+ },
+ "thunderbird.passwords": {
+  "description": "A database of usernames and passwords as well as a list of sites that should not store passwords",
+  "exe": [
+   "thunderbird.exe"
+  ],
+  "name": "Thunderbird",
+  "paths": [
+   "%AppData%/Thunderbird/Profiles/*/signons.sqlite",
+   "%AppData%/Thunderbird/Profiles/*/signons.txt",
+   "%AppData%/Thunderbird/Profiles/*/signons3.txt"
+  ],
+  "title": "Passwords"
+ },
+ "thunderbird.sessionjson": {
+  "description": "Restores the previous session when the browser next starts",
+  "exe": [
+   "thunderbird.exe"
+  ],
+  "name": "Thunderbird",
+  "paths": [
+   "%AppData%/Thunderbird/Profiles/*/session.json"
+  ],
+  "title": "Session restore"
+ },
+ "thunderbird.vacuum": {
+  "description": "Clean database fragmentation to reduce space and improve speed without removing any data",
+  "exe": [
+   "thunderbird.exe"
+  ],
+  "name": "Thunderbird",
+  "paths": [],
+  "title": "Vacuum"
+ },
+ "tortoisesvn.history": {
+  "description": "Delete the usage history",
+  "exe": [],
+  "name": "TortoiseSVN",
+  "paths": [],
+  "title": "History"
+ },
+ "vim.history": {
+  "description": "Delete ~/.viminfo which includes file history, command history, and buffers",
+  "exe": [],
+  "name": "VIM",
+  "paths": [],
+  "title": "History"
+ },
+ "vivaldi.cache": {
+  "description": "Delete the web cache, which reduces time to display revisited pages",
+  "exe": [
+   "vivaldi.exe"
+  ],
+  "name": "Vivaldi",
+  "paths": [
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/Code Cache",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/DawnGraphiteCache",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/DawnWebGPUCache",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/GPUCache",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/Network/Network Persistent State",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/Storage/ext/*/*/DawnGraphiteCache",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/Storage/ext/*/*/DawnWebGPUCache",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/Storage/ext/*/*/GPUCache",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/Storage/ext/*/*/Network/Network Persistent State",
+   "%LOCALAPPDATA%/Vivaldi/User Data/GPUPersistentCache",
+   "%LOCALAPPDATA%/Vivaldi/User Data/GrShaderCache",
+   "%LOCALAPPDATA%/Vivaldi/User Data/GraphiteDawnCache",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */Code Cache",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */DawnGraphiteCache",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */DawnWebGPUCache",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */GPUCache",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */Network/Network Persistent State",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */Storage/ext/*/*/DawnGraphiteCache",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */Storage/ext/*/*/DawnWebGPUCache",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */Storage/ext/*/*/GPUCache",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */Storage/ext/*/*/Network/Network Persistent State",
+   "%LOCALAPPDATA%/Vivaldi/User Data/ShaderCache",
+   "%LOCALAPPDATA%/Vivaldi/User Data/component_crx_cache",
+   "%LOCALAPPDATA%/Vivaldi/User Data/extensions_crx_cache"
+  ],
+  "title": "Cache"
+ },
+ "vivaldi.cookies": {
+  "description": "Delete cookies, which store login information, website preferences, and tracking identifiers",
+  "exe": [
+   "vivaldi.exe"
+  ],
+  "name": "Vivaldi",
+  "paths": [
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/Cookies-journal",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/Network/TransportSecurity",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */Cookies-journal",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */Network/TransportSecurity"
+  ],
+  "title": "Cookies"
+ },
+ "vivaldi.crash_reports": {
+  "description": "Delete the files",
+  "exe": [
+   "vivaldi.exe"
+  ],
+  "name": "Vivaldi",
+  "paths": [
+   "%LOCALAPPDATA%/Vivaldi/User Data/Crash Reports",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Crashpad"
+  ],
+  "title": "Crash reports"
+ },
+ "vivaldi.form_history": {
+  "description": "A history of forms entered in websites",
+  "exe": [
+   "vivaldi.exe"
+  ],
+  "name": "Vivaldi",
+  "paths": [],
+  "title": "Form history"
+ },
+ "vivaldi.history": {
+  "description": "Delete the history which includes visited sites, downloads, and thumbnails",
+  "exe": [
+   "vivaldi.exe"
+  ],
+  "name": "Vivaldi",
+  "paths": [
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/DIPS",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/History Provider Cache",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/MediaDeviceSalts",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/MediaDeviceSalts-journal",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/Network Action Predictor",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/Network Action Predictor-journal",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/Shortcuts",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/Shortcuts-journal",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/Top Sites",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/Top Sites-journal",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/Visited Links",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */DIPS",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */History Provider Cache",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */MediaDeviceSalts",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */MediaDeviceSalts-journal",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */Network Action Predictor",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */Network Action Predictor-journal",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */Shortcuts",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */Shortcuts-journal",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */Top Sites",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */Top Sites-journal",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */Visited Links"
+  ],
+  "title": "History"
+ },
+ "vivaldi.passwords": {
+  "description": "A database of usernames and passwords as well as a list of sites that should not store passwords",
+  "exe": [
+   "vivaldi.exe"
+  ],
+  "name": "Vivaldi",
+  "paths": [
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/Login Data",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/Login Data-journal",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */Login Data",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */Login Data-journal"
+  ],
+  "title": "Passwords"
+ },
+ "vivaldi.session": {
+  "description": "Previously open tabs and windows",
+  "exe": [
+   "vivaldi.exe"
+  ],
+  "name": "Vivaldi",
+  "paths": [
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/Sessions",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */Sessions"
+  ],
+  "title": "Session"
+ },
+ "vivaldi.site_data": {
+  "description": "Delete LocalStorage, IndexedDB, and other data stored by websites",
+  "exe": [
+   "vivaldi.exe"
+  ],
+  "name": "Vivaldi",
+  "paths": [
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/File System",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/IndexedDB",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/Local Storage",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/QuotaManager",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/QuotaManager-journal",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/Service Worker",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/Session Storage",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/WebStorage",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */File System",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */IndexedDB",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */Local Storage",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */QuotaManager",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */QuotaManager-journal",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */Service Worker",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */Session Storage",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */WebStorage"
+  ],
+  "title": "Site data"
+ },
+ "vivaldi.sync": {
+  "description": "Delete the sync data (including web apps) and sign out of the browser",
+  "exe": [
+   "vivaldi.exe"
+  ],
+  "name": "Vivaldi",
+  "paths": [
+   "%LOCALAPPDATA%/Vivaldi/User Data/Default/Sync Data",
+   "%LOCALAPPDATA%/Vivaldi/User Data/Profile */Sync Data"
+  ],
+  "title": "Sync"
+ },
+ "vivaldi.vacuum": {
+  "description": "Clean database fragmentation to reduce space and improve speed without removing any data",
+  "exe": [
+   "vivaldi.exe"
+  ],
+  "name": "Vivaldi",
+  "paths": [],
+  "title": "Vacuum"
+ },
+ "vlc.memory_dump": {
+  "description": "Delete the file",
+  "exe": [
+   "vlc.exe"
+  ],
+  "name": "VLC media player",
+  "paths": [
+   "%AppData%/vlc/crashdump"
+  ],
+  "title": "Memory dump"
+ },
+ "vlc.mru": {
+  "description": "Delete the most recently used list",
+  "exe": [
+   "vlc.exe"
+  ],
+  "name": "VLC media player",
+  "paths": [
+   "%AppData%/vlc/art/artistalbum"
+  ],
+  "title": "Most recently used"
+ },
+ "vscode.backup": {
+  "description": "Delete the backup files",
+  "exe": [
+   "Antigravity.exe",
+   "Code.exe",
+   "cursor.exe",
+   "Devin.exe",
+   "Devin - Next.exe",
+   "Windsurf.exe",
+   "Windsurf - Next.exe",
+   "VSCodium.exe"
+  ],
+  "name": "Visual Studio Code and forks",
+  "paths": [
+   "%AppData%/Antigravity/User/History",
+   "%AppData%/Code/User/History",
+   "%AppData%/Cursor/User/History",
+   "%AppData%/Devin - Next/User/History",
+   "%AppData%/Devin/User/History",
+   "%AppData%/VSCodium/User/History",
+   "%AppData%/Windsurf - Next/User/History",
+   "%AppData%/Windsurf/User/History"
+  ],
+  "title": "Backup files"
+ },
+ "vscode.cache": {
+  "description": "Delete the cache",
+  "exe": [
+   "Antigravity.exe",
+   "Code.exe",
+   "cursor.exe",
+   "Devin.exe",
+   "Devin - Next.exe",
+   "Windsurf.exe",
+   "Windsurf - Next.exe",
+   "VSCodium.exe"
+  ],
+  "name": "Visual Studio Code and forks",
+  "paths": [
+   "%AppData%/Antigravity/Cache",
+   "%AppData%/Antigravity/CachedConfigurations",
+   "%AppData%/Antigravity/CachedData",
+   "%AppData%/Antigravity/CachedExtensionVSIXs",
+   "%AppData%/Antigravity/CachedProfilesData",
+   "%AppData%/Antigravity/Code Cache",
+   "%AppData%/Antigravity/DawnGraphiteCache",
+   "%AppData%/Antigravity/DawnWebGPUCache",
+   "%AppData%/Antigravity/GPUCache",
+   "%AppData%/Antigravity/Network/Network Persistent State",
+   "%AppData%/Antigravity/Partitions/*/DawnGraphiteCache",
+   "%AppData%/Antigravity/Partitions/*/DawnWebGPUCache",
+   "%AppData%/Antigravity/Partitions/*/GPUCache",
+   "%AppData%/Antigravity/Partitions/*/Network/Network Persistent State",
+   "%AppData%/Antigravity/blob_storage",
+   "%AppData%/Code/Cache",
+   "%AppData%/Code/CachedConfigurations",
+   "%AppData%/Code/CachedData",
+   "%AppData%/Code/CachedExtensionVSIXs",
+   "%AppData%/Code/CachedProfilesData",
+   "%AppData%/Code/Code Cache",
+   "%AppData%/Code/DawnGraphiteCache",
+   "%AppData%/Code/DawnWebGPUCache",
+   "%AppData%/Code/GPUCache",
+   "%AppData%/Code/Network/Network Persistent State",
+   "%AppData%/Code/Partitions/*/DawnGraphiteCache",
+   "%AppData%/Code/Partitions/*/DawnWebGPUCache",
+   "%AppData%/Code/Partitions/*/GPUCache",
+   "%AppData%/Code/Partitions/*/Network/Network Persistent State",
+   "%AppData%/Code/blob_storage",
+   "%AppData%/Cursor/Cache",
+   "%AppData%/Cursor/CachedConfigurations",
+   "%AppData%/Cursor/CachedData",
+   "%AppData%/Cursor/CachedExtensionVSIXs",
+   "%AppData%/Cursor/CachedProfilesData",
+   "%AppData%/Cursor/Code Cache",
+   "%AppData%/Cursor/DawnGraphiteCache",
+   "%AppData%/Cursor/DawnWebGPUCache",
+   "%AppData%/Cursor/GPUCache",
+   "%AppData%/Cursor/Network/Network Persistent State",
+   "%AppData%/Cursor/Partitions/*/DawnGraphiteCache",
+   "%AppData%/Cursor/Partitions/*/DawnWebGPUCache",
+   "%AppData%/Cursor/Partitions/*/GPUCache",
+   "%AppData%/Cursor/Partitions/*/Network/Network Persistent State",
+   "%AppData%/Cursor/blob_storage",
+   "%AppData%/Devin - Next/Cache",
+   "%AppData%/Devin - Next/CachedConfigurations",
+   "%AppData%/Devin - Next/CachedData",
+   "%AppData%/Devin - Next/CachedExtensionVSIXs",
+   "%AppData%/Devin - Next/CachedProfilesData",
+   "%AppData%/Devin - Next/Code Cache",
+   "%AppData%/Devin - Next/DawnGraphiteCache",
+   "%AppData%/Devin - Next/DawnWebGPUCache",
+   "%AppData%/Devin - Next/GPUCache",
+   "%AppData%/Devin - Next/Network/Network Persistent State",
+   "%AppData%/Devin - Next/Partitions/*/DawnGraphiteCache",
+   "%AppData%/Devin - Next/Partitions/*/DawnWebGPUCache",
+   "%AppData%/Devin - Next/Partitions/*/GPUCache",
+   "%AppData%/Devin - Next/Partitions/*/Network/Network Persistent State",
+   "%AppData%/Devin - Next/blob_storage",
+   "%AppData%/Devin/Cache",
+   "%AppData%/Devin/CachedConfigurations",
+   "%AppData%/Devin/CachedData",
+   "%AppData%/Devin/CachedExtensionVSIXs",
+   "%AppData%/Devin/CachedProfilesData",
+   "%AppData%/Devin/Code Cache",
+   "%AppData%/Devin/DawnGraphiteCache",
+   "%AppData%/Devin/DawnWebGPUCache",
+   "%AppData%/Devin/GPUCache",
+   "%AppData%/Devin/Network/Network Persistent State",
+   "%AppData%/Devin/Partitions/*/DawnGraphiteCache",
+   "%AppData%/Devin/Partitions/*/DawnWebGPUCache",
+   "%AppData%/Devin/Partitions/*/GPUCache",
+   "%AppData%/Devin/Partitions/*/Network/Network Persistent State",
+   "%AppData%/Devin/blob_storage",
+   "%AppData%/VSCodium/Cache",
+   "%AppData%/VSCodium/CachedConfigurations",
+   "%AppData%/VSCodium/CachedData",
+   "%AppData%/VSCodium/CachedExtensionVSIXs",
+   "%AppData%/VSCodium/CachedProfilesData",
+   "%AppData%/VSCodium/Code Cache",
+   "%AppData%/VSCodium/DawnGraphiteCache",
+   "%AppData%/VSCodium/DawnWebGPUCache",
+   "%AppData%/VSCodium/GPUCache",
+   "%AppData%/VSCodium/Network/Network Persistent State",
+   "%AppData%/VSCodium/Partitions/*/DawnGraphiteCache",
+   "%AppData%/VSCodium/Partitions/*/DawnWebGPUCache",
+   "%AppData%/VSCodium/Partitions/*/GPUCache",
+   "%AppData%/VSCodium/Partitions/*/Network/Network Persistent State",
+   "%AppData%/VSCodium/blob_storage",
+   "%AppData%/Windsurf - Next/Cache",
+   "%AppData%/Windsurf - Next/CachedConfigurations",
+   "%AppData%/Windsurf - Next/CachedData",
+   "%AppData%/Windsurf - Next/CachedExtensionVSIXs",
+   "%AppData%/Windsurf - Next/CachedProfilesData",
+   "%AppData%/Windsurf - Next/Code Cache",
+   "%AppData%/Windsurf - Next/DawnGraphiteCache",
+   "%AppData%/Windsurf - Next/DawnWebGPUCache",
+   "%AppData%/Windsurf - Next/GPUCache",
+   "%AppData%/Windsurf - Next/Network/Network Persistent State",
+   "%AppData%/Windsurf - Next/Partitions/*/DawnGraphiteCache",
+   "%AppData%/Windsurf - Next/Partitions/*/DawnWebGPUCache",
+   "%AppData%/Windsurf - Next/Partitions/*/GPUCache",
+   "%AppData%/Windsurf - Next/Partitions/*/Network/Network Persistent State",
+   "%AppData%/Windsurf - Next/blob_storage",
+   "%AppData%/Windsurf/Cache",
+   "%AppData%/Windsurf/CachedConfigurations",
+   "%AppData%/Windsurf/CachedData",
+   "%AppData%/Windsurf/CachedExtensionVSIXs",
+   "%AppData%/Windsurf/CachedProfilesData",
+   "%AppData%/Windsurf/Code Cache",
+   "%AppData%/Windsurf/DawnGraphiteCache",
+   "%AppData%/Windsurf/DawnWebGPUCache",
+   "%AppData%/Windsurf/GPUCache",
+   "%AppData%/Windsurf/Network/Network Persistent State",
+   "%AppData%/Windsurf/Partitions/*/DawnGraphiteCache",
+   "%AppData%/Windsurf/Partitions/*/DawnWebGPUCache",
+   "%AppData%/Windsurf/Partitions/*/GPUCache",
+   "%AppData%/Windsurf/Partitions/*/Network/Network Persistent State",
+   "%AppData%/Windsurf/blob_storage"
+  ],
+  "title": "Cache"
+ },
+ "vscode.crash_reports": {
+  "description": "Delete the files",
+  "exe": [
+   "Antigravity.exe",
+   "Code.exe",
+   "cursor.exe",
+   "Devin.exe",
+   "Devin - Next.exe",
+   "Windsurf.exe",
+   "Windsurf - Next.exe",
+   "VSCodium.exe"
+  ],
+  "name": "Visual Studio Code and forks",
+  "paths": [
+   "%AppData%/Antigravity/Crashpad",
+   "%AppData%/Code/Crashpad",
+   "%AppData%/Cursor/Crashpad",
+   "%AppData%/Devin - Next/Crashpad",
+   "%AppData%/Devin/Crashpad",
+   "%AppData%/VSCodium/Crashpad",
+   "%AppData%/Windsurf - Next/Crashpad",
+   "%AppData%/Windsurf/Crashpad"
+  ],
+  "title": "Crash reports"
+ },
+ "vscode.logs": {
+  "description": "Delete the logs",
+  "exe": [
+   "Antigravity.exe",
+   "Code.exe",
+   "cursor.exe",
+   "Devin.exe",
+   "Devin - Next.exe",
+   "Windsurf.exe",
+   "Windsurf - Next.exe",
+   "VSCodium.exe"
+  ],
+  "name": "Visual Studio Code and forks",
+  "paths": [
+   "%AppData%/Antigravity/logs",
+   "%AppData%/Code/logs",
+   "%AppData%/Cursor/logs",
+   "%AppData%/Devin - Next/logs",
+   "%AppData%/Devin/logs",
+   "%AppData%/VSCodium/logs",
+   "%AppData%/Windsurf - Next/logs",
+   "%AppData%/Windsurf/logs"
+  ],
+  "title": "Logs"
+ },
+ "vuze.backup": {
+  "description": "Delete the backup files",
+  "exe": [],
+  "name": "Vuze/Azureus",
+  "paths": [
+   "%AppData%/Azureus"
+  ],
+  "title": "Backup files"
+ },
+ "vuze.cache": {
+  "description": "Delete the cache",
+  "exe": [],
+  "name": "Vuze/Azureus",
+  "paths": [
+   "%AppData%/Azureus/cache",
+   "%AppData%/Azureus/ipfilter.cache"
+  ],
+  "title": "Cache"
+ },
+ "vuze.logs": {
+  "description": "Delete the logs",
+  "exe": [],
+  "name": "Vuze/Azureus",
+  "paths": [
+   "%AppData%/Azureus/logs",
+   "%AppData%/Azureus/plugins/*/*.log",
+   "%AppData%/Azureus/plugins/*/eventlog.txt",
+   "%AppData%/Azureus/tracker.log",
+   "%AppData%/Azureus/update.log"
+  ],
+  "title": "Logs"
+ },
+ "vuze.stats": {
+  "description": "Delete the files",
+  "exe": [],
+  "name": "Vuze/Azureus",
+  "paths": [
+   "%AppData%/Azureus/stats"
+  ],
+  "title": "Statistics"
+ },
+ "vuze.temp": {
+  "description": "Delete the temporary files",
+  "exe": [],
+  "name": "Vuze/Azureus",
+  "paths": [
+   "%AppData%/Azureus/subs/*.results.bad*",
+   "%AppData%/Azureus/subs/temp",
+   "%AppData%/Azureus/tmp",
+   "%AppData%/Azureus/torrents/*.tmp",
+   "%AppData%/Azureus/torrents/*.tmp._az",
+   "%AppData%/Azureus/torrents/*.torrent._az.saving",
+   "%AppData%/Azureus/updates"
+  ],
+  "title": "Temporary files"
+ },
+ "warzone2100.logs": {
+  "description": "Delete the logs",
+  "exe": [],
+  "name": "Warzone2100",
+  "paths": [],
+  "title": "Logs"
+ },
+ "waterfox.backup": {
+  "description": "Delete the backup files",
+  "exe": [
+   "waterfox.exe"
+  ],
+  "name": "Waterfox",
+  "paths": [
+   "%AppData%/Waterfox/Profiles/*/bookmarkbackups/*.json",
+   "%AppData%/Waterfox/Profiles/*/bookmarkbackups/*.jsonlz4"
+  ],
+  "title": "Backup files"
+ },
+ "waterfox.cache": {
+  "description": "Delete the cache",
+  "exe": [
+   "waterfox.exe"
+  ],
+  "name": "Waterfox",
+  "paths": [
+   "%AppData%/Waterfox/Profiles/*/netpredictions.sqlite",
+   "%LocalAppData%/Waterfox/Profiles/*/OfflineCache",
+   "%LocalAppData%/Waterfox/Profiles/*/cache2",
+   "%LocalAppData%/Waterfox/Profiles/*/jumpListCache"
+  ],
+  "title": "Cache"
+ },
+ "waterfox.cookies": {
+  "description": "Delete cookies, which store login information, website preferences, and tracking identifiers",
+  "exe": [
+   "waterfox.exe"
+  ],
+  "name": "Waterfox",
+  "paths": [
+   "%AppData%/Waterfox/Profiles/*/cookies.txt"
+  ],
+  "title": "Cookies"
+ },
+ "waterfox.crash_reports": {
+  "description": "Delete the files",
+  "exe": [
+   "waterfox.exe"
+  ],
+  "name": "Waterfox",
+  "paths": [
+   "%AppData%/Waterfox/Crash Reports",
+   "%AppData%/Waterfox/Profiles/*/minidumps/*.dmp"
+  ],
+  "title": "Crash reports"
+ },
+ "waterfox.forms": {
+  "description": "Saved form entries and search bar history",
+  "exe": [
+   "waterfox.exe"
+  ],
+  "name": "Waterfox",
+  "paths": [
+   "%AppData%/Waterfox/Profiles/*/formhistory.dat",
+   "%AppData%/Waterfox/Profiles/*/formhistory.sqlite"
+  ],
+  "title": "Form history"
+ },
+ "waterfox.passwords": {
+  "description": "A database of usernames and passwords as well as a list of sites that should not store passwords",
+  "exe": [
+   "waterfox.exe"
+  ],
+  "name": "Waterfox",
+  "paths": [
+   "%AppData%/Waterfox/Profiles/*/logins.json",
+   "%AppData%/Waterfox/Profiles/*/signons.sqlite",
+   "%AppData%/Waterfox/Profiles/*/signons.txt",
+   "%AppData%/Waterfox/Profiles/*/signons2.txt",
+   "%AppData%/Waterfox/Profiles/*/signons3.txt"
+  ],
+  "title": "Passwords"
+ },
+ "waterfox.session": {
+  "description": "Previously open tabs and windows",
+  "exe": [
+   "waterfox.exe"
+  ],
+  "name": "Waterfox",
+  "paths": [
+   "%AppData%/Waterfox/Profiles/*/sessionstore*.js*",
+   "%AppData%/Waterfox/Profiles/*/sessionstore-backups",
+   "%AppData%/Waterfox/Profiles/*/sessionstore.bak*"
+  ],
+  "title": "Session"
+ },
+ "waterfox.site_data": {
+  "description": "Delete LocalStorage, IndexedDB, and other data stored by websites",
+  "exe": [
+   "waterfox.exe"
+  ],
+  "name": "Waterfox",
+  "paths": [
+   "%AppData%/Waterfox/Profiles/*/storage.sqlite",
+   "%AppData%/Waterfox/Profiles/*/storage/default/http*",
+   "%AppData%/Waterfox/Profiles/*/webappsstore.sqlite"
+  ],
+  "title": "Site data"
+ },
+ "waterfox.site_preferences": {
+  "description": "Settings for individual sites",
+  "exe": [
+   "waterfox.exe"
+  ],
+  "name": "Waterfox",
+  "paths": [
+   "%AppData%/Waterfox/Profiles/*/content-prefs.sqlite",
+   "%AppData%/Waterfox/Profiles/*/permissions.sqlite"
+  ],
+  "title": "Site preferences"
+ },
+ "waterfox.url_history": {
+  "description": "List of visited web pages",
+  "exe": [
+   "waterfox.exe"
+  ],
+  "name": "Waterfox",
+  "paths": [
+   "%AppData%/Waterfox/Profiles/*/AlternateServices.bin",
+   "%AppData%/Waterfox/Profiles/*/SiteSecurityServiceState.bin",
+   "%AppData%/Waterfox/Profiles/*/SiteSecurityServiceState.txt",
+   "%AppData%/Waterfox/Profiles/*/bounce-tracking-protection.sqlite",
+   "%AppData%/Waterfox/Profiles/*/downloads.rdf",
+   "%AppData%/Waterfox/Profiles/*/downloads.sqlite",
+   "%AppData%/Waterfox/Profiles/*/history.dat"
+  ],
+  "title": "URL history"
+ },
+ "waterfox.vacuum": {
+  "description": "Clean database fragmentation to reduce space and improve speed without removing any data",
+  "exe": [
+   "waterfox.exe"
+  ],
+  "name": "Waterfox",
+  "paths": [],
+  "title": "Vacuum"
+ },
+ "winamp.mru": {
+  "description": "Delete the most recently used list",
+  "exe": [],
+  "name": "Winamp",
+  "paths": [
+   "%APPDATA%/Winamp/winamp.m3u",
+   "%APPDATA%/Winamp/winamp.m3u8"
+  ],
+  "title": "Most recently used"
+ },
+ "windows_defender.backup": {
+  "description": "Delete the backup files",
+  "exe": [],
+  "name": "Windows Defender",
+  "paths": [],
+  "title": "Backup files"
+ },
+ "windows_defender.history": {
+  "description": "Delete the usage history",
+  "exe": [],
+  "name": "Windows Defender",
+  "paths": [],
+  "title": "History"
+ },
+ "windows_defender.logs": {
+  "description": "Delete the logs",
+  "exe": [],
+  "name": "Windows Defender",
+  "paths": [],
+  "title": "Logs"
+ },
+ "windows_defender.quarantine": {
+  "description": "Delete the files",
+  "exe": [],
+  "name": "Windows Defender",
+  "paths": [],
+  "title": "Quarantine"
+ },
+ "windows_defender.temp": {
+  "description": "Delete the temporary files",
+  "exe": [],
+  "name": "Windows Defender",
+  "paths": [],
+  "title": "Temporary files"
+ },
+ "windows_explorer.mru": {
+  "description": "Delete the most recently used list",
+  "exe": [],
+  "name": "Windows Explorer",
+  "paths": [],
+  "title": "Most recently used"
+ },
+ "windows_explorer.recent_documents": {
+  "description": "Delete the list of recently used documents",
+  "exe": [],
+  "name": "Windows Explorer",
+  "paths": [
+   "%APPDATA%/Microsoft/Windows/Recent/*.lnk",
+   "%APPDATA%/Microsoft/Windows/Recent/AutomaticDestinations/*.automaticDestinations-ms",
+   "%APPDATA%/Microsoft/Windows/Recent/CustomDestinations/*customDestinations-ms"
+  ],
+  "title": "Recent documents list"
+ },
+ "windows_explorer.run": {
+  "description": "Delete the most recently used list",
+  "exe": [],
+  "name": "Windows Explorer",
+  "paths": [],
+  "title": "Run"
+ },
+ "windows_explorer.search_history": {
+  "description": "Delete the search history",
+  "exe": [],
+  "name": "Windows Explorer",
+  "paths": [],
+  "title": "Search history"
+ },
+ "windows_explorer.shellbags": {
+  "description": "Delete the usage date, window position, and other data for folders",
+  "exe": [],
+  "name": "Windows Explorer",
+  "paths": [],
+  "title": "Shellbags"
+ },
+ "windows_explorer.thumbnails": {
+  "description": "Delete the cache",
+  "exe": [],
+  "name": "Windows Explorer",
+  "paths": [
+   "%LOCALAPPDATA%/Microsoft/Windows/Explorer/thumbcache*.db"
+  ],
+  "title": "Thumbnails"
+ },
+ "windows_media_player.cache": {
+  "description": "Delete the cache",
+  "exe": [],
+  "name": "Windows Media Player",
+  "paths": [
+   "%LocalAppData%/Microsoft/Media Player/Cache*",
+   "%LocalAppData%/Microsoft/Media Player/Grafikcache/LocalMLS",
+   "%LocalAppData%/Microsoft/Media Player/Transcoded Files Cache"
+  ],
+  "title": "Cache"
+ },
+ "windows_media_player.mru": {
+  "description": "Delete the most recently used list",
+  "exe": [],
+  "name": "Windows Media Player",
+  "paths": [],
+  "title": "Most recently used"
+ },
+ "winrar.history": {
+  "description": "Delete the usage history",
+  "exe": [],
+  "name": "WinRAR",
+  "paths": [],
+  "title": "History"
+ },
+ "winrar.temp": {
+  "description": "Delete the temporary files",
+  "exe": [],
+  "name": "WinRAR",
+  "paths": [
+   "%LocalAppData%/VirtualStore/Program Files*/WinRAR"
+  ],
+  "title": "Temporary files"
+ },
+ "winzip.mru": {
+  "description": "Delete the most recently used list",
+  "exe": [],
+  "name": "WinZip",
+  "paths": [],
+  "title": "Most recently used"
+ },
+ "wordpad.mru": {
+  "description": "Delete the most recently used list",
+  "exe": [],
+  "name": "WordPad",
+  "paths": [],
+  "title": "Most recently used"
+ },
+ "yahoo_messenger.cache": {
+  "description": "Delete the cache",
+  "exe": [],
+  "name": "Yahoo! Messenger",
+  "paths": [],
+  "title": "Cache"
+ },
+ "yahoo_messenger.chat_logs": {
+  "description": "Delete the chat logs",
+  "exe": [],
+  "name": "Yahoo! Messenger",
+  "paths": [],
+  "title": "Chat logs"
+ },
+ "yahoo_messenger.logs": {
+  "description": "Delete the logs",
+  "exe": [],
+  "name": "Yahoo! Messenger",
+  "paths": [
+   "%LOCALAPPDATA%/Yahoo/Y!Msgr/merlin.log",
+   "%LOCALAPPDATA%/Yahoo/Y!Msgr/merlin.log.old"
+  ],
+  "title": "Logs"
+ },
+ "zen.backup": {
+  "description": "Delete the backup files",
+  "exe": [
+   "zen-browser.exe"
+  ],
+  "name": "Zen",
+  "paths": [
+   "%AppData%/Zen/Profiles/*/bookmarkbackups/*.json",
+   "%AppData%/Zen/Profiles/*/bookmarkbackups/*.jsonlz4"
+  ],
+  "title": "Backup files"
+ },
+ "zen.cache": {
+  "description": "Delete the cache",
+  "exe": [
+   "zen-browser.exe"
+  ],
+  "name": "Zen",
+  "paths": [
+   "%AppData%/Zen/Profiles/*/netpredictions.sqlite",
+   "%LocalAppData%/Zen/Profiles/*/OfflineCache",
+   "%LocalAppData%/Zen/Profiles/*/cache2",
+   "%LocalAppData%/Zen/Profiles/*/jumpListCache"
+  ],
+  "title": "Cache"
+ },
+ "zen.cookies": {
+  "description": "Delete cookies, which store login information, website preferences, and tracking identifiers",
+  "exe": [
+   "zen-browser.exe"
+  ],
+  "name": "Zen",
+  "paths": [
+   "%AppData%/Zen/Profiles/*/cookies.txt"
+  ],
+  "title": "Cookies"
+ },
+ "zen.crash_reports": {
+  "description": "Delete the files",
+  "exe": [
+   "zen-browser.exe"
+  ],
+  "name": "Zen",
+  "paths": [
+   "%AppData%/Zen/Crash Reports",
+   "%AppData%/Zen/Profiles/*/minidumps/*.dmp"
+  ],
+  "title": "Crash reports"
+ },
+ "zen.forms": {
+  "description": "Saved form entries and search bar history",
+  "exe": [
+   "zen-browser.exe"
+  ],
+  "name": "Zen",
+  "paths": [
+   "%AppData%/Zen/Profiles/*/formhistory.dat",
+   "%AppData%/Zen/Profiles/*/formhistory.sqlite"
+  ],
+  "title": "Form history"
+ },
+ "zen.passwords": {
+  "description": "A database of usernames and passwords as well as a list of sites that should not store passwords",
+  "exe": [
+   "zen-browser.exe"
+  ],
+  "name": "Zen",
+  "paths": [
+   "%AppData%/Zen/Profiles/*/logins-backup.json",
+   "%AppData%/Zen/Profiles/*/logins.json",
+   "%AppData%/Zen/Profiles/*/signons.sqlite",
+   "%AppData%/Zen/Profiles/*/signons.txt",
+   "%AppData%/Zen/Profiles/*/signons2.txt",
+   "%AppData%/Zen/Profiles/*/signons3.txt"
+  ],
+  "title": "Passwords"
+ },
+ "zen.session": {
+  "description": "Previously open tabs and windows",
+  "exe": [
+   "zen-browser.exe"
+  ],
+  "name": "Zen",
+  "paths": [
+   "%AppData%/Zen/Profiles/*/sessionCheckpoints.json",
+   "%AppData%/Zen/Profiles/*/sessionstore*.js*",
+   "%AppData%/Zen/Profiles/*/sessionstore-backups/previous.bak",
+   "%AppData%/Zen/Profiles/*/sessionstore-backups/previous.js*",
+   "%AppData%/Zen/Profiles/*/sessionstore-backups/recovery.bak*",
+   "%AppData%/Zen/Profiles/*/sessionstore-backups/recovery.js*",
+   "%AppData%/Zen/Profiles/*/sessionstore-backups/upgrade.js*-20*",
+   "%AppData%/Zen/Profiles/*/sessionstore.bak*",
+   "%AppData%/Zen/Profiles/*/zen-sessions-backup/*",
+   "%AppData%/Zen/Profiles/*/zen-sessions.jsonlz4"
+  ],
+  "title": "Session"
+ },
+ "zen.site_data": {
+  "description": "Delete LocalStorage, IndexedDB, and other data stored by websites",
+  "exe": [
+   "zen-browser.exe"
+  ],
+  "name": "Zen",
+  "paths": [
+   "%AppData%/Zen/Profiles/*/serviceworker.txt",
+   "%AppData%/Zen/Profiles/*/storage.sqlite",
+   "%AppData%/Zen/Profiles/*/storage/default/http*",
+   "%AppData%/Zen/Profiles/*/webappsstore.sqlite"
+  ],
+  "title": "Site data"
+ },
+ "zen.site_preferences": {
+  "description": "Settings for individual sites",
+  "exe": [
+   "zen-browser.exe"
+  ],
+  "name": "Zen",
+  "paths": [
+   "%AppData%/Zen/Profiles/*/content-prefs.sqlite",
+   "%AppData%/Zen/Profiles/*/permissions.sqlite"
+  ],
+  "title": "Site preferences"
+ },
+ "zen.url_history": {
+  "description": "List of visited web pages",
+  "exe": [
+   "zen-browser.exe"
+  ],
+  "name": "Zen",
+  "paths": [
+   "%AppData%/Zen/Profiles/*/AlternateServices.bin",
+   "%AppData%/Zen/Profiles/*/AlternateServices.txt",
+   "%AppData%/Zen/Profiles/*/SiteSecurityServiceState.bin",
+   "%AppData%/Zen/Profiles/*/SiteSecurityServiceState.txt",
+   "%AppData%/Zen/Profiles/*/downloads.rdf",
+   "%AppData%/Zen/Profiles/*/downloads.sqlite",
+   "%AppData%/Zen/Profiles/*/history.dat",
+   "%LocalAppData%/Zen/Profiles/*/thumbnails"
+  ],
+  "title": "URL history"
+ },
+ "zen.vacuum": {
+  "description": "Clean database fragmentation to reduce space and improve speed without removing any data",
+  "exe": [
+   "zen-browser.exe"
+  ],
+  "name": "Zen",
+  "paths": [],
+  "title": "Vacuum"
+ },
+ "zoom.cache": {
+  "description": "Delete the cache",
+  "exe": [
+   "Zoom.exe"
+  ],
+  "name": "Zoom",
+  "paths": [],
+  "title": "Cache"
+ },
+ "zoom.logs": {
+  "description": "Delete the logs",
+  "exe": [
+   "Zoom.exe"
+  ],
+  "name": "Zoom",
+  "paths": [
+   "%AppData%/Zoom/installer.txt",
+   "%AppData%/Zoom/logs"
+  ],
+  "title": "Logs"
+ },
+ "zoom.recordings": {
+  "description": "Delete the audio and video recordings",
+  "exe": [
+   "Zoom.exe"
+  ],
+  "name": "Zoom",
+  "paths": [],
+  "title": "Recordings"
+ }
+}

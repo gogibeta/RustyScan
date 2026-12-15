@@ -1,0 +1,31 @@
+[package]
+name = "RustyScan"
+version = "2.0.0"
+edition = "2021"
+
+[dependencies]
+win = {package="windows",version="=0.61.1",features=["Win32_System_TaskScheduler","Win32_System_Com","Win32_System_Ole","Win32_System_Variant","Win32_Foundation","Win32_UI_Shell","Win32_Storage_FileSystem","Win32_System_Memory"]}
+sha2 = "0.10"
+sha1 = "0.10"
+md-5 = "0.10"
+hex = "0.4"
+serde_json = "1"
+zip = {version = "2.4.2", default-features = false, features=["deflate-flate2","flate2"]}
+flate2 = {version="1", default-features=false,features=["rust_backend"]}
+windows-sys = {version="0.61",features=["Win32_Foundation","Win32_System_Registry","Win32_System_ProcessStatus","Win32_System_Threading","Win32_System_Diagnostics_ToolHelp","Win32_Storage_FileSystem","Win32_System_Time","Win32_UI_Shell","Win32_UI_WindowsAndMessaging","Win32_System_SystemInformation","Win32_System_Registry","Win32_Security","Win32_Security_WinTrust","Win32_Security_Cryptography","Win32_Graphics_Gdi","Win32_System_LibraryLoader","Win32_UI_Controls"]}
+eframe={version="0.31.1",default-features=false,features=["glow","default_fonts"]}
+notify="8.2"
+png = "0.18"
+rfd={version="0.15.4",default-features=false}
+[build-dependencies]
+winresource="0.1"
+[profile.release]
+strip = true
+codegen-units = 12
+
+
+
+
+
+
+

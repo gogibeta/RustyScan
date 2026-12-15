@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'"><title>RustyScan · Scan report</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f6;color:#142e39;font:15px/1.55 "Segoe UI",sans-serif}header{background:#102d38;color:#fff;padding:22px 0 63px}main,header>div{width:min(1170px,92%);margin:auto}
+nav,.line,.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{border-bottom:1px solid #37515b;padding-bottom:20px;color:#bed2db}strong{font-weight:650}nav strong{font-size:22px;color:white;letter-spacing:-.5px}i{color:#72e3cf;margin-right:10px}h1{font-weight:550;font-size:clamp(26px,3vw,38px);letter-spacing:-1px;margin:25px 0 4px}
+header p{color:#c3d7db;margin:6px 0}main{margin-top:-41px}article,.stats{background:#fff;border:1px solid #dbe4e8;border-radius:14px;box-shadow:0 3px 6px #062c3810;overflow:hidden;margin:0 0 18px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.stats div{padding:17px 22px;border-right:1px solid #e8ecef;color:#506574}b{display:block;font-size:29px;font-weight:600;color:#163848;font-variant-numeric:tabular-nums}.toolbar{padding:17px;border-bottom:1px solid #dbe4e8}button,select,input{border:1px solid #cddbe0;border-radius:7px;background:#fff;color:inherit;padding:8px 13px;font:inherit}button{cursor:pointer}button.on{background:#0b6058;color:white;border-color:#0b6058}input{width:min(270px,100%)}.scroll{overflow:auto;max-height:62vh}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:12px 18px;min-width:110px;border-bottom:1px solid #e6ecee;overflow-wrap:anywhere;vertical-align:top}th{position:sticky;top:0;background:#f5f8fa;font-weight:600;color:#405c67}td:nth-child(3){max-width:310px}td:last-child{max-width:450px}
+span.badge{padding:4px 10px;border-radius:5px;background:#e7eff3;color:#304e61;font-size:13px;font-weight:600}.badge.Review{background:#fff1cc;color:#8b5004}.badge.Match{background:#ffe0dc;color:#ab2713}.badge.Change{background:#e7e3ff;color:#5449ac}
+#coverage{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 26px;padding:0 22px 18px}#coverage div{border-bottom:1px solid #e6ecee;padding:9px 0;color:#46616c}summary{padding:16px 22px;cursor:pointer;font-weight:600}footer,.desc{color:#506772;font-size:14px;padding:0 18px 18px}footer{padding:12px 0 36px}a{color:#076959}#hint{padding:12px 18px;margin:0;background:#f7fbfc;font-size:14px}#metrics{font-size:14px}.tabs{display:flex;gap:5px;flex-wrap:wrap}#result{padding:16px 18px;color:#415967}h3{margin:0}
+</style>
+<header><div><nav><strong><i>◈</i>RustyScan</strong><div id="date"></div></nav><h1 id="title"></h1><p id="summary"></p><p id="metrics"></p></div></header>
+<main><section class="stats" id="stats"></section>
+<article><div class="toolbar"><div class="tabs"><button class="on">Findings</button><button>Profiles</button><button>Inventory</button></div><div class="line"><select aria-label="Category" id="category"></select><input id="search" placeholder="Filter by name or path" aria-label="Filter results"></div></div>
+<p id="hint"></p><div class="scroll"><table><thead id="head"></thead><tbody id="body"></tbody></table></div><div id="result"></div></article>
+<article><details open><summary>Coverage and omissions</summary><div id="coverage"></div><div class="desc" id="scope"></div></details></article>
+<footer>Offline report · No files were removed by RustyScan. Exact fingerprints can miss modified files. Review warnings before acting. Reports can include local names and paths. Keep them private.<br>
+Hash indicators from <a href="https://github.com/Neo23x0/signature-base/blob/master/iocs/hash-iocs.txt">Neo23x0 signature-base</a> and contributors, under the <a href="https://github.com/Neo23x0/signature-base/blob/master/LICENSE">Detection Rule License 1.1</a>. Snapshot 15 Dec 2026. No live updates.</footer></main>
+<script>
+const data=__RECORD__;
+const el=id=>document.getElementById(id), add=(p,t,s,c)=>{let x=document.createElement(t);x.textContent=s;if(c)x.className=c;p.append(x);return x},num=n=>typeof n==='number'?n.toLocaleString('en-US'):n;
+el('date').textContent=data.when+'   ·   Local scan';
+el('title').textContent=({quick:'Daily scan',full:'Fixed-drive scan',folder:'Selected path scan',registry:'Registry inventory'})[data.mode];
+el('metrics').textContent=data.metrics.join('   /   ');
+el('summary').textContent=(data.mode==='registry'?'Registry and startup metadata only.':num(data.count)+' fingerprints available. '+(data.stats[0][1]?'Verify fingerprint matches below.':'No matching file fingerprints in the scanned set.'))+' Access gaps and limits appear below.';
+for(let [k,v] of data.stats){const box=add(el('stats'),'div',k);add(box,'b',num(v))}
+for(let [k,v] of data.coverage){const box=add(el('coverage'),'div',k,'line');add(box,'strong',num(v))}
+el('scope').textContent=({quick:'Selected startup, desktop, downloads and temporary folders, recent cache samples and profile metadata. Daily file and byte limits apply.',full:'Local fixed drives. Single-level ZIP and gzip checks have size limits. No network shares or cloud placeholders.',folder:'Only the requested file or folder. No browser inventory or system registry sweep.',registry:'Accessible machine and loaded user hives. Counts and selected setting fingerprints only.'})[data.mode]+' Private stores, unreadable entries and links may be excluded. Zero can mean outside this mode. Process performance excludes Windows and the browser rendering this page.';
+let tab=0;const buttons=[...document.querySelectorAll('button')];
+const size=n=>Number(n)>1048576?(n/1048576).toFixed(1)+' MiB':Math.ceil(n/1024)+' KiB';
+function show(reset){
+buttons.forEach((b,i)=>b.classList.toggle('on',i===tab));
+let profiles=tab===1,rows=profiles?data.profiles.slice().sort((a,b)=>b[3]-a[3]):data.findings.filter(r=>tab===0?r[0]!=='Info':r[0]==='Info');
+let cat=el('category'),col=profiles?0:1;
+if(reset){cat.replaceChildren();add(cat,'option',profiles?'All browsers':'All categories').value='';for(let c of [...new Set(rows.map(r=>r[col]))].sort())add(cat,'option',c)}
+let q=el('search').value.toLowerCase();rows=rows.filter(r=>(!cat.value||r[col]===cat.value)&&r.join(' ').toLowerCase().includes(q));
+el('hint').textContent=['A Review label means a configuration deserves attention. A Change compares with the first local inventory.','Storage estimates use file sizes. Age is time since modification, not proof of retention or tracking.','Registered items can be disabled. An extension on disk may be inactive.'][tab];
+el('head').replaceChildren();let tr=add(el('head'),'tr','');for(let c of profiles?['Browser','Profile','Extensions','Cache','Cache ≥ 30 days','Site & database files']:['Status','Category','Item','Observation'])add(tr,'th',c);
+let b=el('body');b.replaceChildren();for(let row of rows){let r=add(b,'tr','');row.forEach((s,i)=>{let cell=add(r,'td','');if(!profiles&&!i)add(cell,'span',s,'badge '+s);else cell.textContent=profiles&&i>=3?size(s):s})}
+el('result').textContent=rows.length?num(rows.length)+' entries shown':'No entries in this view.';
+}
+buttons.forEach((b,i)=>b.onclick=()=>{tab=i;el('search').value='';show(true)});el('category').onchange=()=>show(false);el('search').oninput=()=>show(false);show(true)
+</script></html>

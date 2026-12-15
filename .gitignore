@@ -1,0 +1,13 @@
+/target/
+/dist/
+/Reports/
+*.exe
+*.pdb
+*.log
+*.png
+*.zip
+.env*
+/*.json
+!/cleaners.json
+/extra-sha256.txt
+*.lshold
