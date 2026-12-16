@@ -162,27 +162,45 @@ jobs:
         with:
           key: tests
           cache-on-failure: true
-      - run: cargo test --locked --no-fail-fast -- --test-threads=1
       - name: Verify the disposable child test under a standard Windows account
         shell: pwsh
-        timeout-minutes: 3
+        timeout-minutes: 12
         run: |
           $ErrorActionPreference = 'Stop'
-          $test = @(Get-ChildItem target/debug/deps/v334_regressions-*.exe)
+          $messages = cargo test --locked --test v334_regressions --no-run --message-format=json
+          if ($LASTEXITCODE) { throw 'Could not build integration test' }
+          $artifacts = $messages | ForEach-Object { $_ | ConvertFrom-Json } | Where-Object { $_.executable }
+          $test = @($artifacts | Where-Object { $_.target.name -eq 'v334_regressions' } | ForEach-Object { Get-Item -LiteralPath $_.executable })
           if ($test.Count -ne 1) { throw 'Expected one regression test executable' }
           $name = 'RustyScanTest'
           $secret = ConvertTo-SecureString ("A!9z" + [guid]::NewGuid().ToString('N')) -AsPlainText -Force
           $user = New-LocalUser -Name $name -Password $secret
           try {
             $cred = [pscredential]::new("$env:COMPUTERNAME\$name", $secret)
-            $env:RUSTYSCAN_REQUIRE_STANDARD_USER = '1'
+            Write-Host "Standard user test for the authorized disposable child"
             $dir = Join-Path $env:PUBLIC 'RustyScanTest'
             New-Item -ItemType Directory -Path $dir | Out-Null
             Copy-Item $test[0].FullName "$dir\test.exe"
-            $cmd = 'v334_force_end_safety_matrix_no_agent_bypass_and_disposable_child_termination --exact --nocapture'
-            $p = Start-Process -FilePath "$dir\test.exe" -Credential $cred -WorkingDirectory $dir -LoadUserProfile -WindowStyle Hidden -ArgumentList $cmd -RedirectStandardOutput "$dir\stdout.txt" -RedirectStandardError "$dir\stderr.txt" -PassThru -Wait
+            $scratch = Join-Path $dir 'temp'
+            New-Item -ItemType Directory -Path $scratch | Out-Null
+            icacls $scratch /grant "${name}:(OI)(CI)M"
+            if ($LASTEXITCODE) { throw 'Unable to set fixture directory access' }
+            @(
+              '@echo off'
+              'set RUSTYSCAN_REQUIRE_STANDARD_USER=1'
+              'set RUSTYSCAN_TEST_MODE=1'
+              'set TEMP=%~dp0temp'
+              'set TMP=%~dp0temp'
+              '"%~dp0test.exe" v334_force_end_safety_matrix_no_agent_bypass_and_disposable_child_termination --exact --nocapture'
+              'exit /b %ERRORLEVEL%'
+            ) | Set-Content "$dir\run.cmd" -Encoding ascii
+            $cmd = '/d /c run.cmd'
+            $p = Start-Process -FilePath $env:ComSpec -Credential $cred -WorkingDirectory $dir -LoadUserProfile -WindowStyle Hidden -ArgumentList $cmd -RedirectStandardOutput "$dir\stdout.txt" -RedirectStandardError "$dir\stderr.txt" -PassThru -Wait
             Get-Content "$dir\stdout.txt","$dir\stderr.txt"
             if ($p.ExitCode -ne 0 -or !(Select-String -Path "$dir\stdout.txt" -SimpleMatch '1 passed; 0 failed')) { throw 'Standard-user child test failed' }
           } finally {
             Remove-LocalUser -SID $user.SID
           }
+      - name: Full Windows regression suite
+        if: success() || failure()
+        run: cargo test --locked --no-fail-fast -- --test-threads=1
