@@ -1,22 +1,53 @@
+//! Per-user Windows installer/updater built on `RustyScan::install_core`.
+//!
+//! - Derives `DisplayVersion` and all metadata from `APP_VERSION` (`Cargo.toml`).
+//! - Performs atomic multi-binary staging, version verification, backup & rollback
+//!   for BOTH `RustyScan.exe` and `rustyscanctl.exe`.
+//! - Preserves existing user sign-in preference and local data on updates.
+//! - Never modifies Windows Defender or OS security settings.
+
 use super::*;
 use crate::desktop::*;
-use std::{
-    process::Command,
-    ptr::{null, null_mut},
+use std::ptr::{null, null_mut};
+use win::{
+    core::{Interface, BSTR, PCWSTR},
+    Win32::{
+        System::{Com::*, TaskScheduler::*, Variant::VARIANT},
+        UI::Shell::*,
+    },
 };
 use windows_sys::Win32::System::Registry::*;
-const RUN: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
-const UNINSTALL: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\RustyScan";
-fn app() -> PathBuf {
-    home("LOCALAPPDATA").join("Programs/RustyScan/RustyScan.exe")
+use RustyScan::install_core::{
+    execute_bundle_install_transaction, execute_bundle_uninstall_transaction, InstallBackend,
+    InstallOutcome, UninstallRegistration, COMPANION_CLI_BINARY, PRIMARY_GUI_BINARY,
+};
+
+const TASK: &str = "RustyScan Guard";
+const UNINSTALL_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\RustyScan";
+const RUN_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
+const RUN_VALUE: &str = "RustyScanGuard";
+
+pub fn dir() -> PathBuf {
+    home("LOCALAPPDATA").join("Programs/RustyScan")
 }
-fn link() -> PathBuf {
-    home("APPDATA").join("Microsoft/Windows/Start Menu/Programs/RustyScan.lnk")
+
+pub fn app() -> PathBuf {
+    dir().join(PRIMARY_GUI_BINARY)
 }
-fn reg(path: &str, k: &str, val: Option<&str>) -> io::Result<()> {
+
+#[allow(dead_code)]
+pub fn cli_app() -> PathBuf {
+    dir().join(COMPANION_CLI_BINARY)
+}
+
+pub fn installed() -> bool {
+    app().is_file()
+}
+
+fn reg_set(path: &str, name: &str, value: &str) -> io::Result<()> {
     unsafe {
-        let mut key = null_mut();
-        let r = RegCreateKeyExW(
+        let mut h = null_mut();
+        let code = RegCreateKeyExW(
             HKEY_CURRENT_USER,
             wide(path.as_ref()).as_ptr(),
             0,
@@ -24,197 +55,401 @@ fn reg(path: &str, k: &str, val: Option<&str>) -> io::Result<()> {
             0,
             KEY_SET_VALUE,
             null(),
-            &mut key,
+            &mut h,
             null_mut(),
         );
-        if r != 0 {
-            return Err(io::Error::from_raw_os_error(r as i32));
-        }
-        let name = wide(k.as_ref());
-        let code = if let Some(v) = val {
-            let w = wide(v.as_ref());
-            RegSetValueExW(
-                key,
-                name.as_ptr(),
-                0,
-                REG_SZ,
-                w.as_ptr().cast(),
-                (w.len() * 2) as u32,
-            )
-        } else {
-            RegDeleteValueW(key, name.as_ptr())
-        };
-        RegCloseKey(key);
-        if code != 0 && code != 2 {
+        if code != 0 {
             return Err(io::Error::from_raw_os_error(code as i32));
+        }
+        let v = wide(value.as_ref());
+        let rc = RegSetValueExW(
+            h,
+            wide(name.as_ref()).as_ptr(),
+            0,
+            REG_SZ,
+            v.as_ptr().cast(),
+            (v.len() * 2) as u32,
+        );
+        RegCloseKey(h);
+        if rc != 0 {
+            return Err(io::Error::from_raw_os_error(rc as i32));
         }
         Ok(())
     }
 }
-pub fn enabled() -> bool {
+
+fn reg_get(path: &str, name: &str) -> Option<String> {
     unsafe {
-        let mut buf = [0u16; 1024];
-        let mut sz = 2048;
-        let r = RegGetValueW(
+        let mut h = null_mut();
+        if RegOpenKeyExW(
             HKEY_CURRENT_USER,
-            wide(RUN.as_ref()).as_ptr(),
-            wide("RustyScan".as_ref()).as_ptr(),
-            RRF_RT_REG_SZ,
+            wide(path.as_ref()).as_ptr(),
+            0,
+            KEY_QUERY_VALUE,
+            &mut h,
+        ) != 0
+        {
+            return None;
+        }
+        let mut buf = [0u16; 1024];
+        let mut bytes = (buf.len() * 2) as u32;
+        let mut ty = 0u32;
+        let rc = RegQueryValueExW(
+            h,
+            wide(name.as_ref()).as_ptr(),
             null_mut(),
+            &mut ty,
             buf.as_mut_ptr().cast(),
-            &mut sz,
+            &mut bytes,
         );
-        r == 0
-            && String::from_utf16_lossy(&buf).trim_end_matches('\0')
-                == format!("\"{}\" --startup", app().display())
+        RegCloseKey(h);
+        if rc != 0 || (ty != REG_SZ && ty != REG_EXPAND_SZ) {
+            return None;
+        }
+        let len = (bytes as usize) / 2;
+        Some(
+            String::from_utf16_lossy(&buf[..len])
+                .trim_end_matches('\0')
+                .to_string(),
+        )
     }
 }
-pub fn installed() -> bool {
-    app() == exe()
-}
-pub fn startup(on: bool) -> io::Result<()> {
-    if on && !app().is_file() {
-        return Err(io::Error::other("Install RustyScan first"));
+
+fn reg_del_value(path: &str, name: &str) {
+    unsafe {
+        let mut h = null_mut();
+        if RegOpenKeyExW(
+            HKEY_CURRENT_USER,
+            wide(path.as_ref()).as_ptr(),
+            0,
+            KEY_SET_VALUE,
+            &mut h,
+        ) == 0
+        {
+            RegDeleteValueW(h, wide(name.as_ref()).as_ptr());
+            RegCloseKey(h);
+        }
     }
-    reg(
-        RUN,
-        "RustyScan",
-        if on {
-            Some(format!("\"{}\" --startup", app().display()))
+}
+
+fn reg_del_tree(path: &str) {
+    unsafe {
+        RegDeleteTreeW(HKEY_CURRENT_USER, wide(path.as_ref()).as_ptr());
+    }
+}
+
+fn run_key_present() -> bool {
+    reg_get(RUN_KEY, RUN_VALUE).is_some()
+}
+
+fn shortcut(link: &Path, target: &Path, args: &str) -> io::Result<()> {
+    unsafe {
+        let _ = CoInitializeEx(None, COINIT_APARTMENTTHREADED);
+        let shell: IShellLinkW = CoCreateInstance(&ShellLink, None, CLSCTX_INPROC_SERVER)
+            .map_err(|e| io::Error::other(e.to_string()))?;
+        shell
+            .SetPath(PCWSTR(wide(target.as_os_str()).as_ptr()))
+            .map_err(|e| io::Error::other(e.to_string()))?;
+        if !args.is_empty() {
+            shell
+                .SetArguments(PCWSTR(wide(args.as_ref()).as_ptr()))
+                .map_err(|e| io::Error::other(e.to_string()))?;
+        }
+        shell
+            .SetIconLocation(PCWSTR(wide(target.as_os_str()).as_ptr()), 0)
+            .map_err(|e| io::Error::other(e.to_string()))?;
+        let file: IPersistFile = shell.cast().map_err(|e| io::Error::other(e.to_string()))?;
+        if let Some(p) = link.parent() {
+            fs::create_dir_all(p)?;
+        }
+        file.Save(PCWSTR(wide(link.as_os_str()).as_ptr()), true)
+            .map_err(|e| io::Error::other(e.to_string()))?;
+        CoUninitialize();
+        Ok(())
+    }
+}
+
+fn service() -> io::Result<ITaskFolder> {
+    unsafe {
+        let _ = CoInitializeEx(None, COINIT_APARTMENTTHREADED);
+        let s: ITaskService = CoCreateInstance(&TaskScheduler, None, CLSCTX_INPROC_SERVER)
+            .map_err(|e| io::Error::other(e.to_string()))?;
+        s.Connect(
+            &VARIANT::default(),
+            &VARIANT::default(),
+            &VARIANT::default(),
+            &VARIANT::default(),
+        )
+        .map_err(|e| io::Error::other(e.to_string()))?;
+        s.GetFolder(&BSTR::from("\\"))
+            .map_err(|e| io::Error::other(e.to_string()))
+    }
+}
+
+pub fn enabled() -> bool {
+    let task_on = service()
+        .and_then(|f| {
+            unsafe { f.GetTask(&BSTR::from(TASK)) }.map_err(|e| io::Error::other(e.to_string()))
+        })
+        .and_then(|t| unsafe { t.Enabled() }.map_err(|e| io::Error::other(e.to_string())))
+        .is_ok_and(|b| b.as_bool());
+    task_on || run_key_present()
+}
+
+pub fn set_startup(on: bool) -> io::Result<()> {
+    set_startup_for_exe(&app(), on)
+}
+
+fn set_startup_for_exe(exe_path: &Path, on: bool) -> io::Result<()> {
+    let f = service();
+    if let Ok(folder) = f {
+        unsafe {
+            let _ = folder.DeleteTask(&BSTR::from(TASK), 0);
+        }
+        if !on {
+            reg_del_value(RUN_KEY, RUN_VALUE);
+            return Ok(());
+        }
+        let res: Result<(), String> = (|| unsafe {
+            let s: ITaskService = CoCreateInstance(&TaskScheduler, None, CLSCTX_INPROC_SERVER)
+                .map_err(|e| e.to_string())?;
+            s.Connect(
+                &VARIANT::default(),
+                &VARIANT::default(),
+                &VARIANT::default(),
+                &VARIANT::default(),
+            )
+            .map_err(|e| e.to_string())?;
+            let def = s.NewTask(0).map_err(|e| e.to_string())?;
+            let triggers = def.Triggers().map_err(|e| e.to_string())?;
+            let trigger: ILogonTrigger = triggers
+                .Create(TASK_TRIGGER_LOGON)
+                .map_err(|e| e.to_string())?
+                .cast()
+                .map_err(|e| e.to_string())?;
+            trigger
+                .SetDelay(&BSTR::from("PT15S"))
+                .map_err(|e| e.to_string())?;
+            let actions = def.Actions().map_err(|e| e.to_string())?;
+            let exec: IExecAction = actions
+                .Create(TASK_ACTION_EXEC)
+                .map_err(|e| e.to_string())?
+                .cast()
+                .map_err(|e| e.to_string())?;
+            exec.SetPath(&BSTR::from(exe_path.to_string_lossy().as_ref()))
+                .map_err(|e| e.to_string())?;
+            exec.SetArguments(&BSTR::from("--startup"))
+                .map_err(|e| e.to_string())?;
+            let set = def.Settings().map_err(|e| e.to_string())?;
+            let _ = set.SetDisallowStartIfOnBatteries(win::Win32::Foundation::VARIANT_FALSE);
+            let _ = set.SetStopIfGoingOnBatteries(win::Win32::Foundation::VARIANT_FALSE);
+            let _ = set.SetExecutionTimeLimit(&BSTR::from("PT0S"));
+            folder
+                .RegisterTaskDefinition(
+                    &BSTR::from(TASK),
+                    &def,
+                    TASK_CREATE_OR_UPDATE.0,
+                    &VARIANT::default(),
+                    &VARIANT::default(),
+                    TASK_LOGON_INTERACTIVE_TOKEN,
+                    &VARIANT::default(),
+                )
+                .map_err(|e| e.to_string())?;
+            Ok(())
+        })();
+        if res.is_ok() {
+            reg_del_value(RUN_KEY, RUN_VALUE);
+            return Ok(());
+        }
+    }
+    if on {
+        reg_set(
+            RUN_KEY,
+            RUN_VALUE,
+            &format!("\"{}\" --startup", exe_path.display()),
+        )
+    } else {
+        reg_del_value(RUN_KEY, RUN_VALUE);
+        Ok(())
+    }
+}
+
+struct WinInstallBackend;
+
+impl InstallBackend for WinInstallBackend {
+    fn existing_signin_preference(&self) -> Option<bool> {
+        if installed() {
+            Some(enabled())
         } else {
             None
         }
-        .as_deref(),
-    )
-}
-fn shortcut(target: &Path, dst: &Path) -> win::core::Result<()> {
-    use win::{
-        core::{Interface, PCWSTR},
-        Win32::{System::Com::*, UI::Shell::*},
-    };
-    unsafe {
-        CoInitializeEx(None, COINIT_APARTMENTTHREADED).ok()?;
-        let res = (|| {
-            let shell: IShellLinkW = CoCreateInstance(&ShellLink, None, CLSCTX_INPROC_SERVER)?;
-            shell.SetPath(PCWSTR(wide(target.as_os_str()).as_ptr()))?;
-            let file: IPersistFile = shell.cast()?;
-            file.Save(PCWSTR(wide(dst.as_os_str()).as_ptr()), true)
-        })();
-        CoUninitialize();
-        res
     }
-}
-pub fn setup(on: bool) -> io::Result<()> {
-    let p = app();
-    let parent = p.parent().unwrap();
-    fs::create_dir_all(parent)?;
-    if !normal(&fs::symlink_metadata(parent)?) {
-        return Err(io::Error::other("Install folder is a link"));
+
+    fn stop_running_instances(&mut self) -> io::Result<()> {
+        let _ = monitor(false);
+        let _ = RustyScan::monitor_core::stop_monitor_worker(&data());
+        std::thread::sleep(std::time::Duration::from_millis(600));
+        Ok(())
     }
-    if installed() {
-        return Err(io::Error::other("Already installed"));
-    }
-    if live() || lock("Local\\RustyScanWindowV1").is_none() {
-        return Err(io::Error::other(
-            "Close the dashboard and stop its monitor before updating.",
-        ));
-    }
-    let tmp = parent.join(format!("install-{}.tmp", std::process::id()));
-    let mut dest = fs::File::create_new(&tmp)?;
-    let mut src = fs::File::open(exe())?;
-    io::copy(&mut src, &mut dest)?;
-    dest.sync_all()?;
-    drop(dest);
-    fs::rename(tmp, &p)?;
-    let cmd = format!("\"{}\" --uninstall", p.display());
-    for (k, v) in [
-        ("DisplayName", "RustyScan"),
-        ("DisplayVersion", "2.0.0"),
-        ("UninstallString", &cmd),
-        ("DisplayIcon", p.to_str().unwrap_or("")),
-    ] {
-        reg(UNINSTALL, k, Some(v))?
-    }
-    let t = p.clone();
-    fs::create_dir_all(link().parent().unwrap())?;
-    std::thread::spawn(move || shortcut(&t, &link()).map_err(|e| io::Error::other(e.to_string())))
-        .join()
-        .map_err(|_| io::Error::other("Shortcut failed"))??;
-    startup(on)?;
-    if on {
-        put("monitor.json", &json!(true))?;
-        Command::new(&p).arg("--watch").spawn()?;
-    }
-    Command::new(p).spawn()?;
-    Ok(())
-}
-pub fn uninstall() -> io::Result<()> {
-    if !installed()||!note("Remove RustyScan?","Stop monitoring and remove the app and shortcut? Local scan reports and preferences will be kept."){return Ok(())}
-    let Some(_l) = lock("Local\\RustyScanWindowV1") else {
-        return Err(io::Error::other("Close RustyScan first."));
-    };
-    monitor(false)?;
-    for _ in 0..40 {
-        if lock("Local\\RustyScanWatchV1").is_some() {
-            break;
+
+    fn register_uninstall(&mut self, reg: &UninstallRegistration) -> io::Result<()> {
+        let bins = reg.installed_binaries.join(",");
+        for (k, v) in [
+            ("DisplayName", reg.display_name.as_str()),
+            ("DisplayVersion", reg.display_version.as_str()),
+            ("Publisher", reg.publisher.as_str()),
+            ("InstallLocation", reg.install_location.as_str()),
+            ("DisplayIcon", reg.display_icon.as_str()),
+            ("UninstallString", reg.uninstall_string.as_str()),
+            ("InstalledBinaries", bins.as_str()),
+        ] {
+            reg_set(UNINSTALL_KEY, k, v)?;
         }
-        std::thread::sleep(std::time::Duration::from_millis(250));
+        Ok(())
     }
-    startup(false)?;
-    if link().exists() {
-        fs::remove_file(link())?
+
+    fn create_shortcuts(&mut self, exe_path: &Path) -> io::Result<()> {
+        let start = home("APPDATA").join("Microsoft/Windows/Start Menu/Programs/RustyScan");
+        shortcut(&start.join("RustyScan.lnk"), exe_path, "")?;
+        shortcut(
+            &start.join("Uninstall RustyScan.lnk"),
+            exe_path,
+            "--uninstall",
+        )?;
+        let desktop_lnk = home("USERPROFILE").join("Desktop/RustyScan.lnk");
+        let _ = shortcut(&desktop_lnk, exe_path, "");
+        Ok(())
     }
-    let old = home("LOCALAPPDATA").join("Temp").join(format!(
-        "RustyScan-removed-{}-{}.tmp",
-        stamp(),
-        std::process::id()
-    ));
-    if old.exists() {
-        return Err(io::Error::other("Please retry"));
+
+    fn remove_shortcuts(&mut self) -> io::Result<()> {
+        let _ = fs::remove_dir_all(
+            home("APPDATA").join("Microsoft/Windows/Start Menu/Programs/RustyScan"),
+        );
+        let _ = fs::remove_file(home("USERPROFILE").join("Desktop/RustyScan.lnk"));
+        Ok(())
     }
-    fs::rename(app(), &old)?;
-    let _ = fs::remove_file(old);
-    let code = unsafe { RegDeleteKeyW(HKEY_CURRENT_USER, wide(UNINSTALL.as_ref()).as_ptr()) };
-    if code != 0 {
-        return Err(io::Error::from_raw_os_error(code as i32));
+
+    fn set_signin_preference(&mut self, exe_path: &Path, on: bool) -> io::Result<()> {
+        set_startup_for_exe(exe_path, on)
     }
-    Ok(())
+
+    fn start_monitor(&mut self, exe_path: &Path) -> io::Result<()> {
+        put("monitor.json", &json!(true))?;
+        let cli_path = exe_path
+            .parent()
+            .map(|p| p.join(COMPANION_CLI_BINARY))
+            .filter(|p| p.is_file());
+        if let Some(cli) = cli_path {
+            let _ = RustyScan::monitor_core::start_monitor_worker(&data(), &cli);
+            return Ok(());
+        }
+        let mut c = std::process::Command::new(exe_path);
+        use std::os::windows::process::CommandExt;
+        c.creation_flags(0x08000000).arg("--watch").spawn()?;
+        Ok(())
+    }
+
+    fn restore_uninstall_if_backup(
+        &mut self,
+        prev: Option<&UninstallRegistration>,
+    ) -> io::Result<()> {
+        if let Some(reg) = prev {
+            self.register_uninstall(reg)
+        } else {
+            reg_del_tree(UNINSTALL_KEY);
+            Ok(())
+        }
+    }
+
+    fn current_uninstall_registration(&self) -> Option<UninstallRegistration> {
+        let ver = reg_get(UNINSTALL_KEY, "DisplayVersion")?;
+        let bins = reg_get(UNINSTALL_KEY, "InstalledBinaries")
+            .map(|s| {
+                s.split(',')
+                    .filter(|x| !x.is_empty())
+                    .map(String::from)
+                    .collect()
+            })
+            .unwrap_or_else(|| vec![PRIMARY_GUI_BINARY.to_string()]);
+        Some(UninstallRegistration {
+            display_name: reg_get(UNINSTALL_KEY, "DisplayName")
+                .unwrap_or_else(|| "RustyScan".into()),
+            display_version: ver,
+            publisher: reg_get(UNINSTALL_KEY, "Publisher").unwrap_or_else(|| "RustyScan".into()),
+            install_location: reg_get(UNINSTALL_KEY, "InstallLocation").unwrap_or_default(),
+            display_icon: reg_get(UNINSTALL_KEY, "DisplayIcon").unwrap_or_default(),
+            uninstall_string: reg_get(UNINSTALL_KEY, "UninstallString").unwrap_or_default(),
+            installed_binaries: bins,
+        })
+    }
+
+    fn verify_staged_binary(
+        &self,
+        filename: &str,
+        staged_path: &Path,
+        expected_version: &str,
+    ) -> io::Result<()> {
+        let meta = fs::metadata(staged_path)?;
+        if meta.len() < 1024 {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidData,
+                format!(
+                    "Staged {filename} is unexpectedly small ({} bytes)",
+                    meta.len()
+                ),
+            ));
+        }
+        if filename.eq_ignore_ascii_case(COMPANION_CLI_BINARY) {
+            use std::os::windows::process::CommandExt;
+            let out = std::process::Command::new(staged_path)
+                .creation_flags(0x08000000)
+                .arg("version")
+                .arg("--json")
+                .output()?;
+            if !out.status.success() {
+                return Err(io::Error::other(format!(
+                    "Staged {filename} failed version self-check"
+                )));
+            }
+            let txt = String::from_utf8_lossy(&out.stdout);
+            if !txt.contains(expected_version) {
+                return Err(io::Error::new(
+                    io::ErrorKind::InvalidData,
+                    format!("Staged {filename} version mismatch (expected {expected_version})"),
+                ));
+            }
+        }
+        Ok(())
+    }
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-    #[test]
-    fn create_and_read_shortcut() {
-        let tmp = env::temp_dir().join(format!("RustyScanTest-{}.lnk", std::process::id()));
-        assert!(!tmp.exists());
-        shortcut(&exe(), &tmp).unwrap();
-        assert!(fs::metadata(&tmp).unwrap().len() > 32);
-        fs::remove_file(tmp).unwrap();
+pub fn setup(autostart: Option<bool>) -> io::Result<InstallOutcome> {
+    let mut backend = WinInstallBackend;
+    let source_gui = exe();
+    let sibling_cli = source_gui
+        .parent()
+        .map(|p| p.join(COMPANION_CLI_BINARY))
+        .filter(|p| p.is_file());
+    execute_bundle_install_transaction(
+        &source_gui,
+        sibling_cli.as_deref(),
+        false,
+        &dir(),
+        autostart,
+        &mut backend,
+    )
+    .map_err(io::Error::other)
+}
+
+pub fn uninstall() -> io::Result<()> {
+    if !note(
+        "Uninstall RustyScan",
+        "Remove RustyScan, rustyscanctl, shortcuts, and sign-in monitor? Reports, settings, and Quarantine Vault items in LocalAppData are kept unless you delete them.",
+    ) {
+        return Ok(());
     }
-    #[test]
-    fn registration_roundtrip() {
-        let path = format!("Software\\RustyScanTest-{}", std::process::id());
-        reg(&path, "Example", Some("sample")).unwrap();
-        let mut s = [0u16; 100];
-        let mut bytes = 200;
-        let result = unsafe {
-            RegGetValueW(
-                HKEY_CURRENT_USER,
-                wide(path.as_ref()).as_ptr(),
-                wide("Example".as_ref()).as_ptr(),
-                RRF_RT_REG_SZ,
-                null_mut(),
-                s.as_mut_ptr().cast(),
-                &mut bytes,
-            )
-        };
-        assert_eq!(result, 0);
-        assert_eq!(String::from_utf16_lossy(&s[..6]), "sample");
-        reg(&path, "Example", None).unwrap();
-        assert_eq!(
-            unsafe { RegDeleteKeyW(HKEY_CURRENT_USER, wide(path.as_ref()).as_ptr()) },
-            0
-        );
-    }
+    let mut backend = WinInstallBackend;
+    execute_bundle_uninstall_transaction(&dir(), &mut backend)
+        .map(|_| ())
+        .map_err(io::Error::other)
 }

@@ -1,0 +1,183 @@
+{
+  "arch": "x86_64",
+  "benchmarks": {
+    "cold_latency_p50_ms": 63.4,
+    "cold_latency_p95_ms": 1252.36,
+    "idle_rss_bytes": 1204224,
+    "peak_rss_bytes": 11370496,
+    "warm_latency_p50_ms": 1.61,
+    "warm_latency_p95_ms": 12.71
+  },
+  "checks": [
+    {
+      "detail": {
+        "capabilities_count": 72
+      },
+      "latency_ms": 0.79,
+      "name": "discovery_and_default_disabled_boundary",
+      "passed": true
+    },
+    {
+      "detail": {
+        "collector_state": "fresh",
+        "groups_count": 12,
+        "reason": "Fresh live memory coverage (12 groups, 16 accessible processes)",
+        "warning": null
+      },
+      "latency_ms": 55.26,
+      "name": "headless_memory_live_collection_cold",
+      "passed": true
+    },
+    {
+      "detail": {
+        "history_len": 2
+      },
+      "latency_ms": 0.56,
+      "name": "headless_memory_cached_read_warm",
+      "passed": true
+    },
+    {
+      "detail": {
+        "schema_keys": 52
+      },
+      "latency_ms": 1.61,
+      "name": "typed_settings_validation_apply_rev_rollback",
+      "passed": true
+    },
+    {
+      "detail": {
+        "matches_sequence": [
+          1,
+          0,
+          1
+        ]
+      },
+      "latency_ms": 20.43,
+      "name": "signature_swap_and_unicode_spaces_scan",
+      "passed": true
+    },
+    {
+      "detail": {
+        "cache_entries_after_cancel": 0,
+        "final_status": "cancelled",
+        "job_id": "job-1797454788677-de9bc47d"
+      },
+      "latency_ms": 63.4,
+      "name": "cooperative_async_scan_cancellation",
+      "passed": true
+    },
+    {
+      "detail": {
+        "user_file_preserved": true
+      },
+      "latency_ms": 0.63,
+      "name": "safe_canary_arm_and_disarm_preserves_user_files",
+      "passed": true
+    },
+    {
+      "detail": {
+        "desktop_running": false,
+        "honeypot_alias_resolved": "canaries"
+      },
+      "latency_ms": 0.72,
+      "name": "canonical_routes_and_truthful_desktop_closed_state",
+      "passed": true
+    },
+    {
+      "detail": {
+        "worker_binary_available": true
+      },
+      "latency_ms": 162.63,
+      "name": "native_monitor_worker_lifecycle",
+      "passed": true
+    },
+    {
+      "detail": {
+        "cases_run": 816,
+        "violations": 0
+      },
+      "latency_ms": 1252.36,
+      "name": "offscreen_egui_layout_geometry_qa",
+      "passed": true
+    },
+    {
+      "detail": {
+        "browser_collector_source": "isolated_test_mode",
+        "default_cleanup_scope": "isolated_test_mode",
+        "host_cleanup_catalog_probes": 0,
+        "personal_browser_root_probes": 0,
+        "personal_browsers_read": 0,
+        "vault_items": 1
+      },
+      "latency_ms": 1.51,
+      "name": "vault_plan_execution_and_browser_isolation",
+      "passed": true
+    },
+    {
+      "detail": {
+        "catalog_entries": 289,
+        "historical_alerts_retained_after_clean_scan": 2,
+        "leveldb_wal_protected": true,
+        "user_fixture_preselected": 0
+      },
+      "latency_ms": 6.46,
+      "name": "cleanup_safety_policy_and_alert_history_persistence",
+      "passed": true
+    },
+    {
+      "detail": {
+        "canonical_id": "alrt-abb73f20ebc1",
+        "dismiss_restore_counts": [
+          1,
+          0,
+          1
+        ],
+        "filename_fp_reviews_after_mark": 0,
+        "filename_fp_reviews_after_undo": 1,
+        "include_dismissed_count": 1,
+        "missing_digest_reported_unsupported": true
+      },
+      "latency_ms": 12.71,
+      "name": "canonical_alert_identity_and_filename_scoped_fp",
+      "passed": true
+    },
+    {
+      "detail": {
+        "advertised_capabilities": 72,
+        "missing_scopes": []
+      },
+      "latency_ms": 3.24,
+      "name": "doctor_and_capability_registry_integrity",
+      "passed": true
+    }
+  ],
+  "headless": true,
+  "isolated": true,
+  "isolation_evidence": {
+    "child_workers_isolated": true,
+    "default_cleanup_scope": "isolated_test_mode",
+    "disjoint_from_live_data_dir": true,
+    "host_cleanup_catalog_probes": 0,
+    "isolated_guards_triggered": 4,
+    "live_state_writes": 0,
+    "personal_browser_profiles_read": 0,
+    "personal_browser_root_probes": 0
+  },
+  "live_state_modified": false,
+  "passed": true,
+  "personal_browsers_read": false,
+  "platform": "linux",
+  "product": "RustyScan",
+  "ran_at": "2026-12-16T20:59:50Z",
+  "schema_version": "1.1",
+  "screenshots_taken": 0,
+  "summary": {
+    "advertised_capabilities": 72,
+    "checks_failed": 0,
+    "checks_passed": 14,
+    "checks_total": 14
+  },
+  "total_elapsed_ms": 1592.25,
+  "version": "3.3.5",
+  "windows_created": 0
+}

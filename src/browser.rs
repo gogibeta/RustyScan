@@ -29,31 +29,7 @@ pub(crate) fn categories(name: &str, permissions: &[String]) -> Option<&'static 
     }
 }
 pub(crate) fn manifest_name(dir: &Path, m: &Value) -> String {
-    let name = json_string(m, "name");
-    if let Some(msg) = name
-        .strip_prefix("__MSG_")
-        .and_then(|v| v.strip_suffix("__"))
-    {
-        for lang in ["en", "en_US", &json_string(m, "default_locale")] {
-            if lang.is_empty()
-                || !lang
-                    .chars()
-                    .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-')
-            {
-                continue;
-            }
-            if let Some(Value::Object(o)) =
-                readjson(&dir.join("_locales").join(lang).join("messages.json"), MB)
-            {
-                for (k, v) in o {
-                    if k.eq_ignore_ascii_case(msg) {
-                        return json_string(&v, "message");
-                    }
-                }
-            }
-        }
-    }
-    name
+    RustyScan::browser_core::resolve_manifest_name(dir, m, "").0
 }
 #[derive(Default)]
 struct Store {
@@ -219,40 +195,43 @@ impl Audit {
                 }
             }
         } else {
-            for parent in names(&dir.join("Extensions")) {
-                if !parent.is_dir() {
-                    continue;
-                }
-                let mut versions = names(&parent);
-                versions.sort();
-                for app in versions.into_iter().rev() {
-                    let path = app.join("manifest.json");
-                    if !path.exists() {
-                        continue;
+            // Delegate Chromium extension parsing to the shared browser_core engine so desktop
+            // and headless CLI/MCP report identical display names, localized names, active
+            // versions, enabled/disabled/unknown states, and separated permission classes.
+            if let Some(user_data_root) = dir.parent() {
+                if let Some((_summary, _profs, exts)) =
+                    RustyScan::browser_core::inspect_chromium_user_data_root(
+                        browser,
+                        user_data_root,
+                    )
+                {
+                    let this_id = file(dir);
+                    for ext in exts.into_iter().filter(|e| e.profile_id == this_id) {
+                        let mut combined_perms = ext.required_permissions.clone();
+                        combined_perms.extend(ext.host_permissions.clone());
+                        let state_label = match ext.enabled_state.as_str() {
+                            "enabled" => "Enabled",
+                            "disabled" => "Disabled",
+                            _ => "Unknown state",
+                        };
+                        let stamp_src = format!(
+                            "{}|{}|{}|{:?}|{:?}",
+                            ext.version,
+                            ext.enabled_state,
+                            ext.name,
+                            ext.required_permissions,
+                            ext.host_permissions
+                        );
+                        self.addext(
+                            &id,
+                            &ext.name,
+                            &ext.version,
+                            &ext.extension_id,
+                            combined_perms,
+                            stamp_src.as_bytes(),
+                            state_label,
+                        );
                     }
-                    let Some(raw) = bounded(&path, MB) else {
-                        self.partial += 1;
-                        continue;
-                    };
-                    let Ok(m) = serde_json::from_slice::<Value>(&raw) else {
-                        self.partial += 1;
-                        continue;
-                    };
-                    let perms = ["permissions", "optional_permissions", "host_permissions"]
-                        .iter()
-                        .flat_map(|k| m[*k].as_array().into_iter().flatten())
-                        .filter_map(|x| x.as_str().map(String::from))
-                        .collect();
-                    self.addext(
-                        &id,
-                        &manifest_name(&app, &m),
-                        &json_string(&m, "version"),
-                        &file(&parent),
-                        perms,
-                        &raw,
-                        "On disk",
-                    );
-                    break;
                 }
             }
             let pref = dir.join("Preferences");

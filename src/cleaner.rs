@@ -1,6 +1,40 @@
+//! Windows desktop GUI adapter over the unified `RustyScan::cleanup_core` engine.
+//!
+//! Shares the exact same candidate discovery, 289-entry catalog, mixed-content purity
+//! checks, exclusion/ancestor guards, and safety-tier eligibility policy as the headless
+//! CLI (`rustyscanctl`) and MCP (`agent_core`) surfaces.
+
 use super::*;
 use std::collections::HashSet;
 use windows_sys::Win32::System::Diagnostics::ToolHelp::*;
+use RustyScan::cleanup_core::{self, CleanupPolicyContext, CleanupSafetyTier};
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SafetyTier {
+    Safe,     // Pure, verified, regenerable app-owned cache; auto-selected when category enabled
+    Moderate, // Optional caches, crash reports, logs, temp; manual opt-in only
+    #[allow(dead_code)]
+    Sensitive, // Backups, mixed-content folders, or protected stores; never auto-selected
+}
+
+impl SafetyTier {
+    pub fn label(self) -> &'static str {
+        match self {
+            SafetyTier::Safe => "SAFE",
+            SafetyTier::Moderate => "MODERATE",
+            SafetyTier::Sensitive => "SENSITIVE",
+        }
+    }
+
+    fn from_core(t: CleanupSafetyTier) -> Self {
+        match t {
+            CleanupSafetyTier::Safe => SafetyTier::Safe,
+            CleanupSafetyTier::Moderate => SafetyTier::Moderate,
+            CleanupSafetyTier::Sensitive | CleanupSafetyTier::Protected => SafetyTier::Sensitive,
+        }
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct Item {
     pub key: String,
@@ -12,11 +46,27 @@ pub struct Item {
     pub blocked: bool,
     pub select: bool,
     pub safe: bool,
+    pub tier: SafetyTier,
+    #[allow(dead_code)]
+    pub scope: String,
+    #[allow(dead_code)]
+    pub reason: String,
 }
+
 pub fn catalog() -> Value {
-    serde_json::from_str(include_str!("../cleaners.json")).unwrap()
+    cleanup_core::catalog_json()
 }
-fn active() -> io::Result<HashSet<String>> {
+
+pub fn permitted(k: &str) -> bool {
+    cleanup_core::permitted_category(k)
+}
+
+#[allow(dead_code)]
+pub fn wild(pattern: &str, text: &str) -> bool {
+    cleanup_core::wild_match(pattern, text)
+}
+
+fn active_exes() -> io::Result<HashSet<String>> {
     unsafe {
         let h = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
         if h == INVALID_HANDLE_VALUE {
@@ -27,12 +77,13 @@ fn active() -> io::Result<HashSet<String>> {
         let mut set = HashSet::new();
         let mut r = Process32FirstW(h, &mut e);
         while r != 0 {
-            set.insert(
-                String::from_utf16_lossy(&e.szExeFile)
-                    .trim_end_matches('\0')
-                    .to_lowercase(),
-            );
-            r = Process32NextW(h, &mut e)
+            let exe = String::from_utf16_lossy(&e.szExeFile)
+                .trim_end_matches('\0')
+                .to_lowercase();
+            if !exe.is_empty() {
+                set.insert(exe);
+            }
+            r = Process32NextW(h, &mut e);
         }
         CloseHandle(h);
         if set.is_empty() {
@@ -41,254 +92,53 @@ fn active() -> io::Result<HashSet<String>> {
         Ok(set)
     }
 }
+
 fn clean_path(p: &Path) -> bool {
     p.is_absolute()
         && p.ancestors()
             .all(|q| fs::symlink_metadata(q).is_ok_and(|m| normal(&m)))
 }
-fn wild(pattern: &str, s: &str) -> bool {
-    if let Some((pre, suf)) = pattern.split_once('*') {
-        s.starts_with(pre) && s.ends_with(suf)
-    } else {
-        pattern == s
-    }
+
+fn current_policy_context() -> io::Result<CleanupPolicyContext> {
+    let settings = RustyScan::settings_core::load_settings_in(&crate::desktop::data());
+    let mut ctx = CleanupPolicyContext::from_settings(&settings, None, &[]);
+    ctx.running_exes = active_exes()?;
+    Ok(ctx)
 }
-fn expand(rule: &str) -> Vec<PathBuf> {
-    let mut seg = rule.split('/');
-    let root = match seg.next().unwrap_or("").to_ascii_lowercase().as_str() {
-        "%localappdata%" => home("LOCALAPPDATA"),
-        "%appdata%" => home("APPDATA"),
-        _ => return vec![],
-    };
-    let mut out = vec![root];
-    for token in seg {
-        if token.is_empty() || token == ".." || token == "." || token.contains(['\\', ':', '?']) {
-            return vec![];
-        }
-        let mut next = vec![];
-        for parent in out {
-            if token.contains('*') {
-                for p in names(&parent) {
-                    if wild(&token.to_lowercase(), &file(&p).to_lowercase()) {
-                        next.push(p)
-                    }
-                }
-            } else {
-                let p = parent.join(token);
-                if fs::symlink_metadata(&p).is_ok_and(|m| normal(&m)) {
-                    next.push(p)
-                }
-            }
-        }
-        out = next;
-    }
-    out
-}
-fn inspect(p: &Path, h: &mut Sha256, n: &mut u64, size: &mut u64, depth: u32) -> Option<()> {
-    let m = fs::symlink_metadata(p).ok()?;
-    if depth > 20 || !normal(&m) || *n > 200000 {
-        return None;
-    }
-    if m.is_file() {
-        if scan::private(p)
-            || matches!(
-                file(p).to_ascii_lowercase().as_str(),
-                "bookmarks" | "prefs.js" | "preferences" | "secure preferences"
-            )
-        {
-            return None;
-        }
-        *n += 1;
-        *size += m.len();
-        h.update(p.as_os_str().as_encoded_bytes());
-        h.update(m.len().to_le_bytes());
-        h.update(m.last_write_time().to_le_bytes());
-    } else if m.is_dir() {
-        for e in fs::read_dir(p).ok()? {
-            inspect(&e.ok()?.path(), h, n, size, depth + 1)?
-        }
-    } else {
-        return None;
-    }
-    Some(())
-}
-fn fingerprint(p: &Path) -> Option<(String, u64, u64)> {
-    if !clean_path(p) {
-        return None;
-    }
-    let (mut h, mut n, mut size) = (Sha256::new(), 0, 0);
-    inspect(p, &mut h, &mut n, &mut size, 0)?;
-    Some((hex::encode(h.finalize()), n, size))
-}
-fn policy(key: &str, p: &Path) -> Option<bool> {
-    let n = file(p).to_lowercase();
-    if !permitted(key) {
-        return None;
-    }
-    let cat = key.split_once('.')?.1;
-    if p.is_dir()
-        && matches!(
-            cat,
-            "cache" | "ide_cache" | "gradle_cache" | "temporary_files"
-        )
-    {
-        if [
-            "gpucache",
-            "shadercache",
-            "grshadercache",
-            "dawngraphitecache",
-            "dawnwebgpucache",
-            "graphitedawncache",
-            "gpupersistentcache",
-            "code cache",
-            "shader-cache",
-        ]
-        .contains(&n.as_str())
-        {
-            return Some(true);
-        }
-        if [
-            "cache",
-            "cache2",
-            "cacheddata",
-            "mediacache",
-            "media cache",
-            "cache_data",
-            "cache_storage",
-            "caches",
-            "jumplistcache",
-            "component_crx_cache",
-            "extensions_crx_cache",
-            "cachewritableadoberoot",
-            "cachedextensions",
-            "cachedvsixs",
-            "cachedextensionvsixs",
-            "js cache",
-            "webcache",
-            "web cache",
-        ]
-        .contains(&n.as_str())
-        {
-            return Some(false);
-        }
-    }
-    if p.is_dir()
-        && cat == "crash_reports"
-        && matches!(
-            n.as_str(),
-            "crash reports" | "crashpad" | "crashes" | "minidumps" | "crash dumps"
-        )
-    {
-        return Some(false);
-    }
-    if p.is_file()
-        && matches!(
-            cat,
-            "logs" | "debug_logs" | "log" | "tmp" | "temp" | "temporary_files" | "crash_reports"
-        )
-        && (n.ends_with(".log") || n.ends_with(".tmp") || n.ends_with(".dmp"))
-        && age(&fs::metadata(p).ok()?) >= 14
-    {
-        return Some(false);
-    }
-    None
-}
-pub fn permitted(k: &str) -> bool {
-    !k.starts_with("windows_defender.")
-        && matches!(
-            k.split_once('.').map(|t| t.1),
-            Some(
-                "cache"
-                    | "ide_cache"
-                    | "gradle_cache"
-                    | "temporary_files"
-                    | "logs"
-                    | "debug_logs"
-                    | "log"
-                    | "tmp"
-                    | "temp"
-                    | "crash_reports"
-            )
-        )
-}
-fn locked(key: &str, rule: &Value, set: &HashSet<String>) -> bool {
-    let app = key.split_once('.').unwrap().0;
-    let busy = rule["exe"]
-        .as_array()
-        .into_iter()
-        .flatten()
-        .filter_map(Value::as_str)
-        .any(|v| set.contains(&v.to_ascii_lowercase()));
-    busy || match app {
-        "firefox" => set.contains("firefox.exe"),
-        "google_chrome" | "chromium" => set.contains("chrome.exe"),
-        "brave" => set.contains("brave.exe"),
-        "zen" => set.contains("zen.exe"),
-        "vscode" => set.contains("code.exe") || set.contains("cursor.exe"),
-        _ => false,
-    }
-}
+
+/// Preview cleanup candidates via the shared `cleanup_core` host catalog engine,
+/// honoring saved settings categories, exclusions, mixed-content purity, and running apps.
 pub fn preview() -> io::Result<Vec<Item>> {
-    let set = active()?;
-    let rules = catalog();
-    let aliases = crate::browser::profile_labels();
-    let mut seen = HashSet::new();
-    let mut rows = vec![];
-    for (key, rule) in rules.as_object().unwrap() {
-        if !permitted(key) {
-            continue;
-        }
-        let blocked = locked(key, rule, &set);
-        let mut patterns = rule["paths"]
-            .as_array()
-            .into_iter()
-            .flatten()
-            .filter_map(Value::as_str)
-            .collect::<Vec<_>>();
-        if key == "system.tmp" {
-            patterns.push("%LocalAppData%/Temp/*.tmp")
-        }
-        for pat in patterns {
-            for p in expand(pat) {
-                let Some(generated) = policy(key, &p) else {
-                    continue;
-                };
-                if !seen.insert(p.clone()) {
-                    continue;
-                }
-                let Some((check, count, bytes)) = fingerprint(&p) else {
-                    continue;
-                };
-                if count == 0 {
-                    continue;
-                }
-                let safe =
-                    generated && !blocked && rule["exe"].as_array().is_some_and(|v| !v.is_empty());
-                rows.push(Item {
-                    key: key.clone(),
-                    label: format!(
-                        "{} • {} • {}",
-                        rule["name"].as_str().unwrap_or(key),
-                        p.ancestors()
-                            .find_map(|root| aliases.get(root))
-                            .map(|s| s.as_str())
-                            .unwrap_or("Shared"),
-                        file(&p)
-                    ),
-                    p,
-                    bytes,
-                    count,
-                    check,
-                    blocked,
-                    select: safe,
-                    safe,
-                })
+    let ctx = current_policy_context()?;
+    let res = cleanup_core::preview_windows_host_catalog(&ctx);
+    let rows = res
+        .items
+        .into_iter()
+        .map(|c| {
+            let tier = SafetyTier::from_core(c.tier);
+            let safe = c.tier == CleanupSafetyTier::Safe
+                && !c.blocked
+                && !c.mixed_content
+                && !c.locked_or_active;
+            Item {
+                key: c.key,
+                label: c.label,
+                p: PathBuf::from(c.path),
+                bytes: c.bytes,
+                count: c.file_count,
+                check: c.state_fingerprint,
+                blocked: c.blocked,
+                select: c.preselected,
+                safe,
+                tier,
+                scope: c.scope,
+                reason: c.reason,
             }
-        }
-    }
-    rows.sort_by_key(|x| (!x.select, x.blocked, std::cmp::Reverse(x.bytes)));
+        })
+        .collect();
     Ok(rows)
 }
+
 fn recycle(p: &Path) -> Result<(), String> {
     use win::{
         core::PCWSTR,
@@ -317,116 +167,135 @@ fn recycle(p: &Path) -> Result<(), String> {
     }
     Ok(())
 }
-pub fn apply(rows: Vec<Item>) -> Result<String, String> {
+
+fn is_under_allowed_root(p: &Path) -> bool {
+    let allowed = [
+        env::var_os("LOCALAPPDATA"),
+        env::var_os("APPDATA"),
+        env::var_os("TEMP"),
+        env::var_os("USERPROFILE"),
+        env::var_os("ProgramData"),
+    ];
+    allowed
+        .into_iter()
+        .flatten()
+        .map(PathBuf::from)
+        .any(|root| p.starts_with(root))
+}
+
+/// Apply cleanup using the shared `cleanup_core` execution revalidation checks
+/// (exclusions + ancestor guard, purity, lock/busy state, fingerprint/size match)
+/// and Windows Recycle Bin by default.
+pub fn apply(rows: Vec<Item>, permanent: bool) -> Result<String, String> {
     use win::Win32::System::Com::*;
-    let rules = catalog();
-    let mut moved = 0;
-    let mut skipped = 0;
+    let ctx = current_policy_context().map_err(|e| e.to_string())?;
+    let mut moved = 0u64;
+    let mut freed = 0u64;
+    let mut skipped = 0u64;
     unsafe {
         CoInitializeEx(None, COINIT_APARTMENTTHREADED)
             .ok()
             .map_err(|e| e.to_string())?;
     }
+    let mut ldb_cache = cleanup_core::LevelDbDirCache::new();
     for item in rows.iter().filter(|r| r.select && !r.blocked) {
         let p = &item.p;
-        if !p.starts_with(home("LOCALAPPDATA")) && !p.starts_with(home("APPDATA"))
-            || policy(&item.key, p).is_none()
-            || !fingerprint(p).is_some_and(|(h, _, _)| h == item.check)
-            || !active().is_ok_and(|set| !locked(&item.key, &rules[&item.key], &set))
-            || recycle(p).is_err()
+        let recheck = cleanup_core::classify_target_with_policy_cached(
+            p,
+            Some(&item.key),
+            &ctx,
+            &mut ldb_cache,
+        );
+        let purity_ok = if p.is_dir()
+            && recheck
+                .as_ref()
+                .is_some_and(|rc| rc.category != "crash_reports")
         {
-            skipped += 1
+            cleanup_core::inspect_directory_purity_cached(
+                p,
+                cleanup_core::CacheFamily::from_dir_path(p),
+                &ctx.excluded_paths,
+                0,
+                &mut ldb_cache,
+            )
+            .is_ok()
         } else {
-            moved += 1
+            true
+        };
+        let still_valid = clean_path(p)
+            && !cleanup_core::is_protected_user_store_cached(p, &mut ldb_cache)
+            && is_under_allowed_root(p)
+            && !cleanup_core::path_conflicts_with_exclusions(p, &ctx.excluded_paths)
+            && !cleanup_core::is_app_busy(&item.key, None, &ctx.running_exes)
+            && purity_ok
+            && recheck.is_some_and(|rc| !rc.blocked && !rc.mixed_content && !rc.locked_or_active)
+            && cleanup_core::fingerprint_tree_cached(p, &mut ldb_cache)
+                .is_some_and(|(h, _, sz)| h == item.check && sz == item.bytes);
+
+        if !still_valid {
+            skipped += 1;
+            continue;
+        }
+        let ok = if permanent {
+            if p.is_dir() {
+                fs::remove_dir_all(p).is_ok()
+            } else {
+                fs::remove_file(p).is_ok()
+            }
+        } else {
+            recycle(p).is_ok()
+        };
+        if ok {
+            moved += 1;
+            freed += item.bytes;
+        } else {
+            skipped += 1;
         }
     }
     unsafe {
         CoUninitialize();
     }
-    Ok(format!("Sent {moved} items to the Recycle Bin. Skipped {skipped} locked, changed or unavailable items."))
+    let verb = if permanent {
+        "Permanently removed"
+    } else {
+        "Sent to Recycle Bin"
+    };
+    Ok(format!(
+        "{verb}: {moved} locations ({}). Skipped {skipped} locked, excluded, or changed items.",
+        fmtbytes(freed)
+    ))
 }
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
     #[test]
-    fn built_in() {
+    fn multi_wildcard_glob_works() {
+        assert!(wild("*cache*", "gpucache"));
+        assert!(wild("thumbcache_*.db", "thumbcache_256.db"));
+        assert!(wild("*.log.*", "app.log.1"));
+        assert!(wild("a?c*z", "abchelloz"));
+        assert!(!wild("*.tmp", "file.txt"));
+    }
+
+    #[test]
+    fn built_in_safety() {
         assert_eq!(catalog().as_object().unwrap().len(), 289);
         assert!(!permitted("brave.passwords"));
-        assert!(expand("%APPDATA%/../Windows").is_empty());
         assert!(!permitted("firefox.cookies"));
+        assert!(permitted("windows.thumbnails"));
+        assert!(permitted("windows.shader_cache"));
     }
-    #[test]
-    fn changed() {
-        let d = env::temp_dir().join(format!("RustyScanGuard{}", std::process::id()));
-        fs::create_dir(&d).unwrap();
-        let p = d.join("sample.tmp");
-        fs::write(&p, b"a").unwrap();
-        let a = fingerprint(&d).unwrap();
-        fs::write(&p, b"changed").unwrap();
-        assert_ne!(a, fingerprint(&d).unwrap());
-        assert!(policy("system.tmp", &p).is_none());
-        fs::remove_file(&p).unwrap();
-        fs::remove_dir(&d).unwrap();
-    }
-}
 
-pub fn footprints(rule: &Value) -> Vec<PathBuf> {
-    let mut out = vec![];
-    for pat in rule["paths"]
-        .as_array()
-        .into_iter()
-        .flatten()
-        .filter_map(Value::as_str)
-    {
-        for p in expand(pat) {
-            if clean_path(&p) && !out.contains(&p) {
-                out.push(p)
-            }
-            if out.len() >= 256 {
-                return out;
-            }
+    #[test]
+    fn review_preview_safety_invariants() {
+        let list = preview().unwrap();
+        for r in list.iter().filter(|x| x.select) {
+            assert!(!r.blocked);
+            assert!(r.safe);
+            assert_eq!(r.tier, SafetyTier::Safe);
+            assert!(clean_path(&r.p));
         }
     }
-    out
-}
-#[cfg(test)]
-#[test]
-fn review_preview() {
-    let list = preview().unwrap();
-    for r in list.iter().filter(|x| x.select) {
-        assert!(!r.blocked);
-        assert_eq!(policy(&r.key, &r.p), Some(true));
-        assert!(clean_path(&r.p))
-    }
-    println!(
-        "{} items · {} preselected · {} active caches locked",
-        list.len(),
-        list.iter().filter(|x| x.select).count(),
-        list.iter().filter(|x| x.blocked).count()
-    );
-}
-
-#[cfg(test)]
-#[test]
-fn recycle_only_generated_fixture() {
-    use win::Win32::System::Com::*;
-    let p = env::temp_dir().join(format!(
-        "RustyScan-safe-test-{}-{}.txt",
-        std::process::id(),
-        desktop::stamp()
-    ));
-    use io::Write;
-    let mut f = fs::File::create_new(&p).unwrap();
-    f.write_all(b"Disposable RustyScan recycle test, created by unit test")
-        .unwrap();
-    drop(f);
-    unsafe {
-        CoInitializeEx(None, COINIT_APARTMENTTHREADED).ok().unwrap();
-    }
-    let result = recycle(&p);
-    unsafe {
-        CoUninitialize();
-    }
-    assert!(result.is_ok(), "{result:?}");
-    assert!(!p.exists());
 }

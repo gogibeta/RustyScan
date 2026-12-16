@@ -1,3 +1,4 @@
+#![allow(dead_code)]
 use super::*;
 use std::os::windows::{fs::OpenOptionsExt, io::AsRawHandle};
 

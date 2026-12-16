@@ -9,6 +9,7 @@ use std::{
     thread,
     time::Duration,
 };
+
 fn locations() -> Vec<PathBuf> {
     let l = home("LOCALAPPDATA");
     let a = home("APPDATA");
@@ -19,6 +20,10 @@ fn locations() -> Vec<PathBuf> {
         a.join("Microsoft/Windows/Start Menu/Programs/Startup"),
         home("ProgramData").join("Microsoft/Windows/Start Menu/Programs/Startup"),
     ];
+    let canary_dir = data().join("Canaries");
+    if canary_dir.is_dir() {
+        list.push(canary_dir);
+    }
     for base in [
         "BraveSoftware/Brave-Browser",
         "BraveSoftware/Brave-Browser-Beta",
@@ -73,7 +78,11 @@ fn locations() -> Vec<PathBuf> {
     list.dedup();
     list
 }
+
 fn consider(p: &Path) -> bool {
+    if honeypot::is_canary_path(p).is_some() {
+        return true;
+    }
     let n = file(p).to_ascii_lowercase();
     if n.starts_with("rustyscan") && p == exe() {
         return false;
@@ -97,6 +106,7 @@ fn consider(p: &Path) -> bool {
     }
     true
 }
+
 fn extension(p: &Path) -> Option<String> {
     let n = file(p).to_ascii_lowercase();
     if n == "manifest.json" {
@@ -122,11 +132,31 @@ fn extension(p: &Path) -> Option<String> {
     }
     None
 }
+
 fn examine(a: &mut Audit, p: &Path, size: u64) -> Vec<Value> {
+    if let Some(canary) = honeypot::is_canary_path(p) {
+        let procs = honeypot::find_accessing_processes(p);
+        let proc_desc = if procs.is_empty() {
+            "Canary file touched or modified by an external process.".into()
+        } else {
+            let list: Vec<String> = procs
+                .iter()
+                .map(|(pid, path)| format!("PID {pid} ({path})"))
+                .collect();
+            format!("Canary '{}' accessed by: {}", canary.label, list.join(", "))
+        };
+        return vec![json!([
+            "Match",
+            "Canary Tripwire",
+            p.to_string_lossy(),
+            proc_desc
+        ])];
+    }
+
     let mut out = vec![];
     let label = p.to_string_lossy();
     let n = file(p).to_ascii_lowercase();
-    let suspicious = scan::suspicious(&n) || n.contains('\u{202e}') || n == "rookie_cookies.pyd";
+    let suspicious = scan::suspicious(&n) || n.contains('\u{202e}');
     let mut basic = extension(p);
     if basic.is_none()
         && [
@@ -191,7 +221,9 @@ fn examine(a: &mut Audit, p: &Path, size: u64) -> Vec<Value> {
     }
     out
 }
+
 type Events = std::sync::mpsc::Receiver<PathBuf>;
+
 fn listen(
     roots: &[PathBuf],
     drops: Arc<AtomicUsize>,
@@ -205,7 +237,7 @@ fn listen(
         if e.need_rescan() {
             drops.fetch_add(1, Ordering::Relaxed);
         }
-        if e.kind.is_create() || e.kind.is_modify() {
+        if e.kind.is_create() || e.kind.is_modify() || e.kind.is_access() {
             for p in e.paths {
                 if consider(&p) && tx.try_send(p).is_err() {
                     drops.fetch_add(1, Ordering::Relaxed);
@@ -222,18 +254,21 @@ fn listen(
     }
     Ok((w, rx, active))
 }
+
 fn windows_snapshot() -> BTreeMap<String, String> {
     let mut a = Audit::default();
     a.windows();
     a.inventory
 }
+
 pub fn run() -> io::Result<()> {
     let mut a = Audit {
         dir: data().join("Reports"),
         ..Default::default()
     };
     a.load_db();
-    let (tx, rx) = mpsc::channel();
+    let (tx, rx) = mpsc::channel::<tray::TrayNotice>();
+    let mut mem_monitor = memory::BackgroundMemoryMonitor::new();
     thread::spawn(move || tray::serve(rx));
     let mut roots = locations();
     let mut base = windows_snapshot();
@@ -242,38 +277,63 @@ pub fn run() -> io::Result<()> {
     let mut sub = listen(&roots, drops.clone())?;
     let mut log = get("events.json").as_array().cloned().unwrap_or_default();
     let mut pending = HashMap::<PathBuf, (Instant, u64)>::new();
-    let mut scanned = 0;
+    let mut scanned = 0u64;
     let mut tick = Instant::now() - Duration::from_secs(10);
     let mut refresh = Instant::now();
     let mut balloon = Instant::now() - Duration::from_secs(30);
+
     loop {
         if tick.elapsed().as_secs() >= 3 {
             if get("monitor.json") == false {
                 break;
             }
+            if let Some(ev) = mem_monitor.poll_if_due() {
+                let _ = tx.send(tray::TrayNotice::memory(ev.summary));
+            }
             put(
                 "status.json",
-                &json!({"time":stamp(),"active":true,"watched":sub.2,"requested":roots.len(),"processed":scanned,"lost":drops.load(Ordering::Relaxed),"pending":pending.len()}),
+                &json!({
+                    "time": stamp(),
+                    "active": true,
+                    "watched": sub.2,
+                    "requested": roots.len(),
+                    "processed": scanned,
+                    "lost": drops.load(Ordering::Relaxed),
+                    "pending": pending.len(),
+                    "rss_bytes": current_rss_bytes(),
+                    "rule_digest": a.db_fingerprint,
+                }),
             )?;
             tick = Instant::now();
         }
         if refresh.elapsed().as_secs() >= 45 {
-            a.extra = get("fingerprints.json")
-                .as_str()
-                .and_then(|s| scan::parse_list(s).ok())
-                .unwrap_or_default();
+            // Recompute content-based rule digest whenever extra signatures reload.
+            if let Some(raw) = get("fingerprints.json").as_str() {
+                if let Ok(parsed) = scan::parse_list(raw) {
+                    a.extra = parsed;
+                }
+            } else {
+                a.extra.clear();
+            }
+            a.recompute_rule_digest();
             let new = windows_snapshot();
             let mut changed = 0;
             for (name, digest) in &new {
                 if base.get(name) == Some(digest) {
                     continue;
                 }
-                let row=json!(["Change","Windows",name,"A Windows startup, task, service or privacy setting changed while the monitor was running. Verify recent installations.",digest]);
+                let row = json!([
+                    "Change",
+                    "Windows",
+                    name,
+                    "A Windows startup, task, service or privacy setting changed while the monitor was running. Verify recent installations.",
+                    digest
+                ]);
                 let key = id(&row);
                 if !ignored(&key) {
                     changed += 1
                 }
-                log.push(json!({"time":date(),"key":key,"row":row}));
+                log.push(json!({"time": date(), "key": key, "row": row}));
                 if log.len() > 300 {
                     log.remove(0);
                 }
@@ -282,9 +342,9 @@ pub fn run() -> io::Result<()> {
                 put("events.json", &json!(&log))?;
             }
             if changed > 0 {
-                let _ = tx.send(format!(
+                let _ = tx.send(tray::TrayNotice::security(format!(
                     "{changed} Windows configuration changes. Open Alerts to review."
-                ));
+                )));
             }
             base = new;
             let next = locations();
@@ -296,8 +356,22 @@ pub fn run() -> io::Result<()> {
             }
             refresh = Instant::now();
         }
-        if let Ok(p) = sub.1.recv_timeout(Duration::from_millis(450)) {
-            if pending.len() >= 1024 {
+        if let Ok(p) = sub.1.recv_timeout(Duration::from_millis(350)) {
+            if honeypot::is_canary_path(&p).is_some() {
+                let results = examine(&mut a, &p, 0);
+                for row in results {
+                    let key = id(&row);
+                    let _ = tx.send(tray::TrayNotice::security(format!(
+                        "CANARY TRIPWIRE — {}",
+                        row[3].as_str().unwrap_or("")
+                    )));
+                    log.push(json!({"time": date(), "key": key, "row": row}));
+                    if log.len() > 300 {
+                        log.remove(0);
+                    }
+                    let _ = put("events.json", &json!(&log));
+                }
+            } else if pending.len() >= 1024 {
                 drops.fetch_add(1, Ordering::Relaxed);
             } else {
                 let len = fs::symlink_metadata(&p).map(|m| m.len()).unwrap_or(0);
@@ -306,7 +380,7 @@ pub fn run() -> io::Result<()> {
         }
         let ready = pending
             .iter()
-            .filter(|(_, t)| t.0.elapsed().as_millis() > 1600)
+            .filter(|(_, t)| t.0.elapsed().as_millis() > 1400)
             .map(|(p, _)| p.clone())
             .take(12)
             .collect::<Vec<_>>();
@@ -327,7 +401,7 @@ pub fn run() -> io::Result<()> {
             for mut row in results {
                 if let Some(alias) = p.ancestors().find_map(|k| aliases.get(k)) {
                     row[3] = json!(format!(
-                        "Profile {} • {}",
+                        "Profile {} · {}",
                         alias,
                         row[3].as_str().unwrap_or("")
                     ))
@@ -337,10 +411,14 @@ pub fn run() -> io::Result<()> {
                     continue;
                 }
                 if !ignored(&key) && (row[0] == "Match" || balloon.elapsed().as_secs() > 12) {
-                    let _ = tx.send(format!("{} — {}", file(&p), row[3].as_str().unwrap_or("")));
+                    let _ = tx.send(tray::TrayNotice::security(format!(
+                        "{} — {}",
+                        file(&p),
+                        row[3].as_str().unwrap_or("")
+                    )));
                     balloon = Instant::now();
                 }
-                log.push(json!({"time":date(),"key":key,"row":row}));
+                log.push(json!({"time": date(), "key": key, "row": row}));
                 if log.len() > 300 {
                     log.remove(0);
                 }
@@ -351,48 +429,10 @@ pub fn run() -> io::Result<()> {
             }
         }
     }
-    put("status.json", &json!({"active":false,"time":stamp()}))
-}
-#[cfg(test)]
-mod tests {
-    use super::*;
-    #[test]
-    fn actual_download_event() {
-        let d = env::temp_dir().join(format!("RustyScanNotifyTest{}", std::process::id()));
-        fs::create_dir(&d).unwrap();
-        let w = listen(std::slice::from_ref(&d), Arc::new(AtomicUsize::new(0))).unwrap();
-        assert_eq!(w.2, 1);
-        let p = d.join("test.pdf.exe");
-        fs::write(&p, b"RustyScan harmless test").unwrap();
-        let got = w.1.recv_timeout(Duration::from_secs(6)).unwrap();
-        assert_eq!(got, p);
-        let mut a = Audit::default();
-        a.load_db();
-        let hits = examine(&mut a, &p, 23);
-        assert!(hits
-            .iter()
-            .any(|v| v[3].as_str().unwrap().contains("double extension")));
-        drop(w);
-        fs::remove_file(p).unwrap();
-        fs::remove_dir(d).unwrap();
-    }
-    #[test]
-    fn manifest() {
-        let p = env::temp_dir().join(format!("RustyScanMock{}", std::process::id()));
-        fs::create_dir(&p).unwrap();
-        let f = p.join("manifest.json");
-        fs::write(
-            &f,
-            br#"{"name":"Test","manifest_version":3,"permissions":["proxy"]}"#,
-        )
-        .unwrap();
-        assert!(extension(&f).unwrap().contains("proxy"));
-        fs::remove_file(f).unwrap();
-        fs::remove_dir(p).unwrap();
-    }
+    put("status.json", &json!({"active": false, "time": stamp()}))
 }
 
-fn trust(p: &Path) -> String {
+pub fn trust(p: &Path) -> String {
     use windows_sys::Win32::Security::WinTrust::*;
     let path = wide(p.as_os_str());
     let mut input = WINTRUST_FILE_INFO {
@@ -426,12 +466,56 @@ fn trust(p: &Path) -> String {
         );
     }
     match code as u32 {
-        0 => "Signature verified locally. Check that you intended this download.".into(),
-        0x800B0100 => "No recognized digital signature. Verify the source before opening.".into(),
-        _ => format!("Signature could not be verified offline (0x{code:08X})."),
+        0 => "Signature verified locally.".into(),
+        0x800B0100 => "Unsigned binary — verify source before opening.".into(),
+        _ => format!("Signature unverified offline (0x{code:08X})."),
     }
 }
-#[test]
-fn verify_unsigned() {
-    assert!(!trust(&exe()).starts_with("Signature verified"))
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn actual_download_event() {
+        let d = env::temp_dir().join(format!("RustyScanNotifyTest{}", std::process::id()));
+        let _ = fs::remove_dir_all(&d);
+        fs::create_dir(&d).unwrap();
+        let w = listen(std::slice::from_ref(&d), Arc::new(AtomicUsize::new(0))).unwrap();
+        assert_eq!(w.2, 1);
+        let p = d.join("test.pdf.exe");
+        fs::write(&p, b"RustyScan harmless test").unwrap();
+        let got = w.1.recv_timeout(Duration::from_secs(6)).unwrap();
+        assert_eq!(got, p);
+        let mut a = Audit::default();
+        a.load_db();
+        let hits = examine(&mut a, &p, 23);
+        assert!(hits
+            .iter()
+            .any(|v| v[3].as_str().unwrap().contains("double extension")));
+        drop(w);
+        let _ = fs::remove_file(p);
+        let _ = fs::remove_dir(d);
+    }
+
+    #[test]
+    fn manifest_permissions() {
+        let p = env::temp_dir().join(format!("RustyScanMock{}", std::process::id()));
+        let _ = fs::remove_dir_all(&p);
+        fs::create_dir(&p).unwrap();
+        let f = p.join("manifest.json");
+        fs::write(
+            &f,
+            br#"{"name":"Test","manifest_version":3,"permissions":["proxy"]}"#,
+        )
+        .unwrap();
+        assert!(extension(&f).unwrap().contains("proxy"));
+        let _ = fs::remove_file(f);
+        let _ = fs::remove_dir(p);
+    }
+
+    #[test]
+    fn verify_unsigned() {
+        assert!(!trust(&exe()).starts_with("Signature verified"));
+    }
 }

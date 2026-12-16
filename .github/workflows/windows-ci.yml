@@ -1,0 +1,164 @@
+name: Windows CI (RustyScan)
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+  workflow_dispatch:
+
+permissions: {contents: read}
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+
+jobs:
+  windows-locked-release-and-tests:
+    name: Windows x64 MSVC (fmt, locked build, full tests, headless CLI & MCP, SHA-256)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install stable Rust toolchain + rustfmt
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+
+      - name: Cache Cargo registry and target
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: release
+          cache-on-failure: true
+
+      - name: Check formatting (cargo fmt --check)
+        run: cargo fmt --all -- --check
+
+      - name: Locked release build (RustyScan.exe and rustyscanctl.exe)
+        run: cargo build --release --locked --bins
+
+
+
+      - name: Independent headless CLI isolated self-test (no preset RUSTYSCAN_TEST_MODE)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $tmp = Join-Path $env:RUNNER_TEMP "rustyscan_ci_isolated"
+          if (Test-Path $tmp) { Remove-Item -Recurse -Force $tmp }
+          New-Item -ItemType Directory -Path $tmp | Out-Null
+
+          # Place synthetic sentinel Brave profiles under redirected LOCALAPPDATA/USERPROFILE
+          $fakeLocal = Join-Path $tmp "fake_local"
+          $fakeProfile = Join-Path $fakeLocal "BraveSoftware\Brave-Browser\User Data\Profile 1"
+          New-Item -ItemType Directory -Path $fakeProfile | Out-Null
+          Set-Content -Path (Join-Path $fakeProfile "Preferences") -Value '{"profile":{"name":"CI Sentinel Profile"}}' -Encoding UTF8
+
+          $prevLocal = $env:LOCALAPPDATA
+          $prevUser = $env:USERPROFILE
+          $prevTestMode = $env:RUSTYSCAN_TEST_MODE
+          $prevDataDir = $env:RUSTYSCAN_DATA_DIR
+          try {
+            $env:LOCALAPPDATA = $fakeLocal
+            $env:USERPROFILE = $tmp
+            Remove-Item Env:RUSTYSCAN_TEST_MODE -ErrorAction SilentlyContinue
+            Remove-Item Env:RUSTYSCAN_DATA_DIR -ErrorAction SilentlyContinue
+
+            $raw = & .\target\release\rustyscanctl.exe self-test --isolated --all --json
+            if ($LASTEXITCODE -ne 0) {
+              Write-Error "self-test exited with code $LASTEXITCODE"
+            }
+            $report = $raw | ConvertFrom-Json
+            if ($report.passed -ne $true) {
+              Write-Error "self-test report returned passed=$($report.passed)"
+            }
+            if ($report.version -ne "3.3.5") {
+              Write-Error "self-test unexpected version: $($report.version)"
+            }
+            if ($report.personal_browsers_read -ne $false) {
+              Write-Error "personal_browsers_read was not false"
+            }
+            $failedChecks = @($report.checks | Where-Object { -not $_.passed })
+            if ($failedChecks.Count -ne 0) {
+              Write-Error "self-test had $($failedChecks.Count) failed check(s)"
+            }
+            $raw | Out-File -FilePath (Join-Path $tmp "windows_self_test_report.json") -Encoding UTF8
+            Write-Host "Self-test PASSED: $($report.checks.Count)/$($report.checks.Count), personal_browsers_read=$($report.personal_browsers_read)"
+          } finally {
+            $env:LOCALAPPDATA = $prevLocal
+            $env:USERPROFILE = $prevUser
+            if ($null -ne $prevTestMode) { $env:RUSTYSCAN_TEST_MODE = $prevTestMode }
+            if ($null -ne $prevDataDir) { $env:RUSTYSCAN_DATA_DIR = $prevDataDir }
+          }
+
+      - name: Independent headless CLI & MCP JSON-RPC contract verification
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $dataDir = Join-Path $env:RUNNER_TEMP "rustyscan_ci_mcp"
+          if (Test-Path $dataDir) { Remove-Item -Recurse -Force $dataDir }
+          New-Item -ItemType Directory -Path $dataDir | Out-Null
+
+          $env:RUSTYSCAN_DATA_DIR = $dataDir
+          $env:RUSTYSCAN_TEST_MODE = "1"
+
+          # Verify CLI version + schema
+          $ver = (& .\target\release\rustyscanctl.exe version --json) | ConvertFrom-Json
+          if (-not $ver.ok -or $ver.data.version -ne "3.3.5") {
+            Write-Error "Unexpected CLI version: $($ver | ConvertTo-Json -Compress)"
+          }
+
+          # Verify MCP initialize + tools/list (72 tools) + resources/list (7 resources)
+          $mcpInput = @(
+            '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"ci","version":"1.0"}}}'
+            '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}'
+            '{"jsonrpc":"2.0","id":3,"method":"resources/list","params":{}}'
+          ) -join "`n"
+          $mcpOut = $mcpInput | & .\target\release\rustyscanctl.exe mcp --stdio
+          if ($LASTEXITCODE -ne 0) {
+            Write-Error "MCP stdio exited with code $LASTEXITCODE"
+          }
+          $lines = $mcpOut | Where-Object { $_.Trim().Length -gt 0 }
+          $toolsResp = $lines[1] | ConvertFrom-Json
+          $resResp = $lines[2] | ConvertFrom-Json
+          $toolCount = $toolsResp.result.tools.Count
+          $resCount = $resResp.result.resources.Count
+          Write-Host "MCP verified: $toolCount tools, $resCount resources"
+          if ($toolCount -ne 72) {
+            Write-Error "Expected 72 MCP tools, got $toolCount"
+          }
+          if ($resCount -ne 7) {
+            Write-Error "Expected 7 MCP resources, got $resCount"
+          }
+
+      - name: Package tested executables
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory bundle | Out-Null
+          Copy-Item target/release/RustyScan.exe,target/release/rustyscanctl.exe bundle/
+          Copy-Item README.md,COPYING,MCP_AND_CLI_SETUP.md bundle/
+          Compress-Archive -Path bundle/* -DestinationPath RustyScan-v3.3.5-windows-x64.zip
+          git archive --format=zip --prefix=RustyScan-v3.3.5/ -o RustyScan-v3.3.5-source.zip HEAD
+          if ($LASTEXITCODE) { throw "Source packaging failed" }
+          New-Item -ItemType Directory assets | Out-Null
+          Copy-Item bundle/*.exe,*.zip assets/
+          Set-Location assets
+          Get-ChildItem -File | Get-FileHash -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path -Leaf $_.Path)" } | Set-Content SHA256SUMS.txt -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-release
+          path: assets/
+          if-no-files-found: error
+
+  tests:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: tests
+          cache-on-failure: true
+      - run: cargo test --locked --no-fail-fast -- --test-threads=1

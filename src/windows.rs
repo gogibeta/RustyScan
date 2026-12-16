@@ -1,6 +1,7 @@
 use super::*;
 use std::ptr::{null, null_mut as nil};
 use windows_sys::Win32::System::{Diagnostics::ToolHelp::*, Registry::*};
+
 struct Key(HKEY);
 impl Drop for Key {
     fn drop(&mut self) {
@@ -9,6 +10,7 @@ impl Drop for Key {
         }
     }
 }
+
 fn key(parent: HKEY, name: &str) -> Result<Key, u32> {
     let mut k = nil();
     let s = wide(std::ffi::OsStr::new(name));
@@ -27,6 +29,7 @@ fn key(parent: HKEY, name: &str) -> Result<Key, u32> {
         Err(e)
     }
 }
+
 fn children(k: HKEY, mut f: impl FnMut(String)) -> bool {
     for i in 0..150000u32 {
         let mut name = [0u16; 300];
@@ -43,6 +46,7 @@ fn children(k: HKEY, mut f: impl FnMut(String)) -> bool {
     }
     false
 }
+
 fn decode(raw: &[u8]) -> String {
     String::from_utf16_lossy(
         &raw.chunks_exact(2)
@@ -52,6 +56,7 @@ fn decode(raw: &[u8]) -> String {
     .trim_end_matches('\0')
     .to_lowercase()
 }
+
 impl Audit {
     fn census(&mut self, k: HKEY, d: u32) {
         if d >= 80 || self.reg >= 3_000_000 {
@@ -81,9 +86,6 @@ impl Audit {
         }
         self.reg += 1;
         self.vals += vals as u64;
-        if !self.fast && self.reg % 1024 == 0 {
-            std::thread::sleep(std::time::Duration::from_millis(8))
-        }
         if sub > 0
             && !children(k, |name| {
                 if matches!(
@@ -108,6 +110,7 @@ impl Audit {
             self.denied += 1
         }
     }
+
     fn values(&mut self, root: HKEY, path: &str, label: &str, filter: &[&str]) {
         let k = match key(root, path) {
             Ok(k) => k,
@@ -152,18 +155,15 @@ impl Audit {
             self.stamp(id.clone(), val);
             if label.contains("Run") && !label.contains("Approved") {
                 let cmd = decode(val);
-                let flag = cmd.contains("\\temp\\")
-                    || cmd.contains("\\downloads\\")
-                    || cmd.contains("http://")
-                    || cmd.contains("https://");
+                let flag = startup::is_suspicious_command(&cmd);
                 self.note(
                     if flag { "Review" } else { "Info" },
                     "Logon",
                     &id,
                     if flag {
-                        "Launch command references a temporary folder, download or web address."
+                        "Launch command uses a living-off-the-land binary, temp/download path, or web URL."
                     } else {
-                        "Registered launch entry. Windows can disable it separately."
+                        "Registered launch entry. Manage it in the Startup tab."
                     },
                 );
             }
@@ -179,7 +179,12 @@ impl Audit {
             if name == "ProxyEnable" && val.first() == Some(&1)
                 || name == "AutoConfigURL" && val.len() > 2
             {
-                self.note("Review","Network",&id,"A proxy or automatic network configuration is configured. Check whether it is intentional.")
+                self.note(
+                    "Review",
+                    "Network",
+                    &id,
+                    "A proxy or automatic network configuration is enabled. Verify it is intentional.",
+                )
             }
             if name == "Shell" && label == "Windows sign-in" && decode(val) != "explorer.exe" {
                 self.note(
@@ -200,6 +205,7 @@ impl Audit {
         }
         self.denied += 1;
     }
+
     pub fn windows(&mut self) {
         if self.deep {
             for (root, label) in [
@@ -350,7 +356,7 @@ impl Audit {
                 self.denied += 1;
             }
         } else {
-            self.denied += 1
+            self.denied += 1;
         }
         if self.scheduler().is_err() {
             self.errors += 1;
@@ -404,6 +410,7 @@ impl Audit {
         }
         self.processes();
     }
+
     fn scheduler(&mut self) -> win::core::Result<()> {
         use win::Win32::System::{Com::*, TaskScheduler::*, Variant::VARIANT};
         unsafe {
@@ -430,6 +437,7 @@ impl Audit {
             result
         }
     }
+
     fn task_folder(
         &mut self,
         folder: &win::Win32::System::TaskScheduler::ITaskFolder,
@@ -453,20 +461,39 @@ impl Audit {
                 };
                 let n = name.to_string();
                 let id = format!("Task {n}");
-                let active = match t.Enabled() {
-                    Ok(v) if v.as_bool() => "Enabled",
-                    Ok(_) => "Disabled",
-                    Err(_) => "State unavailable",
+                let state = match t.State() {
+                    Ok(s) if s == win::Win32::System::TaskScheduler::TASK_STATE_RUNNING => {
+                        RustyScan::task_core::TaskState::Running
+                    }
+                    _ => match t.Enabled() {
+                        Ok(v) if v.as_bool() => RustyScan::task_core::TaskState::Enabled,
+                        Ok(_) => RustyScan::task_core::TaskState::Disabled,
+                        Err(_) => RustyScan::task_core::TaskState::Unavailable,
+                    },
                 };
                 match t.Xml() {
-                    Ok(x) => self.stamp(id, x.to_string().as_bytes()),
+                    Ok(x) => {
+                        let xml = x.to_string();
+                        // Full XML continues to be hashed for change tracking.
+                        self.stamp(id, xml.as_bytes());
+                        if !n.starts_with("\\Microsoft\\") {
+                            let assessment = RustyScan::task_core::parse_and_assess_task_xml(
+                                &n,
+                                state,
+                                Some(&xml),
+                            );
+                            self.note(assessment.severity.label(), "Task", &n, &assessment.summary);
+                        }
+                    }
                     Err(_) => {
                         self.errors += 1;
-                        self.stamp(id, active.as_bytes())
+                        self.stamp(id, state.label().as_bytes());
+                        if !n.starts_with("\\Microsoft\\") {
+                            let assessment =
+                                RustyScan::task_core::parse_and_assess_task_xml(&n, state, None);
+                            self.note("Info", "Task", &n, &assessment.summary);
+                        }
                     }
-                }
-                if !n.starts_with("\\Microsoft\\") {
-                    self.note("Info", "Task", &n, active);
                 }
             }
             let sub = folder.GetFolders(0)?;
@@ -482,6 +509,7 @@ impl Audit {
         }
         Ok(())
     }
+
     fn processes(&mut self) {
         unsafe {
             let h = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
@@ -501,8 +529,17 @@ impl Audit {
                         self.processes += 1;
                         let name = String::from_utf16_lossy(&buf[..n as usize]);
                         let low = name.to_lowercase();
-                        if low.contains("\\temp\\") || low.contains("\\$recycle.bin\\") {
-                            self.note("Review","Process",&name,"Process running from temporary storage. This can also be an installer.")
+                        if low.contains("\\temp\\")
+                            || low.contains("\\$recycle.bin\\")
+                            || low.contains("\\downloads\\")
+                        {
+                            let sig = watch::trust(Path::new(&name));
+                            self.note(
+                                "Review",
+                                "Process",
+                                &name,
+                                &format!("Running from temporary/download storage. {sig}"),
+                            )
                         }
                     }
                     CloseHandle(p);

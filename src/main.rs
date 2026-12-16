@@ -1,7 +1,20 @@
-#![windows_subsystem = "windows"]
+#![cfg_attr(windows, windows_subsystem = "windows")]
 #![allow(non_snake_case)]
+
+#[cfg(not(windows))]
+fn main() {
+    eprintln!(
+        "RustyScan {} desktop UI targets Windows 10/11 x64. Use `rustyscanctl` for cross-platform CLI & MCP commands.",
+        RustyScan::version::APP_VERSION
+    );
+    std::process::exit(0);
+}
+
+#[cfg(windows)]
 use serde_json::{json, Value};
+#[cfg(windows)]
 use sha2::{Digest, Sha256};
+#[cfg(windows)]
 use std::{
     collections::{BTreeMap, HashMap},
     env, fs,
@@ -10,29 +23,64 @@ use std::{
     path::{Path, PathBuf},
     time::Instant,
 };
+#[cfg(windows)]
 use windows_sys::Win32::{
     Foundation::*,
     Storage::FileSystem::*,
     System::{ProcessStatus::*, Threading::*},
 };
+#[cfg(windows)]
+pub use RustyScan::heuristics;
+
+#[cfg(windows)]
 mod browser;
+#[cfg(windows)]
+mod cache;
+#[cfg(windows)]
 mod cleaner;
+#[cfg(windows)]
 mod desktop;
+#[cfg(windows)]
 mod hold;
+#[cfg(windows)]
+mod honeypot;
+#[cfg(windows)]
 mod install;
+#[cfg(windows)]
+mod memory;
+#[cfg(windows)]
+mod network;
+#[cfg(windows)]
 mod report;
+#[cfg(windows)]
 mod scan;
+#[cfg(windows)]
+mod startup;
+#[cfg(windows)]
 mod tray;
+#[cfg(windows)]
 mod ui;
+#[cfg(windows)]
+mod vault;
+#[cfg(windows)]
 mod watch;
+#[cfg(windows)]
 mod windows;
+
+#[cfg(windows)]
 const MB: u64 = 1 << 20;
+
+#[cfg(windows)]
 fn wide(s: &std::ffi::OsStr) -> Vec<u16> {
     s.encode_wide().chain([0]).collect()
 }
+
+#[cfg(windows)]
 fn home(var: &str) -> PathBuf {
     PathBuf::from(env::var_os(var).expect("missing Windows environment path"))
 }
+
+#[cfg(windows)]
 fn fmtbytes(n: u64) -> String {
     if n >= 1024 * MB {
         format!("{:.2} GiB", n as f64 / (1024 * MB) as f64)
@@ -42,9 +90,13 @@ fn fmtbytes(n: u64) -> String {
         format!("{} KiB", n.div_ceil(1024))
     }
 }
+
+#[cfg(windows)]
 fn normal(m: &fs::Metadata) -> bool {
     m.file_attributes() & (0x400 | 0x1000 | 0x40000 | 0x400000) == 0
 }
+
+#[cfg(windows)]
 fn age(m: &fs::Metadata) -> u64 {
     m.modified()
         .ok()
@@ -52,9 +104,13 @@ fn age(m: &fs::Metadata) -> u64 {
         .map(|d| d.as_secs() / 86400)
         .unwrap_or(0)
 }
+
+#[cfg(windows)]
 fn hash(data: &[u8]) -> String {
     hex::encode(Sha256::digest(data))
 }
+
+#[cfg(windows)]
 fn bounded(p: &Path, n: u64) -> Option<Vec<u8>> {
     let m = fs::symlink_metadata(p).ok()?;
     if !normal(&m) || !m.is_file() || m.len() > n {
@@ -68,9 +124,13 @@ fn bounded(p: &Path, n: u64) -> Option<Vec<u8>> {
         .ok()?;
     (v.len() as u64 <= n).then_some(v)
 }
+
+#[cfg(windows)]
 fn readjson(p: &Path, limit: u64) -> Option<Value> {
     serde_json::from_slice(&bounded(p, limit)?).ok()
 }
+
+#[cfg(windows)]
 fn names(d: &Path) -> Vec<PathBuf> {
     fs::read_dir(d)
         .into_iter()
@@ -79,12 +139,16 @@ fn names(d: &Path) -> Vec<PathBuf> {
         .filter_map(|e| e.metadata().ok().filter(normal).map(|_| e.path()))
         .collect()
 }
+
+#[cfg(windows)]
 fn file(p: &Path) -> String {
     p.file_name()
         .unwrap_or_default()
         .to_string_lossy()
         .into_owned()
 }
+
+#[cfg(windows)]
 fn date() -> String {
     unsafe {
         let mut st: SYSTEMTIME = std::mem::zeroed();
@@ -95,6 +159,8 @@ fn date() -> String {
         )
     }
 }
+
+#[cfg(windows)]
 fn metric() -> (u64, f64) {
     unsafe {
         let h = GetCurrentProcess();
@@ -106,13 +172,17 @@ fn metric() -> (u64, f64) {
         (pm.PeakWorkingSetSize as u64, (val(c) + val(d)) as f64 / 1e7)
     }
 }
+
+#[cfg(windows)]
 #[derive(Default)]
 struct Audit {
     mode: String,
     dir: PathBuf,
+    #[allow(dead_code)]
     fast: bool,
     full: bool,
     deep: bool,
+    db_fingerprint: String,
     db: HashMap<Vec<u8>, String>,
     extra: HashMap<Vec<u8>, (Option<u64>, String)>,
     inventory: BTreeMap<String, String>,
@@ -120,6 +190,7 @@ struct Audit {
     profiles: Vec<[String; 6]>,
     files: u64,
     hashed: u64,
+    cache_hits: u64,
     bytes: u64,
     inner: u64,
     expanded: u64,
@@ -142,6 +213,8 @@ struct Audit {
     partial: u64,
     used: BTreeMap<String, u64>,
 }
+
+#[cfg(windows)]
 impl Audit {
     fn note(&mut self, level: &str, section: &str, label: &str, why: &str) {
         match level {
@@ -163,6 +236,7 @@ impl Audit {
             why.chars().take(550).collect(),
         ]);
     }
+
     fn stamp(&mut self, k: String, v: &[u8]) {
         if self.inventory.len() < 25000 {
             self.inventory.insert(k, hash(v));
@@ -170,6 +244,7 @@ impl Audit {
             self.overflow += 1
         }
     }
+
     fn compare(&mut self) -> io::Result<()> {
         let f = self.dir.join(if self.mode == "registry" {
             "registry-baseline.json"
@@ -202,11 +277,18 @@ impl Audit {
         } else {
             use io::Write;
             fs::File::create_new(&f)?.write_all(&serde_json::to_vec(&self.inventory)?)?;
-            self.note("Info","Baseline","First inventory","Saved locally for later comparisons. This is an observation, not a guarantee of safety.");
+            self.note(
+                "Info",
+                "Baseline",
+                "First inventory",
+                "Saved locally for later comparisons. This is an observation, not a guarantee of safety.",
+            );
         }
         Ok(())
     }
 }
+
+#[cfg(windows)]
 fn run() -> io::Result<i32> {
     let mut args: Vec<_> = env::args_os().skip(1).collect();
     let dropped = args.len() == 1 && Path::new(&args[0]).is_absolute();
@@ -219,7 +301,10 @@ fn run() -> io::Result<i32> {
     }
     let m = args.first().and_then(|s| s.to_str()).unwrap_or("--quick");
     if m == "--help" || m == "-h" {
-        println!("RustyScan [--quick | --full | --registry | --folder PATH] [--fast]\nNo arguments starts a daily scan. --fast removes the default pauses. Reports are saved beside the EXE.");
+        println!(
+            "RustyScan {} [--quick | --full | --registry | --folder PATH] [--fast] [--memory] [--install] [--uninstall]",
+            RustyScan::version::APP_VERSION
+        );
         return Ok(0);
     }
     let n = if m == "--folder" { 2 } else { 1 };
@@ -248,12 +333,6 @@ fn run() -> io::Result<i32> {
         SetPriorityClass(GetCurrentProcess(), BELOW_NORMAL_PRIORITY_CLASS);
     }
     s.load_db();
-    println!(
-        "RustyScan  |  {}  |  {} indicators  |  {}\nRead-only scan. Press Ctrl+C to stop.",
-        s.mode,
-        s.db.len() + s.extra.len(),
-        date()
-    );
     if m == "--folder" {
         let p = PathBuf::from(&args[1]);
         if !p.is_dir() && !p.is_file() {
@@ -261,13 +340,11 @@ fn run() -> io::Result<i32> {
         }
         s.walk(&p, 0);
     } else {
-        println!("Checking Windows settings and launch points...");
         s.windows();
         if m == "--registry" {
             s.compare()?;
         }
         if m != "--registry" {
-            println!("Checking browser profiles and local storage...");
             s.browsers();
             s.compare()?;
             if s.full {
@@ -282,7 +359,6 @@ fn run() -> io::Result<i32> {
                         }
                         let p = PathBuf::from(format!("{}:\\", (b'A' + i) as char));
                         if GetDriveTypeW(wide(p.as_os_str()).as_ptr()) == 3 {
-                            println!("Scanning {}", p.display());
                             s.walk(&p, 0)
                         }
                     }
@@ -309,8 +385,6 @@ fn run() -> io::Result<i32> {
         }
     }
     s.report(start)?;
-    let (peak, cpu) = metric();
-    println!("{} hashed | {} matches | {} for review | {} changes | {:.2}s elapsed | {:.2}s CPU | {} peak\n{}",s.hashed,s.matches,s.issues,s.changes,start.elapsed().as_secs_f64(),cpu,fmtbytes(peak),s.dir.join(format!("{}.html",s.mode)).display());
     if show {
         report::open(&s.dir.join(format!("{}.html", s.mode)))
     }
@@ -322,6 +396,8 @@ fn run() -> io::Result<i32> {
         0
     })
 }
+
+#[cfg(windows)]
 fn cli() {
     match run() {
         Ok(c) => std::process::exit(c),
@@ -332,6 +408,7 @@ fn cli() {
     }
 }
 
+#[cfg(windows)]
 fn main() {
     if let Err(e) = desktop::entry() {
         desktop::error(&e.to_string());
