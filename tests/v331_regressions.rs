@@ -37,7 +37,7 @@ fn enable_isolated_agent(data_dir: &Path) -> CommandContext {
     pol.allow_read = true;
     pol.allow_scoped_write = true;
     pol.save(data_dir).unwrap();
-    CommandContext::new(data_dir.to_path_buf(), "v331-regression", "cli")
+    CommandContext::new_isolated(data_dir.to_path_buf(), "v331-regression", "cli")
 }
 
 fn plan_and_approve_settings(ctx: &CommandContext, data_dir: &Path, changes: Value) {
@@ -301,9 +301,9 @@ fn p0_1_cleanup_safety_categories_exclusions_ancestor_guard_no_root_and_catalog(
     let no_root = execute_command(&ctx, "cleanup.preview", &json!({}));
     assert!(no_root.ok);
     let nrd = no_root.data.unwrap();
-    assert_ne!(
+    assert_eq!(
         nrd["scope_state"].as_str(),
-        Some("ok"),
+        Some("isolated_test_mode"),
         "No-root preview in isolated mode must not silently look like an empty real scan"
     );
     assert!(

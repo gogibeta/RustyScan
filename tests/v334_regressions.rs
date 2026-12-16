@@ -1542,6 +1542,21 @@ fn v334_force_end_safety_matrix_no_agent_bypass_and_disposable_child_termination
 
     // Plan force-end via headless agent_core
     let plan_resp = execute_command(&ctx, "memory.plan_force_end", &json!({"pid": child_pid}));
+    // On elevated Windows runners the child inherits elevation. Its refusal is mandatory.
+    // Windows CI separately exercises the entire approved path with a standard user token.
+    #[cfg(windows)]
+    if RustyScan::native_collectors::win_native::current_session_and_elevation().1 {
+        assert!(std::env::var_os("RUSTYSCAN_REQUIRE_STANDARD_USER").is_none());
+        assert!(!plan_resp.ok);
+        let error = plan_resp.error.unwrap();
+        assert_eq!(error.code, "ERR_FORCE_END_REFUSED");
+        assert!(error.message.contains("ElevatedNoEscalation"));
+        assert!(child.try_wait().unwrap().is_none());
+        child.kill().unwrap();
+        child.wait().unwrap();
+        let _ = fs::remove_dir_all(&data);
+        return;
+    }
     assert!(
         plan_resp.ok,
         "Planning force-end on disposable child PID {child_pid} should succeed: {:?}",

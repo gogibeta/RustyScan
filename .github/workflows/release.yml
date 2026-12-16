@@ -1,0 +1,136 @@
+name: Publish verified Windows release
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful Windows CI run on main
+        required: true
+        type: string
+      version:
+        description: Version without the v prefix
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: publish-windows
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    outputs:
+      sha: ${{ steps.source.outputs.sha }}
+    env:
+      RUN_ID: ${{ inputs.run_id }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - name: Check source, event and job results
+        id: source
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ($env:RUN_ID -notmatch '^[0-9]+$' -or $env:VERSION -notmatch '^[0-9]+\.[0-9]+\.[0-9]+$') { throw 'Invalid run ID or version' }
+          $run = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$env:RUN_ID" | ConvertFrom-Json
+          if ($run.path -ne '.github/workflows/windows-ci.yml' -or $run.head_branch -ne 'main' -or $run.event -notin @('push','workflow_dispatch') -or $run.conclusion -ne 'success' -or $run.head_repository.full_name -ne $env:GITHUB_REPOSITORY) { throw 'Expected a successful main branch CI build' }
+          if ($run.head_sha -ne $env:GITHUB_SHA) { throw 'Select CI for the current main commit' }
+          "sha=$($run.head_sha)" >> $env:GITHUB_OUTPUT
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-release
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: assets
+      - name: Verify checksums and smoke-test the packaged CLI
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $expected = @('RustyScan.exe','rustyscanctl.exe',"RustyScan-v$env:VERSION-windows-x64.zip","RustyScan-v$env:VERSION-source.zip")
+          $sums = Get-Content assets/SHA256SUMS.txt
+          if ($sums.Count -ne 4 -or @(Get-ChildItem assets -Force).Count -ne 5) { throw 'Unexpected asset count' }
+          foreach ($file in $expected) {
+            $hash = (Get-FileHash -LiteralPath "assets/$file" -Algorithm SHA256).Hash.ToLower()
+            if ("$hash  $file" -notin $sums) { throw "Missing or mismatched checksum for $file" }
+          }
+          Expand-Archive "assets/RustyScan-v$env:VERSION-windows-x64.zip" -DestinationPath check
+          foreach ($file in 'RustyScan.exe','rustyscanctl.exe') {
+            if ((Get-FileHash "assets/$file").Hash -ne (Get-FileHash "check/$file").Hash) { throw "Packaged $file differs from CI" }
+          }
+          $v = & .\check\rustyscanctl.exe version --json | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or !$v.ok -or $v.data.version -ne $env:VERSION) { throw 'Packaged version mismatch' }
+          $env:RUSTYSCAN_DATA_DIR = Join-Path $env:RUNNER_TEMP 'release-smoke-state'
+          $env:RUSTYSCAN_TEST_MODE = '1'
+          $fixture = Join-Path $env:RUNNER_TEMP 'release-smoke-files'
+          New-Item -ItemType Directory -Path $fixture,$env:RUSTYSCAN_DATA_DIR | Out-Null
+          '{"enabled":true,"allow_read":true,"allow_scoped_write":true,"approval_ttl_secs":120,"sessions":[]}' | Set-Content (Join-Path $env:RUSTYSCAN_DATA_DIR 'agent_policy.json') -Encoding utf8NoBOM
+          'Harmless plain text for a filename review' | Set-Content (Join-Path $fixture 'lecture.pdf.exe')
+          $scan = & .\check\rustyscanctl.exe scan start --path $fixture --json | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or !$scan.ok -or $scan.data.summary.reviews -ne 1 -or $scan.data.summary.matches -ne 0) { throw 'Packaged scan did not distinguish a filename review from malware' }
+          $alerts = & .\check\rustyscanctl.exe alerts list --json | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or !$alerts.ok -or $alerts.data.alerts.Count -ne 1) { throw 'Expected a single review' }
+          $key = $alerts.data.alerts[0].key
+          foreach ($op in 'dismiss','restore') {
+            $result = & .\check\rustyscanctl.exe alerts $op $key --json | ConvertFrom-Json
+            if ($LASTEXITCODE -ne 0 -or !$result.ok) { throw "Alert $op failed" }
+            $after = & .\check\rustyscanctl.exe alerts list --json | ConvertFrom-Json
+            $count = if ($op -eq 'dismiss') { 0 } else { 1 }
+            if ($LASTEXITCODE -ne 0 -or !$after.ok -or $after.data.alerts.Count -ne $count) { throw "Wrong alert count after $op" }
+          }
+          Write-Host 'Packaged CLI scan, dismissal and restore verified'
+          Rename-Item check/RustyScan.exe RustyScanSetup.exe
+          Compress-Archive -Path check/* -DestinationPath "assets/RustyScan-v$env:VERSION-setup-x64.zip"
+          $zip = Get-Item "assets/RustyScan-v$env:VERSION-setup-x64.zip"
+          "$((Get-FileHash $zip.FullName).Hash.ToLower())  $($zip.Name)" | Add-Content assets/SHA256SUMS.txt -Encoding ascii
+          $manifest = (Resolve-Path assets/SHA256SUMS.txt).Path
+          [IO.File]::WriteAllText($manifest,((Get-Content $manifest) -join "`n")+"`n",[Text.Encoding]::ASCII)
+          Expand-Archive $zip.FullName -DestinationPath setupcheck
+          if ((Get-FileHash setupcheck/RustyScanSetup.exe).Hash -ne (Get-FileHash assets/RustyScan.exe).Hash -or (Get-FileHash setupcheck/rustyscanctl.exe).Hash -ne (Get-FileHash assets/rustyscanctl.exe).Hash) { throw 'Installer bundle mismatch' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-assets
+          path: assets/
+          if-no-files-found: error
+
+  release:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-assets
+          path: assets
+      - name: Publish the verified commit and assets
+        working-directory: assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ inputs.version }}
+          SHA: ${{ needs.verify.outputs.sha }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          set -euo pipefail
+          sha256sum --strict --check SHA256SUMS.txt
+          tag="v$VERSION"
+          if gh api "repos/$GH_REPO/git/ref/tags/$tag" --silent 2>/dev/null; then echo "Tag already exists"; exit 1; fi
+          cat > "$RUNNER_TEMP/notes.md" <<EOF
+          **Windows 10/11 x64**
+
+          - **Install** — Extract RustyScan-$tag-setup-x64.zip, keep both EXEs together and run RustyScanSetup.exe. Review the sign-in monitor option before installing.
+          - **Portable** — Extract RustyScan-$tag-windows-x64.zip and run RustyScan.exe. The CLI is rustyscanctl.exe.
+          - **Verify** — SHA256SUMS.txt covers the executables and ZIPs. The binaries are unsigned.
+
+          This build updates cleanup safeguards, process monitoring, settings persistence and browser attribution. Browser tab actions require a compatible companion. Review cleanup selections and keep backups. Antivirus effectiveness and interactive installation have not been independently certified.
+
+          [Windows CI and tests](https://github.com/$GH_REPO/actions/runs/$RUN_ID) · [Changelog](https://github.com/$GH_REPO/blob/$SHA/CHANGELOG.md)
+          EOF
+          gh release create "$tag" --target "$SHA" --title "RustyScan $tag for Windows x64" --notes-file "$RUNNER_TEMP/notes.md" --draft ./*
+          gh release edit "$tag" --draft=false --latest
